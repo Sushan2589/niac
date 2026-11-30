@@ -1127,8 +1127,7 @@ function Venue() {
     "/images/hotel1.jpg",
     "/images/hotel2.jpg",
     "/images/hotelbw.jpg",
-    "/images/hotelbw2.jpg",
-    "/images/hotelbw3.jpg",
+    
   ];
 
   const [current, setCurrent] = useState(0);
@@ -1157,39 +1156,39 @@ function Venue() {
           The Official Venue
         </h2>
         <p className="font-serif text-2xl md:text-3xl text-[#9F8320] mb-2">
-          Hotel View Bhrikuti, Kathmandu, Nepal
+          The Everest Hotel, Kathmandu, Nepal
         </p>
         <p className="font-serif text-2xl md:text-3xl text-[#9F8320] mb-12">
-          Best Western Plus Hotel, Kathmandu, Nepal
+          Royal Tulip Hotel, Lalitpur, Nepal
         </p>
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           <div className="rounded-xl overflow-hidden shadow-lg">
             <p className="text-sm font-semibold text-stone-700 mb-2 text-left">
-              Hotel View Bhrikuti
+              The Everest Hotel
             </p>
             <iframe
-              src="https://maps.google.com/maps?q=Hotel%20View%20Bhrikuti%20Kathmandu&output=embed"
+              src="https://maps.google.com/maps?q=The%20Everest%20Hotel%20Kathmandu&output=embed"
               width="100%"
               height="220"
               style={{ border: 0 }}
               allowFullScreen
               loading="lazy"
-              title="Hotel View Bhrikuti location"
+              title="Everest Hotel location"
               className="rounded-lg"
             />
           </div>
           <div className="rounded-xl overflow-hidden shadow-lg">
             <p className="text-sm font-semibold text-stone-700 mb-2 text-left">
-              Best Western Plus Hotel
+              Royal Tulip Hotel
             </p>
             <iframe
-              src="https://maps.google.com/maps?q=Best%20Western%20Plus%20Hotel%20Kathmandu&output=embed"
+              src="https://maps.google.com/maps?q=Royal%20Tulip%20Hotel%20Lalitpur&output=embed"
               width="100%"
               height="220"
               style={{ border: 0 }}
               allowFullScreen
               loading="lazy"
-              title="Best Western Plus Hotel location"
+              title="Royal Tulip Hotel location"
               className="rounded-lg"
             />
           </div>
