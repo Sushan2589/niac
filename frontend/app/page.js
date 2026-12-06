@@ -32,7 +32,7 @@ const SUMMIT_PATH = "/events/asia-adr-summit-2026-2nd-nepal-adr-week";
 
 function HeroSection() {
   return (
-    <section className="relative min-h-[88vh] sm:min-h-[92vh] flex items-center justify-center overflow-hidden pt-32 pb-14 sm:pt-40 sm:pb-20">
+    <section className="relative min-h-[100svh] flex items-center justify-center overflow-hidden pt-28 pb-10 sm:pt-32 sm:pb-12">
       {/* Lightweight Responsive Himalayan Backdrop */}
       <HeroBackdrop
         src="/images/screen.png"
@@ -49,7 +49,7 @@ function HeroSection() {
 
       <div className="relative z-20 text-center px-4 sm:px-8 max-w-6xl mx-auto w-full">
         {/* Co-host Event Pill */}
-        <div className="hero-enter hero-enter-1 mb-4 sm:mb-5 inline-flex items-center gap-2.5 sm:gap-3 bg-[#081433]/85 px-4 sm:px-5 py-1.5 rounded-full border border-[#C9A961]/45">
+        <div className="hero-enter hero-enter-1 mb-3 sm:mb-4 inline-flex items-center gap-2.5 sm:gap-3 bg-[#081433]/85 px-4 sm:px-5 py-1.5 rounded-full border border-[#C9A961]/45">
           <span className="h-px w-3 sm:w-4 bg-[#C9A961]" />
           <span className="text-[#F2D58B] text-[10px] sm:text-xs font-semibold uppercase tracking-[0.16em] sm:tracking-[0.2em]">
             NIAC &times; AIADR &middot; Flagship International Summit
@@ -58,7 +58,7 @@ function HeroSection() {
         </div>
 
         {/* Display Headline */}
-        <h1 className="hero-enter hero-enter-2 text-white font-serif font-bold text-[34px] sm:text-5xl md:text-6xl lg:text-[68px] mb-3 sm:mb-4 leading-[1.1] tracking-tight">
+        <h1 className="hero-enter hero-enter-2 text-white font-serif font-bold text-[32px] sm:text-5xl lg:text-[54px] xl:text-[62px] mb-2.5 sm:mb-3 leading-[1.08] tracking-tight">
           Asia ADR Summit &amp;{" "}
           <span className="block sm:inline text-transparent bg-clip-text bg-gradient-to-r from-[#F2D58B] via-[#D8B665] to-[#C9A961] italic">
             Nepal ADR Week 2027
@@ -66,36 +66,36 @@ function HeroSection() {
         </h1>
 
         {/* Theme Statement */}
-        <p className="hero-enter hero-enter-3 font-serif italic text-base sm:text-xl md:text-2xl text-white/90 mb-4 sm:mb-5">
+        <p className="hero-enter hero-enter-3 font-serif italic text-base sm:text-lg md:text-xl text-white/90 mb-2.5 sm:mb-3">
           &ldquo;Reaching the Pinnacle of ADR in a Changing World&rdquo;
         </p>
 
         {/* Subtitle */}
-        <p className="hero-enter hero-enter-3 text-slate-200/90 font-sans text-sm sm:text-base md:text-lg max-w-3xl mx-auto mb-7 sm:mb-8 leading-relaxed">
+        <p className="hero-enter hero-enter-3 text-slate-200/90 font-sans text-xs sm:text-sm md:text-base max-w-3xl mx-auto mb-5 sm:mb-6 leading-relaxed">
           NIAC and AIADR cordially invite arbitrators, mediators, jurists,
           lawyers, engineers, management professionals, chartered accountants,
           and academics to participate in this historic gathering in Kathmandu.
         </p>
 
         {/* Live Summit Countdown */}
-        <div className="hero-enter hero-enter-4 mb-8 sm:mb-9">
+        <div className="hero-enter hero-enter-4 mb-5 sm:mb-6">
           <SummitCountdown variant="hero" />
         </div>
 
         {/* Hero CTAs */}
-        <div className="hero-enter hero-enter-5 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-10 sm:mb-12">
+        <div className="hero-enter hero-enter-5 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 mb-6 sm:mb-8">
           <a
             href={REGISTER_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-gold-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-b from-[#D4AF37] to-[#B08A2E] hover:from-[#E0BD49] hover:to-[#C0993A] text-white px-8 sm:px-9 py-3.5 sm:py-4 rounded-md font-sans text-xs sm:text-sm uppercase tracking-[0.16em] sm:min-w-[230px] shadow-lg hover:-translate-y-0.5 transition-all font-bold"
+            className="btn-gold-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-b from-[#D4AF37] to-[#B08A2E] hover:from-[#E0BD49] hover:to-[#C0993A] text-white px-7 sm:px-8 py-3 sm:py-3.5 rounded-md font-sans text-xs sm:text-sm uppercase tracking-[0.16em] sm:min-w-[220px] shadow-lg hover:-translate-y-0.5 transition-all font-bold"
           >
             Register Now
             <ArrowUpRight className="w-4 h-4" />
           </a>
           <Link
             href={SUMMIT_PATH}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-white/40 bg-[#081433]/60 hover:bg-[#0F2454]/80 hover:border-[#E6C87A] text-white px-8 sm:px-9 py-3.5 sm:py-4 rounded-md font-sans text-xs sm:text-sm uppercase tracking-[0.16em] sm:min-w-[230px] transition-all font-semibold"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-white/40 bg-[#081433]/60 hover:bg-[#0F2454]/80 hover:border-[#E6C87A] text-white px-7 sm:px-8 py-3 sm:py-3.5 rounded-md font-sans text-xs sm:text-sm uppercase tracking-[0.16em] sm:min-w-[220px] transition-all font-semibold"
           >
             Explore Summit Details
             <ArrowRight className="w-4 h-4" />
@@ -103,10 +103,10 @@ function HeroSection() {
         </div>
 
         {/* Event Highlights (4 Crisp Translucent Navy Cards — zero blur lag) */}
-        <div className="hero-enter hero-enter-6 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 max-w-5xl mx-auto">
-          <div className="bg-[#081433]/78 border border-white/15 hover:border-[#C9A961]/55 hover:-translate-y-0.5 p-3.5 sm:p-5 rounded-xl text-white transition-all">
-            <Calendar className="text-[#E6C87A] mb-2 sm:mb-2.5 w-6 h-6 sm:w-8 sm:h-8 mx-auto" />
-            <h3 className="font-serif font-bold text-sm sm:text-lg mb-0.5">
+        <div className="hero-enter hero-enter-6 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5 max-w-5xl mx-auto">
+          <div className="bg-[#081433]/82 border border-white/15 hover:border-[#C9A961]/55 hover:-translate-y-0.5 p-3 sm:p-4 rounded-xl text-white transition-all">
+            <Calendar className="text-[#E6C87A] mb-1.5 sm:mb-2 w-5 h-5 sm:w-6 sm:h-6 mx-auto" />
+            <h3 className="font-serif font-bold text-sm sm:text-base mb-0.5">
               5–7 March 2027
             </h3>
             <p className="text-[11px] sm:text-xs text-slate-300/80">
@@ -114,9 +114,9 @@ function HeroSection() {
             </p>
           </div>
 
-          <div className="bg-[#081433]/78 border border-white/15 hover:border-[#C9A961]/55 hover:-translate-y-0.5 p-3.5 sm:p-5 rounded-xl text-white transition-all">
-            <MapPin className="text-[#E6C87A] mb-2 sm:mb-2.5 w-6 h-6 sm:w-8 sm:h-8 mx-auto" />
-            <h3 className="font-serif font-bold text-sm sm:text-lg mb-0.5">
+          <div className="bg-[#081433]/82 border border-white/15 hover:border-[#C9A961]/55 hover:-translate-y-0.5 p-3 sm:p-4 rounded-xl text-white transition-all">
+            <MapPin className="text-[#E6C87A] mb-1.5 sm:mb-2 w-5 h-5 sm:w-6 sm:h-6 mx-auto" />
+            <h3 className="font-serif font-bold text-sm sm:text-base mb-0.5">
               Kathmandu, Nepal
             </h3>
             <p className="text-[11px] sm:text-xs text-slate-300/80">
@@ -126,10 +126,10 @@ function HeroSection() {
 
           <Link
             href="/international-panelist"
-            className="bg-[#081433]/78 border border-white/15 hover:border-[#C9A961]/60 hover:bg-[#0F2454]/85 hover:-translate-y-0.5 p-3.5 sm:p-5 rounded-xl text-white transition-all block"
+            className="bg-[#081433]/82 border border-white/15 hover:border-[#C9A961]/60 hover:bg-[#0F2454]/85 hover:-translate-y-0.5 p-3 sm:p-4 rounded-xl text-white transition-all block"
           >
-            <Users className="text-[#E6C87A] mb-2 sm:mb-2.5 w-6 h-6 sm:w-8 sm:h-8 mx-auto" />
-            <h3 className="font-serif font-bold text-sm sm:text-lg mb-0.5">
+            <Users className="text-[#E6C87A] mb-1.5 sm:mb-2 w-5 h-5 sm:w-6 sm:h-6 mx-auto" />
+            <h3 className="font-serif font-bold text-sm sm:text-base mb-0.5">
               45+ Speakers
             </h3>
             <p className="text-[11px] sm:text-xs text-slate-300/80">
@@ -139,10 +139,10 @@ function HeroSection() {
 
           <Link
             href="/supporting-organizations"
-            className="bg-[#081433]/78 border border-white/15 hover:border-[#C9A961]/60 hover:bg-[#0F2454]/85 hover:-translate-y-0.5 p-3.5 sm:p-5 rounded-xl text-white transition-all block"
+            className="bg-[#081433]/82 border border-white/15 hover:border-[#C9A961]/60 hover:bg-[#0F2454]/85 hover:-translate-y-0.5 p-3 sm:p-4 rounded-xl text-white transition-all block"
           >
-            <Handshake className="text-[#E6C87A] mb-2 sm:mb-2.5 w-6 h-6 sm:w-8 sm:h-8 mx-auto" />
-            <h3 className="font-serif font-bold text-sm sm:text-lg mb-0.5">
+            <Handshake className="text-[#E6C87A] mb-1.5 sm:mb-2 w-5 h-5 sm:w-6 sm:h-6 mx-auto" />
+            <h3 className="font-serif font-bold text-sm sm:text-base mb-0.5">
               40+ Partners
             </h3>
             <p className="text-[11px] sm:text-xs text-slate-300/80">
