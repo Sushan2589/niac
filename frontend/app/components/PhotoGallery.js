@@ -12,6 +12,7 @@ import {
   Images,
 } from "lucide-react";
 import { GALLERY_CATEGORIES, GALLERY_PHOTOS } from "@/data/gallery";
+import { normalizeMediaUrl } from "@/lib/media";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
 
@@ -35,7 +36,7 @@ export default function PhotoGallery({
           .filter((item) => item && (item.image_url || item.image))
           .map((item) => ({
             id: `api-${item.id}`,
-            src: item.image_url || item.image,
+            src: normalizeMediaUrl(item.image_url || item.image),
             title: item.title || "NIAC Highlight",
             caption: item.caption || "",
             category: item.category || "Institutional Highlights",

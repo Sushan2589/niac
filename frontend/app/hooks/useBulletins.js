@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { normalizeBulletin } from '@/lib/media';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
 
@@ -18,9 +19,8 @@ export function useBulletins() {
           throw new Error('Failed to fetch bulletins');
         }
         const data = await response.json();
-        console.log('Fetched bulletins:', data);
-        setBulletins(data.results || data);
-        console.log('Bulletins state updated:', bulletins);
+        const items = data.results || data;
+        setBulletins(Array.isArray(items) ? items.map(normalizeBulletin) : []);
         setError(null);
       } catch (err) {
         console.error('Error fetching bulletins:', err);

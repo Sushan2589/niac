@@ -294,6 +294,10 @@ function ServicesSection() {
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     src={service.image}
                     alt={service.title}
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = "/images/lawbg.jpg";
+                    }}
                   />
                   <div
                     className="absolute inset-0 transition-opacity duration-300"
@@ -529,17 +533,23 @@ function LatestNews() {
                 style={{ transitionDelay: `${i * 70}ms` }}
               >
                 <div className="relative aspect-[16/11] overflow-hidden bg-slate-100">
-                  {blog.featured_image ? (
-                    <img
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      src={blog.featured_image}
-                      alt={blog.title}
-                    />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-slate-400 text-xs">
-                      NIAC Update
-                    </div>
-                  )}
+                  <img
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    src={
+                      blog.featured_image ||
+                      [
+                        "/images/adr-2025-1.webp",
+                        "/images/adr-2025-2.webp",
+                        "/images/past-events-2024-2.jpeg",
+                        "/images/lawbg.jpg",
+                      ][i % 4]
+                    }
+                    alt={blog.title}
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = "/images/adr-2025-1.webp";
+                    }}
+                  />
                   {blog.category && (
                     <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#081433]/90 text-[10px] font-bold uppercase tracking-wider text-[#F2D58B]">
                       {blog.category}
@@ -595,8 +605,12 @@ function BulletinSection() {
               <div className="overflow-hidden rounded-xl border border-slate-200 shadow-md">
                 <img
                   className="w-full h-auto max-h-[360px] object-cover"
-                  src={bulletins[0].image_url}
+                  src={bulletins[0].image_url || "/images/niac-slider-1.png"}
                   alt={bulletins[0].title}
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = "/images/niac-slider-1.png";
+                  }}
                 />
               </div>
             )}

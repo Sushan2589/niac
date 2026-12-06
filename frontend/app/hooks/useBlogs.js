@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { normalizeBlog } from '@/lib/media';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
 
@@ -20,7 +21,8 @@ export function useBlogs(page = 1) {
           throw new Error('Failed to fetch blogs');
         }
         const data = await response.json();
-        setBlogs(data.results || []);
+        const items = data.results || [];
+        setBlogs(Array.isArray(items) ? items.map(normalizeBlog) : []);
         setTotal(data.count || 0);
         setTotalPages(data.count ? Math.ceil(data.count / 10) : 0);
         setError(null);

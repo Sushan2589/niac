@@ -13,6 +13,21 @@ const nextConfig = {
     remotePatterns: [
       {
         protocol: "https",
+        hostname: "pub-6a8b798bea3849c8aa4beb569a2df606.r2.dev",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "cdn.niac.org.np",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
+        hostname: "niachosting.pythonanywhere.com",
+        pathname: "/media/**",
+      },
+      {
+        protocol: "https",
         hostname: "niac.pythonanywhere.com",
         pathname: "/media/**",
       },

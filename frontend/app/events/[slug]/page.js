@@ -13,6 +13,7 @@ import {
   Loader2,
   ArrowLeft,
 } from "lucide-react";
+import { normalizeEvent } from "@/lib/media";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
 
@@ -51,7 +52,7 @@ export default function EventDetailPage() {
         return r.json();
       })
       .then((data) => {
-        setEvent(data);
+        setEvent(normalizeEvent(data));
         setLoading(false);
       })
       .catch((err) => {

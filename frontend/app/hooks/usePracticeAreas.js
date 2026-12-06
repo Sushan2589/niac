@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { normalizeService } from '@/lib/media';
 
 export function useServices() {
   const [Services, setServices] = useState([]);
@@ -16,7 +17,8 @@ export function useServices() {
           throw new Error('Failed to fetch service');
         }
         const data = await response.json();
-        setServices(data.results || data);
+        const items = data.results || data;
+        setServices(Array.isArray(items) ? items.map(normalizeService) : []);
       } catch (err) {
         setError(err.message);
         console.error('Error fetching service:', err);

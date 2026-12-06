@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { normalizeTeam } from '@/lib/media';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
 
@@ -17,13 +18,13 @@ export function useTeam(slugOrId) {
       try {
         setLoading(true);
         // Backend viewset now handles both slug (name) and ID lookups
-        const url = `${API_BASE_URL}/teams/${slugOrId}/`;
+        const url = `${API_BASE_URL}/team/${slugOrId}/`;
         const response = await fetch(url);
         if (!response.ok) {
           throw new Error('Team not found');
         }
         const data = await response.json();
-        setTeam(data);
+        setTeam(normalizeTeam(data));
         setError(null);
       } catch (err) {
         console.error('Error fetching team:', err);

@@ -11,6 +11,7 @@ import {
   Users,
   Loader2,
 } from "lucide-react";
+import { normalizeEvent } from "@/lib/media";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
 
@@ -126,7 +127,8 @@ export default function EventsPage() {
     fetch(`${API_URL}/events/`)
       .then((r) => r.json())
       .then((data) => {
-        setEvents(data.results || data);
+        const items = data.results || data;
+        setEvents(Array.isArray(items) ? items.map(normalizeEvent) : []);
         setLoading(false);
       })
       .catch(() => setLoading(false));

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { normalizeBlog } from '@/lib/media';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
 
@@ -23,7 +24,7 @@ export function useBlog(slug) {
           throw new Error('Failed to fetch blog');
         }
         const data = await response.json();
-        setBlog(data);
+        setBlog(normalizeBlog(data));
         setError(null);
       } catch (err) {
         console.error('Error fetching blog:', err);

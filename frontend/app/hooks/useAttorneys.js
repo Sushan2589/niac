@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { normalizeTeam } from '@/lib/media';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8000/api';
 
@@ -16,7 +17,8 @@ export function useTeams() {
           throw new Error('Failed to fetch teams');
         }
         const data = await response.json();
-        setTeams(data.results || data);
+        const items = data.results || data;
+        setTeams(Array.isArray(items) ? items.map(normalizeTeam) : []);
         setError(null);
       } catch (err) {
         console.error('Error fetching teams:', err);
