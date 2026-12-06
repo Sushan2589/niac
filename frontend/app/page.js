@@ -25,6 +25,7 @@ import { useBulletins } from "./hooks/useBulletins";
 import SummitCountdown from "./components/SummitCountdown";
 import PhotoGallery from "./components/PhotoGallery";
 import { HeroBackdrop, AnimatedCounter } from "./components/MotionPrimitives";
+import { getBlogFallbackImage } from "@/lib/media";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
 const REGISTER_URL = "https://register.niac.org.np/";
@@ -537,17 +538,15 @@ function LatestNews() {
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                     src={
                       blog.featured_image ||
-                      [
-                        "/images/adr-2025-1.webp",
-                        "/images/adr-2025-2.webp",
-                        "/images/past-events-2024-2.jpeg",
-                        "/images/lawbg.jpg",
-                      ][i % 4]
+                      getBlogFallbackImage(blog.slug || blog.title, i)
                     }
                     alt={blog.title}
                     onError={(e) => {
                       e.currentTarget.onerror = null;
-                      e.currentTarget.src = "/images/adr-2025-1.webp";
+                      e.currentTarget.src = getBlogFallbackImage(
+                        blog.slug || blog.title,
+                        i
+                      );
                     }}
                   />
                   {blog.category && (

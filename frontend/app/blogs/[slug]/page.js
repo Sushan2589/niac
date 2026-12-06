@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { fetchBlogs, fetchBlog } from '@/lib/api';
 import { generateBlogSchema, generateBreadcrumbSchema, baseUrl } from '@/lib/seo';
+import { getBlogFallbackImage } from '@/lib/media';
 import { Calendar, User, ChevronRight, ArrowRight } from 'lucide-react';
 import { notFound } from 'next/navigation';
 
@@ -56,13 +57,13 @@ export async function generateMetadata({ params }) {
       authors: authorNames,
       images: blog.featured_image
         ? [{ url: blog.featured_image, width: 1200, height: 630, alt: blog.title }]
-        : [{ url: `${baseUrl}/images/og-image.jpg`, width: 1200, height: 630, alt: 'NIAC' }],
+        : [{ url: `${baseUrl}/images/screen.png`, width: 1200, height: 630, alt: 'NIAC' }],
     },
     twitter: {
       card: 'summary_large_image',
       title: `${blog.title} | NIAC`,
       description: blog.excerpt || blog.title,
-      images: blog.featured_image ? [blog.featured_image] : [`${baseUrl}/images/og-image.jpg`],
+      images: blog.featured_image ? [blog.featured_image] : [`${baseUrl}/images/screen.png`],
     },
     alternates: {
       canonical: `${baseUrl}/blogs/${blog.slug}`,
@@ -253,17 +254,14 @@ export default async function BlogDetailPage({ params }) {
                         className="group flex gap-3 border border-outline-variant p-3 transition-all hover:border-tertiary-container"
                       >
                         <div className="h-20 w-20 flex-none overflow-hidden bg-surface-container-high">
-                          {relatedBlog.featured_image ? (
-                            <img
-                              src={relatedBlog.featured_image}
-                              alt={relatedBlog.title}
-                              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
-                          ) : (
-                            <div className="flex h-full w-full items-center justify-center text-[10px] font-semibold tracking-[0.1em] uppercase text-on-surface-variant">
-                              NIAC
-                            </div>
-                          )}
+                          <img
+                            src={
+                              relatedBlog.featured_image ||
+                              getBlogFallbackImage(relatedBlog.slug || relatedBlog.title)
+                            }
+                            alt={relatedBlog.title}
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
                         </div>
                         <div className="min-w-0 flex-1">
                           <div className="mb-1 text-[10px] font-semibold tracking-[0.1em] uppercase text-tertiary">

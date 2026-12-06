@@ -61,6 +61,32 @@ export function normalizeTeam(item) {
   };
 }
 
+export const BLOG_FALLBACK_IMAGES = [
+  "/images/adr-2025-1.webp",
+  "/images/adr-2025-2.webp",
+  "/images/past-events-2024-2.jpeg",
+  "/images/past-events-2024-3.jpeg",
+  "/images/adr-2025-3.webp",
+  "/images/adr-2025-4.webp",
+  "/images/niac-slider-1.png",
+  "/images/lawbg.jpg",
+];
+
+export function getBlogFallbackImage(slugOrTitle = "", index = 0) {
+  const s = String(slugOrTitle || "").toLowerCase();
+  if (s.includes("bulletin")) return "/images/niac-slider-1.png";
+  if (s.includes("mou") || s.includes("pinsent")) return "/images/past-events-2024-3.jpeg";
+  if (s.includes("training")) return "/images/past-events-2024.jpeg";
+  if (s.includes("kcmc") || s.includes("mediation")) return "/images/adr-2025-4.webp";
+  if (s.includes("rules") || s.includes("arbitration")) return "/images/lawbg.jpg";
+  if (s.includes("summit") || s.includes("adr-week")) return "/images/screen.png";
+  let hash = index;
+  for (let i = 0; i < s.length; i++) {
+    hash = (hash * 31 + s.charCodeAt(i)) >>> 0;
+  }
+  return BLOG_FALLBACK_IMAGES[hash % BLOG_FALLBACK_IMAGES.length];
+}
+
 export function normalizeEvent(item) {
   if (!item) return item;
   return {

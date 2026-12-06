@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { fetchBlogsPage } from "@/lib/api";
 import { baseUrl } from "@/lib/seo";
+import { getBlogFallbackImage } from "@/lib/media";
 import { Calendar, User, ChevronRight, ChevronLeft } from "lucide-react";
 
 export const metadata = {
@@ -14,7 +15,7 @@ export const metadata = {
     type: "website",
     siteName: "NIAC - Nepal International ADR Center",
     images: [{
-      url: `${baseUrl}/images/og-image.jpg`,
+      url: `${baseUrl}/images/screen.png`,
       width: 1200,
       height: 630,
       alt: "NIAC - News & Insights",
@@ -24,7 +25,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "News & Insights | NIAC",
     description: "Explore the latest news and insights from the Nepal International ADR Center.",
-    images: [`${baseUrl}/images/og-image.jpg`],
+    images: [`${baseUrl}/images/screen.png`],
   },
   alternates: {
     canonical: `${baseUrl}/blogs`,
@@ -169,25 +170,19 @@ export default async function BlogsPage({ searchParams }) {
                     href={`/blogs/${blog.slug}`}
                     className="block focus:outline-none focus-visible:ring-2 focus-visible:ring-tertiary-container focus-visible:ring-offset-2"
                   >
-                    {/* Featured Image */}
-                    {blog.featured_image ? (
-                      <div className="relative h-52 w-full overflow-hidden bg-surface-container-high">
-                        <img
-                          src={blog.featured_image}
-                          alt={blog.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                        />
-                        {blog.category && (
-                          <span className="absolute top-4 right-4 bg-tertiary-container text-white px-3 py-1 text-[10px] font-semibold tracking-[0.1em] uppercase">
-                            {blog.category}
-                          </span>
-                        )}
-                      </div>
-                    ) : (
-                      <div className="relative h-52 w-full bg-surface-container-high flex items-center justify-center">
-                        <span className="text-on-surface-variant text-[10px] font-semibold tracking-[0.2em] uppercase">NIAC</span>
-                      </div>
-                    )}
+                    {/* Featured Image (Admin image first, curated NIAC fallback if null) */}
+                    <div className="relative h-52 w-full overflow-hidden bg-surface-container-high">
+                      <img
+                        src={blog.featured_image || getBlogFallbackImage(blog.slug || blog.title, index)}
+                        alt={blog.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                      {blog.category && (
+                        <span className="absolute top-4 right-4 bg-tertiary-container text-white px-3 py-1 text-[10px] font-semibold tracking-[0.1em] uppercase">
+                          {blog.category}
+                        </span>
+                      )}
+                    </div>
 
                     {/* Content */}
                     <div className="p-6">
