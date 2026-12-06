@@ -1,76 +1,231 @@
-import { Globe, AtSign, Share2, MapPin, Phone, Mail, Send } from "lucide-react";
+import Link from "next/link";
+import Image from "next/image";
+import { MapPin, Mail, Calendar, ArrowUpRight } from "lucide-react";
+
+const REGISTER_URL = "https://register.niac.org.np/";
+const SUMMIT_PATH = "/events/asia-adr-summit-2026-2nd-nepal-adr-week";
 
 export default function NiacFooter() {
   return (
-    <footer className="bg-[#0F1B4B] text-on-primary-container border-t border-outline-variant">
-      {/* Subtle top accent */}
-      {/* <div className="h-px bg-gradient-to-r from-transparent via-tertiary-fixed/30 to-transparent" />
+    <footer className="bg-[#081433] text-slate-300 border-t border-[#C9A961]/25">
+      {/* Subtle gold top hairline */}
+      <div className="h-[2px] bg-gradient-to-r from-transparent via-[#C9A961]/60 to-transparent" />
 
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-8 px-4 sm:px-8 py-[50px] sm:py-[100px] max-w-[1200px] mx-auto">
-        <div className="col-span-1">
-          <div className="font-serif text-2xl text-white mb-1">NIAC</div>
-          <div className="text-[9px] tracking-[0.25em] uppercase text-tertiary-fixed/60 mb-6">
-            Nepal International ADR Center
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-8 pt-16 pb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+          {/* Brand Column */}
+          <div className="lg:col-span-4">
+            <Link href="/" className="inline-flex items-center gap-3 mb-5">
+              <div className="bg-white/95 rounded-md px-2.5 py-1.5 shadow-sm">
+                <Image
+                  src="/images/niac-logo.png"
+                  alt="NIAC Logo"
+                  width={90}
+                  height={48}
+                  className="h-9 w-auto object-contain"
+                />
+              </div>
+            </Link>
+            <p className="text-sm text-slate-300/80 leading-relaxed max-w-sm mb-6">
+              Nepal International ADR Center (NIAC) — an accessible, neutral, and
+              credible institution advancing Arbitration, Mediation, and Alternative
+              Dispute Resolution across Nepal and the Asia-Pacific region.
+            </p>
+            <div className="flex items-center gap-2.5">
+              <a
+                href="https://www.facebook.com/niac.asia"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="NIAC on Facebook"
+                className="w-9 h-9 rounded-md border border-white/15 bg-white/5 flex items-center justify-center text-slate-300 hover:border-[#C9A961] hover:text-[#F2D58B] transition-colors"
+              >
+                <svg width="15" height="15" viewBox="0 0 320 512" fill="currentColor">
+                  <path d="M80 299.3V256H12v-54.7h68v-39.8c0-67.3 41.1-104 101.1-104 28.8 0 53.5 2.1 60.7 3v70.4h-41.7c-32.7 0-39 15.5-39 38.3V201h78l-10.2 54.7H161v192.3H80z" />
+                </svg>
+              </a>
+              <a
+                href="https://x.com/adr_nepal"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="NIAC on X"
+                className="w-9 h-9 rounded-md border border-white/15 bg-white/5 flex items-center justify-center text-slate-300 hover:border-[#C9A961] hover:text-[#F2D58B] transition-colors"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                </svg>
+              </a>
+              <a
+                href="https://www.linkedin.com/company/nepal-international-adr-center/?originalSubdomain=np"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="NIAC on LinkedIn"
+                className="w-9 h-9 rounded-md border border-white/15 bg-white/5 flex items-center justify-center text-slate-300 hover:border-[#C9A961] hover:text-[#F2D58B] transition-colors"
+              >
+                <svg width="15" height="15" viewBox="0 0 448 512" fill="currentColor">
+                  <path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 1 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z" />
+                </svg>
+              </a>
+            </div>
           </div>
-          <p className="text-sm leading-relaxed opacity-70 mb-8 max-w-xs">
-            Elevating dispute resolution standards in the Himalayan region and beyond since 2004.
-          </p>
-          <div className="flex gap-3">
-            <a href="#" className="w-9 h-9 border border-outline-variant/40 flex items-center justify-center hover:border-tertiary-fixed/60 hover:text-tertiary-fixed transition-all duration-300" aria-label="Website">
-              <Globe className="w-3.5 h-3.5" />
-            </a>
-            <a href="#" className="w-9 h-9 border border-outline-variant/40 flex items-center justify-center hover:border-tertiary-fixed/60 hover:text-tertiary-fixed transition-all duration-300" aria-label="Email">
-              <AtSign className="w-3.5 h-3.5" />
-            </a>
-            <a href="#" className="w-9 h-9 border border-outline-variant/40 flex items-center justify-center hover:border-tertiary-fixed/60 hover:text-tertiary-fixed transition-all duration-300" aria-label="Share">
-              <Share2 className="w-3.5 h-3.5" />
-            </a>
-          </div>
-        </div>
-        <div>
-          <h4 className="text-[10px] font-semibold tracking-[0.2em] uppercase text-tertiary-fixed/80 mb-8">Navigation</h4>
-          <ul className="space-y-3.5 text-sm leading-relaxed opacity-70">
-            <li><a className="hover:text-tertiary-fixed hover:opacity-100 transition-all duration-300" href="#">Our Rules</a></li>
-            <li><a className="hover:text-tertiary-fixed hover:opacity-100 transition-all duration-300" href="#">Fee Schedule</a></li>
-            <li><a className="hover:text-tertiary-fixed hover:opacity-100 transition-all duration-300" href="#">Panel of Neutrals</a></li>
-            <li><a className="hover:text-tertiary-fixed hover:opacity-100 transition-all duration-300" href="#">Resources &amp; Library</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 className="text-[10px] font-semibold tracking-[0.2em] uppercase text-tertiary-fixed/80 mb-8">Contact Us</h4>
-          <ul className="space-y-4 text-sm leading-relaxed opacity-70">
-            <li className="flex gap-3"><MapPin className="w-4 h-4 mt-0.5 shrink-0 text-tertiary-fixed/70" /> Durbar Marg, Kathmandu, Nepal</li>
-            <li className="flex gap-3"><Phone className="w-4 h-4 mt-0.5 shrink-0 text-tertiary-fixed/70" /> +977 1 4XXXXXX</li>
-            <li className="flex gap-3"><Mail className="w-4 h-4 mt-0.5 shrink-0 text-tertiary-fixed/70" /> info@niac.org.np</li>
-          </ul>
-        </div>
-        <div>
-          <h4 className="text-[10px] font-semibold tracking-[0.2em] uppercase text-tertiary-fixed/80 mb-8">Newsletter</h4>
-          <p className="text-sm leading-relaxed opacity-60 mb-4">Receive legal updates and ADR insights monthly.</p>
-          <div className="group flex border-b border-outline-variant/50 py-2 transition-colors focus-within:border-tertiary-fixed/60">
-            <input
-              className="bg-transparent border-none focus:outline-none text-sm w-full placeholder:text-on-primary-container/30"
-              placeholder="Email Address"
-              type="email"
-            />
-            <button type="submit" className="text-tertiary-fixed/70 group-focus-within:text-tertiary-fixed transition-colors">
-              <Send className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      </div> */}
 
-      {/* Bottom bar */}
-      <div className="border-t border-outline-variant/30">
-        <div className="max-w-[1280px]  mx-auto px-8 py-7 flex flex-col md:flex-row justify-center items-center gap-4">
-          <p className="text-white">
-            &copy; {new Date().getFullYear()} NIAC &mdash; Nepal International ADR Center. All Rights Reserved.
+          {/* Institution & Resources */}
+          <div className="lg:col-span-2">
+            <h4 className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#E6C87A] mb-5">
+              Institution
+            </h4>
+            <ul className="space-y-3 text-sm text-slate-300/80">
+              <li>
+                <Link href="/about" className="hover:text-[#F2D58B] transition-colors">
+                  About NIAC
+                </Link>
+              </li>
+              <li>
+                <Link href="/team" className="hover:text-[#F2D58B] transition-colors">
+                  Our Team
+                </Link>
+              </li>
+              <li>
+                <Link href="/about/kcmc" className="hover:text-[#F2D58B] transition-colors">
+                  KCMC Mediation
+                </Link>
+              </li>
+              <li>
+                <Link href="/apcam" className="hover:text-[#F2D58B] transition-colors">
+                  APCAM Network
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/fee-calculator"
+                  className="hover:text-[#F2D58B] transition-colors"
+                >
+                  Fee Calculator
+                </Link>
+              </li>
+              <li>
+                <Link href="/blogs" className="hover:text-[#F2D58B] transition-colors">
+                  NIAC Activities
+                </Link>
+              </li>
+              <li>
+                <Link href="/gallery" className="hover:text-[#F2D58B] transition-colors">
+                  Photo Gallery
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Panelists & Rules */}
+          <div className="lg:col-span-3">
+            <h4 className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#E6C87A] mb-5">
+              Panel &amp; Rules
+            </h4>
+            <ul className="space-y-3 text-sm text-slate-300/80">
+              <li>
+                <Link
+                  href="/national-panelist"
+                  className="hover:text-[#F2D58B] transition-colors"
+                >
+                  National Arbitration Panelists
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/international-panelist"
+                  className="hover:text-[#F2D58B] transition-colors"
+                >
+                  International Panelists
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/mediation-panelist"
+                  className="hover:text-[#F2D58B] transition-colors"
+                >
+                  Mediation Panelists
+                </Link>
+              </li>
+              <li>
+                <a
+                  href="/pdfs/NIAC-Arbitration-Rules-2077-English-PDF.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-[#F2D58B] transition-colors"
+                >
+                  NIAC Arbitration Rules (EN)
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
+                </a>
+              </li>
+              <li>
+                <Link
+                  href="/supporting-organizations"
+                  className="hover:text-[#F2D58B] transition-colors"
+                >
+                  Supporting Organizations
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Flagship Summit Spotlight Card */}
+          <div className="lg:col-span-3">
+            <h4 className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#E6C87A] mb-5">
+              Upcoming Flagship Event
+            </h4>
+            <div className="rounded-xl bg-white/[0.04] border border-[#C9A961]/30 p-5">
+              <p className="font-serif text-base font-bold text-white leading-snug mb-2">
+                Asia ADR Summit &amp; Nepal ADR Week 2027
+              </p>
+              <div className="space-y-1.5 text-xs text-slate-300/85 mb-4">
+                <p className="flex items-center gap-2">
+                  <Calendar className="w-3.5 h-3.5 text-[#E6C87A] shrink-0" />
+                  5–7 March 2027
+                </p>
+                <p className="flex items-center gap-2">
+                  <MapPin className="w-3.5 h-3.5 text-[#E6C87A] shrink-0" />
+                  Kathmandu, Nepal
+                </p>
+                <p className="flex items-center gap-2">
+                  <Mail className="w-3.5 h-3.5 text-[#E6C87A] shrink-0" />
+                  secretariat@niac.org.np
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href={REGISTER_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 px-3.5 py-2 rounded bg-gradient-to-b from-[#C9A961] to-[#A68536] hover:from-[#D8B970] hover:to-[#B89440] text-white text-[11px] font-bold uppercase tracking-wider transition-all"
+                >
+                  Register <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+                <Link
+                  href={SUMMIT_PATH}
+                  className="inline-flex items-center gap-1 px-3.5 py-2 rounded border border-white/20 hover:border-[#C9A961] text-white text-[11px] font-semibold uppercase tracking-wider transition-colors"
+                >
+                  Details
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bottom Legal Bar */}
+      <div className="border-t border-white/10">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400">
+          <p>
+            &copy; {new Date().getFullYear()} NIAC &mdash; Nepal International ADR
+            Center. All Rights Reserved.
           </p>
-          {/* <div className="flex text-white gap-6 text-xs opacity-50">
-            <a className="hover:text-tertiary-fixed hover:opacity-100 transition-all duration-" href="#">Privacy Policy</a>
-            <a className="hover:text-tertiary-fixed hover:opacity-100 transition-all duration-300" href="#">Terms of Service</a>
-            <a className="hover:text-tertiary-fixed hover:opacity-100 transition-all duration-300" href="#">Disclaimer</a>
-          </div> */}
+          <div className="flex items-center gap-5">
+            <Link href="/appointments" className="hover:text-[#F2D58B] transition-colors">
+              Book Consultation
+            </Link>
+            <Link href="/contact" className="hover:text-[#F2D58B] transition-colors">
+              Secretariat Contact
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

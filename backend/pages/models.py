@@ -359,3 +359,29 @@ class EventBooking(models.Model):
 
     def __str__(self):
         return f"{self.registration_id} - {self.name}"
+
+
+class GalleryPhoto(models.Model):
+    CATEGORY_CHOICES = [
+        ("Nepal ADR Week 2025", "Nepal ADR Week 2025"),
+        ("Past Events 2024", "Past Events 2024"),
+        ("Institutional Highlights", "Institutional Highlights"),
+        ("Kathmandu Venue & Heritage", "Kathmandu Venue & Heritage"),
+    ]
+
+    title = models.CharField(max_length=255)
+    caption = models.TextField(blank=True)
+    category = models.CharField(max_length=100, choices=CATEGORY_CHOICES, default="Institutional Highlights")
+    year = models.CharField(max_length=20, blank=True, default="2025")
+    image = models.ImageField(upload_to="gallery/")
+    order = models.PositiveIntegerField(default=0)
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["order", "-created_at"]
+        verbose_name = "Gallery Photo"
+        verbose_name_plural = "Gallery Photos"
+
+    def __str__(self):
+        return f"{self.title} ({self.category})"

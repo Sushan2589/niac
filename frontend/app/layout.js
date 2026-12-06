@@ -1,13 +1,11 @@
 import NiacHeader from './components/NiacHeader';
 import NiacFooter from './components/NiacFooter';
-import LenisScroll from './components/LenisScroll';
+import { ScrollProgressBar, RevealController } from './components/MotionPrimitives';
 import './globals.css';
 
 import { baseUrl } from '@/lib/seo';
-// import EventReschedulePopup from './components/EventReschedulePopup';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/playfair-display';
-
 
 export const metadata = {
   metadataBase: new URL(baseUrl),
@@ -43,10 +41,10 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className="bg-white text-black">
-        <LenisScroll />
+      <body className="bg-white text-black antialiased">
+        <ScrollProgressBar />
+        <RevealController />
         <NiacHeader />
-        {/* <EventReschedulePopup /> */}
         <main className="min-h-screen bg-white text-black">
           {children}
         </main>

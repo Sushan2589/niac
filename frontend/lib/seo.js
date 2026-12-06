@@ -1,90 +1,72 @@
-// SEO Utilities for structured data and metadata
+// SEO Utilities for structured data and metadata — NIAC
 
-export const baseUrl = 'https://www.equitylawandco.com';
+export const baseUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://niac.org.np";
 
 export const siteMetadata = {
-  title: 'Equity Law & Co.',
-  titleTemplate: '%s | Equity Law & Co.',
-  description: 'Equity Law & Co. is a full-service law firm in Kathmandu, Nepal providing practical, reliable, and result-oriented legal solutions in Intellectual Property, Real Estate, Arbitration, Corporate Law, and more.',
-  keywords: 'law firm Nepal, legal services Kathmandu, teams Nepal, corporate law, intellectual property law, real estate law, arbitration, Equity Law, equity law and co, equity law chamber',
-  ogImage: `${baseUrl}/images/og-image.jpg`,
+  title: "NIAC - Nepal International ADR Center",
+  titleTemplate: "%s | NIAC",
+  description:
+    "Nepal International ADR Center (NIAC) is a premier dispute resolution institution in Kathmandu, Nepal providing accessible, credible Arbitration, Mediation, and ADR services across the Asia-Pacific region.",
+  keywords:
+    "NIAC, Nepal International ADR Center, arbitration Nepal, mediation Nepal, Kathmandu ADR, Asia ADR Summit 2027, Nepal ADR Week, APCAM, KCMC, international arbitration",
+  ogImage: `${baseUrl}/images/screen.png`,
 };
 
 export function generateOrganizationSchema() {
   return {
-    '@context': 'https://schema.org',
-    '@type': 'LegalService',
-    '@id': `${baseUrl}/#organization`,
-    name: 'Equity Law & Co.',
-    alternateName: 'Equity Law Chamber',
-    description: 'A full-service law firm in Nepal dedicated to delivering practical, reliable, and result-oriented legal solutions rooted in fairness and equity. Established in 2014 A.D., restructured in 2025 A.D.',
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${baseUrl}/#organization`,
+    name: "Nepal International ADR Center (NIAC)",
+    alternateName: "NIAC",
+    description:
+      "Accessible and credible Arbitration and Mediation forum in Nepal and the Asia-Pacific region.",
     url: baseUrl,
-    logo: `${baseUrl}/images/image.svg`,
-    image: `${baseUrl}/images/og-image.jpg`,
+    logo: `${baseUrl}/images/niac-logo.png`,
+    image: `${baseUrl}/images/screen.png`,
     sameAs: [
-      'https://www.facebook.com/equitylawandco',
-      'https://www.linkedin.com/company/equitylawandco',
+      "https://www.facebook.com/niac.asia",
+      "https://x.com/adr_nepal",
+      "https://www.linkedin.com/company/nepal-international-adr-center/",
     ],
     address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Thapagaun',
-      addressLocality: 'Kathmandu',
-      addressRegion: 'Bagmati',
-      postalCode: '44600',
-      addressCountry: 'NP',
-    },
-    geo: {
-      '@type': 'GeoCoordinates',
-      latitude: '27.6933',
-      longitude: '85.3486',
+      "@type": "PostalAddress",
+      addressLocality: "Kathmandu",
+      addressRegion: "Bagmati",
+      postalCode: "44600",
+      addressCountry: "NP",
     },
     contactPoint: {
-      '@type': 'ContactPoint',
-      telephone: '+977-9841052926',
-      contactType: 'Legal Services',
-      availableLanguage: ['English', 'Nepali'],
+      "@type": "ContactPoint",
+      email: "secretariat@niac.org.np",
+      contactType: "Secretariat & Dispute Resolution Services",
+      availableLanguage: ["English", "Nepali"],
     },
-    areaServed: {
-      '@type': 'Country',
-      name: 'Nepal',
-    },
-    priceRange: '$$',
-    foundingDate: '2014',
-    knowsAbout: [
-      'Intellectual Property Law',
-      'Real Estate Law',
-      'Arbitration',
-      'Corporate Law',
-      'Family Law',
-      'Foreign Direct Investment',
+    areaServed: [
+      { "@type": "Country", name: "Nepal" },
+      { "@type": "Place", name: "Asia-Pacific" },
     ],
-    openingHours: 'Mo-Fr 09:00-18:00',
   };
 }
 
 export function generateTeamSchema(team) {
   return {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
+    "@context": "https://schema.org",
+    "@type": "Person",
     name: team.full_name,
-    jobTitle: team.job_title || 'Team at Law',
+    jobTitle: team.job_title || "ADR Panelist",
     image: team.photo_url,
-    description: team.short_bio || team.professional_background || `${team.full_name} is an team at Equity Law & Co.`,
-    url: `${baseUrl}/teams/${team.slug}`,
-    knowsAbout: team.specializations?.split(',').map(s => s.trim()) || [],
+    description:
+      team.short_bio ||
+      team.professional_background ||
+      `${team.full_name} is an accredited panelist at Nepal International ADR Center (NIAC).`,
+    url: `${baseUrl}/team/${team.slug}`,
+    knowsAbout: team.specializations?.split(",").map((s) => s.trim()) || [],
     worksFor: {
-      '@type': 'LegalService',
-      name: 'Equity Law & Co.',
+      "@type": "Organization",
+      name: "Nepal International ADR Center (NIAC)",
       url: baseUrl,
-    },
-    workLocation: {
-      '@type': 'Place',
-      name: 'Equity Law & Co.',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Kathmandu',
-        addressCountry: 'NP',
-      },
     },
     ...(team.email && { email: team.email }),
     ...(team.phone && { telephone: team.phone }),
@@ -99,33 +81,34 @@ export function generateBlogSchema(blog) {
       : [];
 
   return {
-    '@context': 'https://schema.org',
-    '@type': 'BlogPosting',
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
     headline: blog.title,
     description: blog.excerpt,
     image: blog.featured_image,
     datePublished: blog.published_date || blog.created_at,
     dateModified: blog.updated_date || blog.published_date || blog.created_at,
-    author: authorNames.length > 0
-      ? authorNames.map((name) => ({
-        '@type': 'Person',
-        name,
-      }))
-      : {
-        '@type': 'Person',
-        name: 'Equity Law & Co.',
-      },
+    author:
+      authorNames.length > 0
+        ? authorNames.map((name) => ({
+            "@type": "Person",
+            name,
+          }))
+        : {
+            "@type": "Organization",
+            name: "Nepal International ADR Center (NIAC)",
+          },
     publisher: {
-      '@type': 'Organization',
-      name: 'Equity Law & Co.',
+      "@type": "Organization",
+      name: "Nepal International ADR Center (NIAC)",
       logo: {
-        '@type': 'ImageObject',
-        url: `${baseUrl}/images/image.svg`,
+        "@type": "ImageObject",
+        url: `${baseUrl}/images/niac-logo.png`,
       },
     },
     mainEntityOfPage: {
-      '@type': 'WebPage',
-      '@id': `${baseUrl}/blogs/${blog.slug}`,
+      "@type": "WebPage",
+      "@id": `${baseUrl}/blogs/${blog.slug}`,
     },
     url: `${baseUrl}/blogs/${blog.slug}`,
   };
@@ -133,32 +116,34 @@ export function generateBlogSchema(blog) {
 
 export function generateServiceSchema(area) {
   return {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
+    "@context": "https://schema.org",
+    "@type": "Service",
     name: area.name,
-    description: area.description?.replace(/<[^>]*>/g, '').substring(0, 300) || `${area.name} legal services at Equity Law & Co.`,
+    description:
+      area.description?.replace(/<[^>]*>/g, "").substring(0, 300) ||
+      `${area.name} services at Nepal International ADR Center (NIAC).`,
     provider: {
-      '@type': 'LegalService',
-      name: 'Equity Law & Co.',
+      "@type": "Organization",
+      name: "Nepal International ADR Center (NIAC)",
       url: baseUrl,
     },
     url: `${baseUrl}/services/${area.slug}`,
     areaServed: {
-      '@type': 'Country',
-      name: 'Nepal',
+      "@type": "Country",
+      name: "Nepal",
     },
   };
 }
 
 export function generateBreadcrumbSchema(items) {
   return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
     itemListElement: items.map((item, index) => ({
-      '@type': 'ListItem',
+      "@type": "ListItem",
       position: index + 1,
       name: item.name,
-      item: item.url === '/' ? baseUrl : `${baseUrl}${item.url}`,
+      item: item.url === "/" ? baseUrl : `${baseUrl}${item.url}`,
     })),
   };
 }

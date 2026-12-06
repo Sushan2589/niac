@@ -22,7 +22,8 @@ from rest_framework.routers import DefaultRouter
 from pages.viewsets import (
     ServiceViewSet, ContactMessageViewSet, 
     AppointmentViewSet, AppointmentDayViewSet, AvailableHoursViewSet, TeamViewSet,
-    BulletinViewSet, EventViewSet, EventBookingViewSet, CallbackRequestViewSet
+    BulletinViewSet, EventViewSet, EventBookingViewSet, CallbackRequestViewSet,
+    GalleryPhotoViewSet,
 )
 from blogs.viewsets import BlogViewSet
 
@@ -38,6 +39,7 @@ router.register(r'bulletins', BulletinViewSet, basename='bulletin')
 router.register(r'events', EventViewSet, basename='event')
 router.register(r'event-bookings', EventBookingViewSet, basename='event-booking')
 router.register(r'callback-requests', CallbackRequestViewSet, basename='callback-request')
+router.register(r'gallery', GalleryPhotoViewSet, basename='gallery')
 
 urlpatterns = [
     path('admin/', admin.site.urls),

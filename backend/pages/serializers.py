@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Service, ServiceImage, ContactMessage, Appointment, AppointmentDay, AvailableHours, Team, Bulletin, Event, EventBooking, CallbackRequest
+from .models import Service, ServiceImage, ContactMessage, Appointment, AppointmentDay, AvailableHours, Team, Bulletin, Event, EventBooking, CallbackRequest, GalleryPhoto
 
 
 class ServiceImageSerializer(serializers.ModelSerializer):
@@ -174,3 +174,20 @@ class ProofUploadSerializer(serializers.Serializer):
 class AdminVerifySerializer(serializers.Serializer):
     action = serializers.ChoiceField(choices=['confirm', 'unconfirm'], required=True)
     admin_notes = serializers.CharField(required=False, allow_blank=True)
+
+
+class GalleryPhotoSerializer(serializers.ModelSerializer):
+    image_url = serializers.SerializerMethodField()
+
+    class Meta:
+        model = GalleryPhoto
+        fields = ['id', 'title', 'caption', 'category', 'year', 'image', 'image_url', 'order', 'is_active', 'created_at']
+        read_only_fields = ['id', 'created_at']
+
+    def get_image_url(self, obj):
+        if obj.image:
+            request = self.context.get('request')
+            if request:
+                return request.build_absolute_uri(obj.image.url)
+            return obj.image.url
+        return None

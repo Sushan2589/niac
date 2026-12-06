@@ -1,38 +1,57 @@
 /** @type {import('next').NextConfig} */
+const apiProtocol = process.env.NEXT_PUBLIC_API_PROTOCOL || "http";
+const apiHost = process.env.NEXT_PUBLIC_API_HOST || "localhost";
+const apiPort =
+  process.env.NEXT_PUBLIC_API_PORT !== undefined
+    ? process.env.NEXT_PUBLIC_API_PORT
+    : apiProtocol === "https"
+      ? ""
+      : "8000";
+
 const nextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol: 'https',
-        hostname: 'cdn.equitylawandco.com',
-        pathname: '/**',
+        protocol: "https",
+        hostname: "niac.pythonanywhere.com",
+        pathname: "/media/**",
       },
       {
-        protocol: process.env.NEXT_PUBLIC_API_PROTOCOL || 'http',
-        hostname: process.env.NEXT_PUBLIC_API_HOST || 'localhost',
-        port: process.env.NEXT_PUBLIC_API_PORT || '8000',
-        pathname: '/media/**',
+        protocol: "https",
+        hostname: "niac.org.np",
+        pathname: "/**",
       },
       {
-        protocol: 'https',
-        hostname: 'equitylawandco.pythonanywhere.com',
-        pathname: '/media/**',
-      },
-
-       // Google profile pictures (OAuth avatars)
-      {
-        protocol: 'https',
-        hostname: 'lh3.googleusercontent.com',
-        pathname: '/a/**',
+        protocol: "https",
+        hostname: "www.niac.org.np",
+        pathname: "/**",
       },
       {
-        protocol: 'https',
-        hostname: 'lh3.googleusercontent.com',
-        pathname: '/a-/**',
+        protocol: "https",
+        hostname: "niac.asia",
+        pathname: "/**",
+      },
+      {
+        protocol: apiProtocol,
+        hostname: apiHost,
+        ...(apiPort ? { port: apiPort } : {}),
+        pathname: "/media/**",
+      },
+      // Google profile pictures (OAuth avatars)
+      {
+        protocol: "https",
+        hostname: "lh3.googleusercontent.com",
+        pathname: "/a/**",
+      },
+      {
+        protocol: "https",
+        hostname: "lh3.googleusercontent.com",
+        pathname: "/a-/**",
       },
     ],
-    formats: ['image/avif', 'image/webp'],
-    minimumCacheTTL: 2678400, // 31 days - images are already cached locally
+    formats: ["image/avif", "image/webp"],
+    qualities: [75, 80, 85],
+    minimumCacheTTL: 2678400, // 31 days
     deviceSizes: [640, 750, 828, 1080, 1200],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },

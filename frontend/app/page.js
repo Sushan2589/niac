@@ -1,174 +1,236 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowRight,
+  ArrowUpRight,
   ChevronRight,
   Calendar,
   MapPin,
   Users,
-  BriefcaseBusiness,
   Handshake,
+  Calculator,
+  BookOpen,
+  Scale,
+  Clock,
+  ShieldCheck,
+  Award,
+  CheckCircle2,
 } from "lucide-react";
 import { useServices } from "./hooks/usePracticeAreas";
 import { useBlogs } from "./hooks/useBlogs";
 import { useBulletins } from "./hooks/useBulletins";
-import { routerServerGlobal } from "next/dist/server/lib/router-utils/router-server-context";
+import SummitCountdown from "./components/SummitCountdown";
+import PhotoGallery from "./components/PhotoGallery";
+import { HeroBackdrop, AnimatedCounter } from "./components/MotionPrimitives";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
-
-function RevealObserver() {
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("active");
-          }
-        });
-      },
-      { threshold: 0.1 },
-    );
-    const observeElements = (root) => {
-      if (root.classList?.contains("reveal")) observer.observe(root);
-      root.querySelectorAll?.(".reveal").forEach((el) => observer.observe(el));
-    };
-    observeElements(document.body);
-    const mutationObserver = new MutationObserver((mutations) => {
-      mutations.forEach((mutation) => {
-        mutation.addedNodes.forEach((node) => {
-          if (node.nodeType === Node.ELEMENT_NODE) observeElements(node);
-        });
-      });
-    });
-    mutationObserver.observe(document.body, { childList: true, subtree: true });
-    return () => {
-      observer.disconnect();
-      mutationObserver.disconnect();
-    };
-  }, []);
-  return null;
-}
+const REGISTER_URL = "https://register.niac.org.np/";
+const SUMMIT_PATH = "/events/asia-adr-summit-2026-2nd-nepal-adr-week";
 
 function HeroSection() {
   return (
-    <section className="relative h-screen min-h-[800px] flex items-center justify-center overflow-hidden">
-      {/* Full-width Background */}
-      <div className="absolute inset-0 z-0">
-        <div
-          className="absolute inset-0 z-10"
-          style={{
-            background:
-              "linear-gradient(to bottom, rgba(0,6,102,0.2) 0%, rgba(0,6,102,0.4) 50%, rgba(0,6,102,0.7) 100%)",
-          }}
-        />
-        <img
-          alt="Kathmandu cityscape with mountains"
-          className="w-full h-full object-cover"
-          src="/images/screen.png"
-        />
-      </div>
+    <section className="relative min-h-[88vh] sm:min-h-[92vh] flex items-center justify-center overflow-hidden pt-32 pb-14 sm:pt-40 sm:pb-20">
+      {/* Lightweight Responsive Himalayan Backdrop */}
+      <HeroBackdrop
+        src="/images/screen.png"
+        alt="Kathmandu cityscape with Himalayan mountains"
+        overlayStyle={{
+          background:
+            "linear-gradient(180deg, rgba(6,15,41,0.72) 0%, rgba(9,23,61,0.78) 52%, rgba(6,15,41,0.92) 100%)",
+        }}
+        radialStyle={{
+          background:
+            "radial-gradient(ellipse 70% 50% at 50% 25%, rgba(201,169,97,0.16) 0%, transparent 70%)",
+        }}
+      />
 
-      <div className="relative z-20 text-center px-5 md:px-16 max-w-5xl mx-auto pt-36">
-        {/* Badge */}
-
-        {/* Title */}
-        <p className="text-white font-serif font-bold text-7xl md:text-7xl mb-6 leading-tight">
-          Asia ADR Summit & <br />
-          <span className="text-[#c9a961] italic">Nepal ADR Week 2027</span>
-        </p>
-        <div className="mb-6 inline-flex items-center space-x-3 bg-white/10 px-4 py-2 rounded-full border border-white/20 backdrop-blur-sm">
-          <span className="w-2 h-2 rounded-full bg-[#c9a961] animate-pulse"></span>
-          <span className="text-white text-2xl font-sans text-md tracking-widest font-bold">
-            Reaching the Pinnacle of ADR in a Changing World.
+      <div className="relative z-20 text-center px-4 sm:px-8 max-w-6xl mx-auto w-full">
+        {/* Co-host Event Pill */}
+        <div className="hero-enter hero-enter-1 mb-4 sm:mb-5 inline-flex items-center gap-2.5 sm:gap-3 bg-[#081433]/85 px-4 sm:px-5 py-1.5 rounded-full border border-[#C9A961]/45">
+          <span className="h-px w-3 sm:w-4 bg-[#C9A961]" />
+          <span className="text-[#F2D58B] text-[10px] sm:text-xs font-semibold uppercase tracking-[0.16em] sm:tracking-[0.2em]">
+            NIAC &times; AIADR &middot; Flagship International Summit
           </span>
+          <span className="h-px w-3 sm:w-4 bg-[#C9A961]" />
         </div>
+
+        {/* Display Headline */}
+        <h1 className="hero-enter hero-enter-2 text-white font-serif font-bold text-[34px] sm:text-5xl md:text-6xl lg:text-[68px] mb-3 sm:mb-4 leading-[1.1] tracking-tight">
+          Asia ADR Summit &amp;{" "}
+          <span className="block sm:inline text-transparent bg-clip-text bg-gradient-to-r from-[#F2D58B] via-[#D8B665] to-[#C9A961] italic">
+            Nepal ADR Week 2027
+          </span>
+        </h1>
+
+        {/* Theme Statement */}
+        <p className="hero-enter hero-enter-3 font-serif italic text-base sm:text-xl md:text-2xl text-white/90 mb-4 sm:mb-5">
+          &ldquo;Reaching the Pinnacle of ADR in a Changing World&rdquo;
+        </p>
 
         {/* Subtitle */}
-        <p className="text-white font-sans text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
-          NIAC and AIADR cordially invites abritrators, mediators, jurists,
-          lawyers, engineers, management personnels, chartered accountants and
-          academics to participate in this historic event.
+        <p className="hero-enter hero-enter-3 text-slate-200/90 font-sans text-sm sm:text-base md:text-lg max-w-3xl mx-auto mb-7 sm:mb-8 leading-relaxed">
+          NIAC and AIADR cordially invite arbitrators, mediators, jurists,
+          lawyers, engineers, management professionals, chartered accountants,
+          and academics to participate in this historic gathering in Kathmandu.
         </p>
 
+        {/* Live Summit Countdown */}
+        <div className="hero-enter hero-enter-4 mb-8 sm:mb-9">
+          <SummitCountdown variant="hero" />
+        </div>
+
         {/* Hero CTAs */}
-        <div className="flex flex-col md:flex-row items-center justify-center gap-6 mb-16">
-          <Link
-            href="https://register.niac.org.np/"
+        <div className="hero-enter hero-enter-5 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-10 sm:mb-12">
+          <a
+            href={REGISTER_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-gradient-to-b from-[#D4AF37] to-[#C5A059] text-white px-10 py-5 rounded font-sans text-sm hover:scale-105 transition-all uppercase tracking-widest min-w-[220px] shadow-lg shadow-[#C5A059]/30 font-semibold text-center"
+            className="btn-gold-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-b from-[#D4AF37] to-[#B08A2E] hover:from-[#E0BD49] hover:to-[#C0993A] text-white px-8 sm:px-9 py-3.5 sm:py-4 rounded-md font-sans text-xs sm:text-sm uppercase tracking-[0.16em] sm:min-w-[230px] shadow-lg hover:-translate-y-0.5 transition-all font-bold"
           >
             Register Now
-          </Link>
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
           <Link
-            href="/events/asia-adr-summit-2026-2nd-nepal-adr-week#register"
-            target="_blank"
-            className="border-2 border-white/40 text-white px-10 py-5 rounded font-sans text-sm hover:bg-white/10 hover:border-white transition-all uppercase tracking-widest min-w-[220px] font-semibold text-center cursor-default"
+            href={SUMMIT_PATH}
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-white/40 bg-[#081433]/60 hover:bg-[#0F2454]/80 hover:border-[#E6C87A] text-white px-8 sm:px-9 py-3.5 sm:py-4 rounded-md font-sans text-xs sm:text-sm uppercase tracking-[0.16em] sm:min-w-[230px] transition-all font-semibold"
           >
-            Learn More
+            Explore Summit Details
+            <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
+        {/* Event Highlights (4 Crisp Translucent Navy Cards — zero blur lag) */}
+        <div className="hero-enter hero-enter-6 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 max-w-5xl mx-auto">
+          <div className="bg-[#081433]/78 border border-white/15 hover:border-[#C9A961]/55 hover:-translate-y-0.5 p-3.5 sm:p-5 rounded-xl text-white transition-all">
+            <Calendar className="text-[#E6C87A] mb-2 sm:mb-2.5 w-6 h-6 sm:w-8 sm:h-8 mx-auto" />
+            <h3 className="font-serif font-bold text-sm sm:text-lg mb-0.5">
+              5–7 March 2027
+            </h3>
+            <p className="text-[11px] sm:text-xs text-slate-300/80">
+              Main Summit &amp; Workshops
+            </p>
+          </div>
 
+          <div className="bg-[#081433]/78 border border-white/15 hover:border-[#C9A961]/55 hover:-translate-y-0.5 p-3.5 sm:p-5 rounded-xl text-white transition-all">
+            <MapPin className="text-[#E6C87A] mb-2 sm:mb-2.5 w-6 h-6 sm:w-8 sm:h-8 mx-auto" />
+            <h3 className="font-serif font-bold text-sm sm:text-lg mb-0.5">
+              Kathmandu, Nepal
+            </h3>
+            <p className="text-[11px] sm:text-xs text-slate-300/80">
+              Gateway to the Himalayas
+            </p>
+          </div>
 
-        {/* Event Highlights (Glass Cards) */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
-          <div className="bg-white/5 backdrop-blur-md border border-white/10 p-6 rounded-lg text-white">
-            <Calendar className="text-[#c9a961] mb-4 w-10 h-10 mx-auto" />
-            <h3 className="font-bold text-lg mb-1">5-7 March 2027</h3>
-            <p className="text-sm opacity-70">Main Summit & Workshops</p>
-          </div>
-          <div className="bg-white/5 backdrop-blur-md border border-white/10 p-6 rounded-lg text-white">
-            <MapPin className="text-[#c9a961] mb-4 w-10 h-10 mx-auto" />
-            <h3 className="font-bold text-lg mb-1">Kathmandu, Nepal</h3>
-            <p className="text-sm opacity-70">The Gateway to the Himalayas</p>
-          </div>
-          <div className="bg-white/5 backdrop-blur-md border border-white/10 p-6 rounded-lg text-white">
-            <Users className="text-[#c9a961] mb-4 w-10 h-10 mx-auto" />
-            <h3 className="font-bold text-lg mb-1">45+ Speakers</h3>
-            <p className="text-sm opacity-70">Elite Networking Opportunities</p>
-          </div>
+          <Link
+            href="/international-panelist"
+            className="bg-[#081433]/78 border border-white/15 hover:border-[#C9A961]/60 hover:bg-[#0F2454]/85 hover:-translate-y-0.5 p-3.5 sm:p-5 rounded-xl text-white transition-all block"
+          >
+            <Users className="text-[#E6C87A] mb-2 sm:mb-2.5 w-6 h-6 sm:w-8 sm:h-8 mx-auto" />
+            <h3 className="font-serif font-bold text-sm sm:text-lg mb-0.5">
+              45+ Speakers
+            </h3>
+            <p className="text-[11px] sm:text-xs text-slate-300/80">
+              Global ADR Thought Leaders
+            </p>
+          </Link>
+
           <Link
             href="/supporting-organizations"
-            onClick={() => setOpen(true)}
-            className="h-full w-full min-w-0 flex flex-col items-center justify-start text-center
-             bg-white/5 backdrop-blur-md border border-white/10 p-4 sm:p-6 rounded-lg text-white
-             cursor-pointer transition hover:bg-white/10 hover:border-[#c9a961]/50 hover:-translate-y-1
-             focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a961]"
+            className="bg-[#081433]/78 border border-white/15 hover:border-[#C9A961]/60 hover:bg-[#0F2454]/85 hover:-translate-y-0.5 p-3.5 sm:p-5 rounded-xl text-white transition-all block"
           >
-            <Handshake className="text-[#c9a961] mb-3 w-8 h-8 sm:w-10 sm:h-10 shrink-0" />
-            <h3 className="font-bold text-base sm:text-lg leading-tight mb-1">40+ Partners</h3>
-<p className="text-xs sm:text-sm opacity-70 leading-snug">Supporting Organizations</p>
+            <Handshake className="text-[#E6C87A] mb-2 sm:mb-2.5 w-6 h-6 sm:w-8 sm:h-8 mx-auto" />
+            <h3 className="font-serif font-bold text-sm sm:text-lg mb-0.5">
+              40+ Partners
+            </h3>
+            <p className="text-[11px] sm:text-xs text-slate-300/80">
+              Supporting Organizations
+            </p>
           </Link>
         </div>
       </div>
-
-      {/* Bottom Fade */}
     </section>
   );
 }
 
-function CtaSection() {
+function PractitionerQuickBar() {
+  const actions = [
+    {
+      icon: Calculator,
+      title: "Fee Calculator",
+      desc: "Estimate institutional & arbitrator fees",
+      href: "/fee-calculator",
+      external: false,
+    },
+    {
+      icon: Scale,
+      title: "Panel of Neutrals",
+      desc: "National, international & mediation rosters",
+      href: "/national-panelist",
+      external: false,
+    },
+    {
+      icon: BookOpen,
+      title: "Arbitration Rules",
+      desc: "NIAC Rules 2077 (English & Nepali)",
+      href: "/pdfs/NIAC-Arbitration-Rules-2077-English-PDF.pdf",
+      external: true,
+    },
+    {
+      icon: Calendar,
+      title: "Book Consultation",
+      desc: "Schedule with NIAC Secretariat",
+      href: "/appointments",
+      external: false,
+    },
+  ];
+
   return (
-    <section className="bg-[#10245f] py-10 sm:py-14">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-        <div className="text-white">
-          <p className="text-md font-bold mb-2">
-            &ldquo;Accessible and Credible Arbitration and Mediation forum in
-            the Asia-Pacific region&rdquo;
-          </p>
-          <p className="text-[#a0863d] font-serif font-semibold text-base sm:text-lg">
-            Looking for a Credible ADR Service Provider?
-          </p>
+    <section className="bg-[#0B1D48] border-y border-[#C9A961]/25">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+          {actions.map((item) => {
+            const Icon = item.icon;
+            const inner = (
+              <div className="group flex items-center gap-4 py-6 px-3 sm:px-5 transition-colors hover:bg-white/[0.04]">
+                <div className="w-11 h-11 rounded-lg bg-[#C9A961]/15 border border-[#C9A961]/30 flex items-center justify-center text-[#E6C87A] shrink-0 group-hover:bg-[#C9A961] group-hover:text-[#081433] transition-colors">
+                  <Icon className="w-5 h-5" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1.5 text-sm font-semibold text-white group-hover:text-[#F2D58B] transition-colors">
+                    <span>{item.title}</span>
+                    {item.external ? (
+                      <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
+                    ) : (
+                      <ChevronRight className="w-3.5 h-3.5 opacity-70 group-hover:translate-x-0.5 transition-transform" />
+                    )}
+                  </div>
+                  <p className="text-xs text-slate-300/75 truncate mt-0.5">
+                    {item.desc}
+                  </p>
+                </div>
+              </div>
+            );
+
+            return item.external ? (
+              <a
+                key={item.title}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block"
+              >
+                {inner}
+              </a>
+            ) : (
+              <Link key={item.title} href={item.href} className="block">
+                {inner}
+              </Link>
+            );
+          })}
         </div>
-        <Link href="/contact">
-          <button className="bg-[#9f8320] hover:bg-[#b89a2e] text-white px-8 py-4 text-[13px] font-semibold tracking-[0.1em] uppercase transition-all duration-300 flex items-center gap-2 whitespace-nowrap rounded-sm">
-            Get In Touch <ChevronRight className="w-4 h-4" />
-          </button>
-        </Link>
       </div>
     </section>
   );
@@ -180,93 +242,87 @@ function ServicesSection() {
   const services = apiServices.map((s) => ({
     title: s.name,
     slug: s.slug,
-    image: s.featured_image_url || "/images/service-placeholder.jpg",
+    excerpt: s.excerpt,
+    image: s.featured_image_url || "/images/lawbg.jpg",
   }));
 
   return (
-    <section className="py-16 sm:py-20 bg-white">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-8">
-        <h2 className="text-center font-serif text-3xl sm:text-4xl md:text-5xl text-primary mb-12 sm:mb-16 reveal">
-          Our Services
-        </h2>
+    <section className="py-20 sm:py-24 bg-white">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-14 reveal">
+          <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#9F8320] mb-3">
+            <span className="h-px w-6 bg-[#C9A961]" />
+            Dispute Resolution Services
+            <span className="h-px w-6 bg-[#C9A961]" />
+          </div>
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-[42px] text-[#0B1D48] font-bold leading-tight mb-3">
+            Our Services
+          </h2>
+          <p className="text-slate-500 text-sm sm:text-base leading-relaxed">
+            Institutional arbitration, commercial mediation, hybrid dispute
+            resolution, and capacity building tailored to domestic and
+            cross-border mandates.
+          </p>
+        </div>
+
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="animate-pulse bg-surface">
-                <div className="aspect-[255/182] bg-surface-container-high" />
-                <div className="p-5">
-                  <div className="h-5 bg-surface-container-high rounded w-2/3" />
+              <div
+                key={i}
+                className="animate-pulse rounded-xl overflow-hidden border border-slate-200"
+              >
+                <div className="aspect-[4/3] bg-slate-200" />
+                <div className="p-5 space-y-2">
+                  <div className="h-5 bg-slate-200 rounded w-2/3" />
+                  <div className="h-4 bg-slate-100 rounded w-full" />
                 </div>
               </div>
             ))}
           </div>
-        ) : (
+        ) : services.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {services.length > 0 ? (
-              services.map((service, i) => (
-                <Link
-                  key={service.slug}
-                  href={`/services/${service.slug}`}
-                  className="group block reveal relative"
-                  style={{ transitionDelay: `${i * 100}ms` }}
-                >
-                  <div className="overflow-hidden">
-                    <img
-                      className="w-full aspect-[255/182] object-cover transition-transform duration-500 group-hover:scale-105"
-                      src={service.image}
-                      alt={service.title}
-                    />
-                    <div
-                      className="absolute inset-0"
-                      style={{ background: "rgba(0, 0, 0, 0.4)" }}
-                    />
-                  </div>
-                  <div className="bg-transparent px-5 py-5 absolute bottom-2 flex items-center justify-between transition-colors duration-300 ">
-                    <h5 className="font-serif font-bold text-xl text-white transition-colors duration-300">
+            {services.map((service, i) => (
+              <Link
+                key={service.slug}
+                href={`/services/${service.slug}`}
+                className="group block reveal relative rounded-xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-[0_18px_40px_rgba(11,29,72,0.14)] hover:border-[#C9A961]/60 transition-all duration-500 hover:-translate-y-1 bg-[#0B1D48]"
+                style={{ transitionDelay: `${i * 80}ms` }}
+              >
+                <div className="relative aspect-[4/5] overflow-hidden">
+                  <img
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    src={service.image}
+                    alt={service.title}
+                  />
+                  <div
+                    className="absolute inset-0 transition-opacity duration-300"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(8,20,51,0.1) 0%, rgba(8,20,51,0.45) 48%, rgba(8,20,51,0.92) 100%)",
+                    }}
+                  />
+                  <div className="absolute inset-x-0 bottom-0 p-6 flex flex-col justify-end">
+                    <div className="h-[2px] w-8 bg-[#C9A961] mb-3 group-hover:w-14 transition-all duration-300" />
+                    <h3 className="font-serif font-bold text-xl text-white mb-2 leading-snug">
                       {service.title}
-                    </h5>
-                    <span className="text-white transition-colors duration-300 text-sm">
-                      <ArrowRight className="w-4 h-4" />
+                    </h3>
+                    {service.excerpt && (
+                      <p className="text-xs text-slate-200/85 leading-relaxed line-clamp-2 mb-4">
+                        {service.excerpt}
+                      </p>
+                    )}
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#F2D58B] group-hover:gap-2.5 transition-all">
+                      Explore Service <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
-                </Link>
-              ))
-            ) : (
-              <p className="col-span-full text-center text-on-surface-variant text-sm py-20">
-                Our services are being updated. Please check back soon.
-              </p>
-            )}
-          </div>
-        )}
-      </div>
-    </section>
-  );
-}
-
-function BulletinSection() {
-  const { bulletins, loading } = useBulletins();
-
-  return (
-    <section className="py-16 sm:py-20 bg-white">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-8">
-        <h2 className="text-center font-serif text-3xl sm:text-4xl md:text-5xl text-primary mb-12 sm:mb-16 reveal">
-          NIAC Bulletin
-        </h2>
-        {loading ? (
-          <div className="animate-pulse max-w-md mx-auto">
-            <div className="aspect-[424/600] bg-surface-container-high rounded" />
-          </div>
-        ) : bulletins.length > 0 ? (
-          <div className="flex justify-center ">
-            <img
-              className="max-w-full h-auto max-h-[600px] object-contain shadow-lg"
-              src={bulletins[0].image_url}
-              alt={bulletins[0].title}
-            />
+                </div>
+              </Link>
+            ))}
           </div>
         ) : (
-          <p className="text-center text-on-surface-variant text-sm py-20">
-            No bulletins available yet.
+          <p className="text-center text-slate-500 text-sm py-16">
+            Our services are being updated. Please check back soon.
           </p>
         )}
       </div>
@@ -277,132 +333,188 @@ function BulletinSection() {
 function WhyChooseUs() {
   const features = [
     {
+      icon: Clock,
       title: "Accessibility",
       description:
-        "NIAC has a dynamic secretariat in Kathmandu, Nepal which is accessible to domestic as well as international clientele. In case our clients are based elsewhere and would want to avail our services, we also provide services in eight countries of the Asia Pacific region.",
+        "NIAC has a dynamic secretariat in Kathmandu, Nepal which is accessible to domestic as well as international clientele. For clients based elsewhere, we also provide seamless services across eight countries of the Asia-Pacific region.",
       href: "/about",
     },
     {
+      icon: ShieldCheck,
       title: "Credibility",
       description:
-        "NIAC provides an international roster of neutrals who have passed a rigorous accreditation process and have been selected for being impartial and competent. So, our clients can absolutely trust and rely on us for credible service that addresses their needs.",
+        "NIAC maintains an international roster of neutrals who have passed a rigorous accreditation process and are selected for impartiality and competence—giving parties complete confidence in every proceeding.",
       href: "/about",
     },
     {
+      icon: Award,
       title: "Expertise",
       description:
-        "NIAC boasts of a vibrant team of ADR experts with decades of working experience and a drive for resolving disputes. We have a meticulous understanding of Alternative Resolution practices and follow the due course of procedures while delivering tailor-made services.",
+        "NIAC brings together a distinguished panel of ADR experts with decades of experience across commercial, infrastructure, investment, and civil disputes, delivering principled, tailor-made procedures.",
       href: "/about",
     },
   ];
 
   return (
-    <section className="py-16 sm:py-20 bg-[#f5f5f5]">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-8">
-        <h2 className="text-center font-serif text-3xl sm:text-4xl md:text-5xl text-primary mb-12 sm:mb-16 reveal">
-          Why Choose Us
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {features.map((feature, i) => (
-            <div
-              key={feature.title}
-              className="reveal"
-              style={{ transitionDelay: `${i * 100}ms` }}
-            >
-              <div className="bg-white p-8 sm:p-10 h-full">
-                <div className="flex items-start gap-4 mb-6">
-                  <div className="w-12 h-12 flex items-center justify-center text-2xl text-[#10246e]">
-                    <FeatureIcon index={i} />
-                  </div>
-                  <h5 className="font-serif text-xl text-[#10246e] mt-2">
-                    <Link
-                      href={feature.href}
-                      className="hover:text-[#9f8320] transition-colors"
-                    >
-                      {feature.title}
-                    </Link>
-                  </h5>
+    <section className="section-auto py-20 sm:py-24 bg-[#F6F7FA] border-y border-slate-200/70">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-14 reveal">
+          <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#9F8320] mb-3">
+            <span className="h-px w-6 bg-[#C9A961]" />
+            The NIAC Standard
+            <span className="h-px w-6 bg-[#C9A961]" />
+          </div>
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-[42px] text-[#0B1D48] font-bold leading-tight">
+            Why Choose NIAC
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+          {features.map((feature, i) => {
+            const Icon = feature.icon;
+            return (
+              <div
+                key={feature.title}
+                className="reveal group bg-white p-8 sm:p-9 rounded-xl border border-slate-200/80 border-t-[3px] border-t-[#C9A961] shadow-sm hover:shadow-[0_16px_36px_rgba(11,29,72,0.08)] hover:-translate-y-1 transition-all duration-300 flex flex-col"
+                style={{ transitionDelay: `${i * 90}ms` }}
+              >
+                <div className="w-12 h-12 rounded-lg bg-[#0B1D48]/[0.05] border border-[#0B1D48]/10 flex items-center justify-center text-[#0B1D48] group-hover:bg-[#0B1D48] group-hover:text-[#F2D58B] transition-colors mb-6">
+                  <Icon className="w-6 h-6" />
                 </div>
-                <p className="text-sm leading-relaxed text-[#555] mb-6">
+                <h3 className="font-serif text-2xl text-[#0B1D48] font-bold mb-3">
+                  <Link
+                    href={feature.href}
+                    className="hover:text-[#9F8320] transition-colors"
+                  >
+                    {feature.title}
+                  </Link>
+                </h3>
+                <p className="text-sm leading-relaxed text-slate-600 mb-6 flex-1">
                   {feature.description}
                 </p>
                 <Link
                   href={feature.href}
-                  className="text-[11px] font-semibold tracking-[0.1em] uppercase text-[#9f8320] hover:text-[#10246e] transition-colors flex items-center gap-2"
+                  className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-[#9F8320] hover:text-[#0B1D48] transition-colors"
                 >
-                  Read more <ArrowRight className="w-3.5 h-3.5" />
+                  Learn more <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
   );
 }
 
-function FeatureIcon({ index }) {
-  const icons = [
-    <svg
-      key="access"
-      xmlns="http://www.w3.org/2000/svg"
-      width="32"
-      height="32"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-    >
-      <circle cx="12" cy="12" r="10" />
-      <path d="M12 8v4l3 3" />
-    </svg>,
-    <svg
-      key="cred"
-      xmlns="http://www.w3.org/2000/svg"
-      width="32"
-      height="32"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-    >
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-    </svg>,
-    <svg
-      key="expert"
-      xmlns="http://www.w3.org/2000/svg"
-      width="32"
-      height="32"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-    >
-      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-    </svg>,
-  ];
-  return icons[index] || null;
+function SummitFeatureBanner() {
+  return (
+    <section className="section-auto py-16 sm:py-20 bg-white">
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-8">
+        <div className="reveal-scale relative rounded-2xl overflow-hidden bg-[#081433] border border-[#C9A961]/30 shadow-xl">
+          <div className="absolute inset-0 opacity-20">
+            <Image
+              src="/images/herobg.png"
+              alt="Kathmandu Summit Banner"
+              fill
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              quality={75}
+              className="object-cover"
+            />
+          </div>
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(100deg, rgba(8,20,51,0.96) 0%, rgba(15,36,84,0.88) 55%, rgba(8,20,51,0.75) 100%)",
+            }}
+          />
+          <div className="relative z-10 p-6 sm:p-12 lg:p-14">
+            <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 pb-8 sm:pb-10 border-b border-white/10">
+              <div className="max-w-2xl">
+                <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[#F2D58B] mb-3">
+                  <span className="h-px w-6 bg-[#C9A961]" />
+                  5–7 March 2027 &middot; Kathmandu, Nepal
+                </div>
+                <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-white font-bold leading-tight mb-3">
+                  Join 300+ Global Delegates from 30+ Countries in the Heart of
+                  the Himalayas
+                </h2>
+                <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+                  Explore the full conference theme, venue details, travel &amp;
+                  heritage highlights, and co-organizing institutions for Asia ADR
+                  Summit &amp; 2nd Nepal ADR Week 2027.
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row lg:flex-col gap-3 w-full lg:w-auto shrink-0">
+                <a
+                  href={REGISTER_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-gold-sheen inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-gradient-to-b from-[#D4AF37] to-[#B08A2E] hover:from-[#E0BD49] hover:to-[#C0993A] text-white text-xs font-bold uppercase tracking-[0.15em] shadow-lg transition-all whitespace-nowrap"
+                >
+                  Register Now <ArrowUpRight className="w-4 h-4" />
+                </a>
+                <Link
+                  href={SUMMIT_PATH}
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md border border-white/30 hover:border-[#E6C87A] hover:bg-white/10 text-white text-xs font-semibold uppercase tracking-[0.15em] transition-all whitespace-nowrap"
+                >
+                  View Summit Page <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Animated Summit Impact Counters */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 pt-8">
+              <AnimatedCounter end={45} suffix="+" label="Expert Speakers" />
+              <AnimatedCounter end={30} suffix="+" label="Countries" />
+              <AnimatedCounter end={3} suffix="" label="Conference Days" />
+              <AnimatedCounter end={300} suffix="+" label="Global Delegates" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function LatestNews() {
   const { blogs, loading } = useBlogs();
-  const displayBlogs = blogs.slice(0, 6);
+  const displayBlogs = blogs.slice(0, 4);
 
   return (
-    <section className="py-16 sm:py-20 bg-white">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-8">
-        <h2 className="text-center font-serif text-3xl sm:text-4xl md:text-5xl text-primary mb-12 sm:mb-16 reveal">
-          NIAC Activities
-        </h2>
+    <section className="section-auto py-16 sm:py-24 bg-white">
+      <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
+          <div>
+            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#9F8320] mb-2">
+              <span className="h-px w-6 bg-[#C9A961]" />
+              Updates &amp; Publications
+            </div>
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-[42px] text-[#0B1D48] font-bold leading-tight">
+              NIAC Activities
+            </h2>
+          </div>
+          <Link
+            href="/blogs"
+            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#0B1D48] hover:text-[#9F8320] transition-colors"
+          >
+            View All Articles <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="animate-pulse">
-                <div className="aspect-[350/250] bg-surface-container-high" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[1, 2, 3, 4].map((i) => (
+              <div
+                key={i}
+                className="animate-pulse rounded-xl overflow-hidden border border-slate-200"
+              >
+                <div className="aspect-[16/11] bg-slate-200" />
                 <div className="p-5 space-y-3">
-                  <div className="h-5 bg-surface-container-high rounded w-3/4" />
-                  <div className="h-4 bg-surface-container-high rounded w-full" />
-                  <div className="h-4 bg-surface-container-high rounded w-1/3" />
+                  <div className="h-4 bg-slate-200 rounded w-1/3" />
+                  <div className="h-5 bg-slate-200 rounded w-3/4" />
+                  <div className="h-4 bg-slate-100 rounded w-full" />
                 </div>
               </div>
             ))}
@@ -413,45 +525,53 @@ function LatestNews() {
               <Link
                 key={blog.slug || blog.id}
                 href={`/blogs/${blog.slug}`}
-                className="group block reveal"
-                style={{ transitionDelay: `${i * 80}ms` }}
+                className="group flex flex-col reveal rounded-xl overflow-hidden bg-white border border-slate-200/80 shadow-sm hover:shadow-[0_16px_36px_rgba(11,29,72,0.1)] hover:border-[#C9A961]/50 hover:-translate-y-1 transition-all duration-300"
+                style={{ transitionDelay: `${i * 70}ms` }}
               >
-                <div className="overflow-hidden">
+                <div className="relative aspect-[16/11] overflow-hidden bg-slate-100">
                   {blog.featured_image ? (
                     <img
-                      className="w-full aspect-[350/250] object-cover transition-transform duration-500 group-hover:scale-105"
-                      src={blog?.featured_image}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      src={blog.featured_image}
                       alt={blog.title}
                     />
                   ) : (
-                    <div className="w-full aspect-[350/250] bg-[#f5f5f5] flex items-center justify-center text-[#999] text-sm">
-                      No image
+                    <div className="w-full h-full flex items-center justify-center text-slate-400 text-xs">
+                      NIAC Update
                     </div>
                   )}
-                </div>
-                <div className="p-5 bg-white">
-                  <h5 className="font-serif text-lg text-primary mb-2 line-clamp-2 group-hover:text-[#9f8320] transition-colors">
-                    {blog.title}
-                  </h5>
-                  {blog.excerpt && (
-                    <p className="text-sm text-[#666] leading-relaxed mb-3 line-clamp-2">
-                      {blog.excerpt.replace(/<[^>]*>/g, "")}
-                    </p>
+                  {blog.category && (
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#081433]/90 text-[10px] font-bold uppercase tracking-wider text-[#F2D58B]">
+                      {blog.category}
+                    </span>
                   )}
-                  <span className="text-xs text-[#999]">
+                </div>
+                <div className="p-5 flex flex-col flex-1">
+                  <span className="text-[11px] font-medium text-slate-400 mb-2">
                     {blog.published_date
                       ? new Date(blog.published_date).toLocaleDateString(
                           "en-US",
-                          { month: "long", day: "numeric", year: "numeric" },
+                          { month: "long", day: "numeric", year: "numeric" }
                         )
                       : ""}
+                  </span>
+                  <h3 className="font-serif text-lg font-bold text-[#0B1D48] mb-2 line-clamp-2 group-hover:text-[#9F8320] transition-colors leading-snug">
+                    {blog.title}
+                  </h3>
+                  {blog.excerpt && (
+                    <p className="text-xs sm:text-sm text-slate-500 leading-relaxed mb-4 line-clamp-2 flex-1">
+                      {blog.excerpt.replace(/<[^>]*>/g, "")}
+                    </p>
+                  )}
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#9F8320] group-hover:text-[#0B1D48] transition-colors mt-auto">
+                    Read Article <ArrowRight className="w-3.5 h-3.5" />
                   </span>
                 </div>
               </Link>
             ))}
           </div>
         ) : (
-          <p className="text-center text-on-surface-variant text-sm py-20">
+          <p className="text-center text-slate-500 text-sm py-16">
             No news articles yet.
           </p>
         )}
@@ -460,28 +580,91 @@ function LatestNews() {
   );
 }
 
+function BulletinSection() {
+  const { bulletins, loading } = useBulletins();
+  if (!loading && bulletins.length === 0) return null;
+
+  return (
+    <section className="py-16 sm:py-20 bg-[#F6F7FA] border-t border-slate-200/70">
+      <div className="max-w-[1100px] mx-auto px-5 sm:px-8">
+        <div className="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-10 shadow-sm">
+          <div className="lg:col-span-5">
+            {loading ? (
+              <div className="animate-pulse aspect-[4/3] bg-slate-200 rounded-xl" />
+            ) : (
+              <div className="overflow-hidden rounded-xl border border-slate-200 shadow-md">
+                <img
+                  className="w-full h-auto max-h-[360px] object-cover"
+                  src={bulletins[0].image_url}
+                  alt={bulletins[0].title}
+                />
+              </div>
+            )}
+          </div>
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#9F8320] mb-3">
+              <span className="h-px w-6 bg-[#C9A961]" />
+              NIAC Publication
+            </div>
+            <h2 className="font-serif text-2xl sm:text-3xl text-[#0B1D48] font-bold mb-4 leading-snug">
+              {loading ? "NIAC Bulletin" : bulletins[0].title}
+            </h2>
+            {!loading && bulletins[0].description && (
+              <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                {bulletins[0].description}
+              </p>
+            )}
+            <Link
+              href="/blogs"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#0B1D48] hover:bg-[#132C6B] text-white text-xs font-bold uppercase tracking-[0.14em] transition-colors"
+            >
+              Explore Publications <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function QuoteSection() {
   return (
-    <section className="relative py-20 sm:py-28 overflow-hidden">
+    <section className="section-auto relative py-20 sm:py-28 overflow-hidden bg-[#081433]">
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-[#10246e]/40 z-10" />
-        <img
-          className="w-full h-full object-cover"
-          src="https://niac.asia/wp-content/uploads/2015/12/placeholder.gif"
-          alt="Background"
+        <Image
+          className="object-cover opacity-25"
+          src="/images/lawbg.jpg"
+          alt="Dispute Resolution Heritage"
+          fill
+          sizes="100vw"
+          quality={75}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(8,20,51,0.85) 0%, rgba(11,29,72,0.88) 100%)",
+          }}
         />
       </div>
-      <div className="relative z-20 max-w-[900px] mx-auto px-4 sm:px-8 text-center">
-        <h5 className="text-white text-xl sm:text-2xl leading-relaxed font-light italic mb-6">
-          &ldquo;Discourage litigation. Persuade your neighbours to compromise
-          whenever you can. Point out to them how the nominal winner is often
-          the real loser &ndash; in fees, and expenses, and waste of time. As a
+      <div className="relative z-20 max-w-[880px] mx-auto px-5 sm:px-8 text-center reveal">
+        <div className="font-serif text-6xl text-[#C9A961]/60 leading-none mb-2">
+          &ldquo;
+        </div>
+        <blockquote className="text-white font-serif text-xl sm:text-2xl md:text-[26px] leading-relaxed font-normal italic mb-6">
+          Discourage litigation. Persuade your neighbours to compromise whenever
+          you can. Point out to them how the nominal winner is often the real
+          loser &ndash; in fees, and expenses, and waste of time. As a
           peace-maker, the lawyer has a superior opportunity of being a good
-          man. There will still be business enough.&rdquo;
-        </h5>
-        <p className="text-[#9f8320] text-lg font-semibold">
-          &ndash; Abraham Lincoln
-        </p>
+          man. There will still be business enough.
+        </blockquote>
+        <div className="inline-flex items-center gap-3">
+          <span className="h-px w-8 bg-[#C9A961]/60" />
+          <p className="text-[#F2D58B] text-sm sm:text-base font-semibold tracking-wider uppercase">
+            Abraham Lincoln
+          </p>
+          <span className="h-px w-8 bg-[#C9A961]/60" />
+        </div>
       </div>
     </section>
   );
@@ -489,39 +672,40 @@ function QuoteSection() {
 
 function ApcamSection() {
   return (
-    <section className="py-16 sm:py-20 bg-white">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-8">
-        <h2 className="font-serif text-3xl sm:text-4xl text-primary mb-10 reveal">
-          APCAM
-        </h2>
-        <div className="flex flex-col md:flex-row gap-20 items-start reveal">
-          <div className="shrink-0">
+    <section className="py-20 sm:py-24 bg-white">
+      <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
+        <div className="reveal rounded-2xl border border-slate-200/90 bg-gradient-to-br from-white via-[#FAFBFD] to-[#F5F1E6]/40 p-8 sm:p-12 flex flex-col md:flex-row gap-10 md:gap-14 items-center shadow-sm">
+          <div className="shrink-0 bg-white p-6 rounded-xl border border-slate-200/80 shadow-sm">
             <img
-              className="w-[150px] h-auto"
+              className="w-[140px] sm:w-[160px] h-auto object-contain"
               src="/images/apcam-logo.png"
-              alt="APCAM"
+              alt="APCAM — Asia Pacific Centre for Arbitration & Mediation"
               onError={(e) => {
                 e.target.style.display = "none";
               }}
             />
           </div>
           <div>
-            <p className="text-sm sm:text-base leading-relaxed text-[#555] mb-8">
+            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#9F8320] mb-2">
+              <span className="h-px w-6 bg-[#C9A961]" />
+              Regional Institutional Network
+            </div>
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#0B1D48] font-bold mb-4">
+              APCAM
+            </h2>
+            <p className="text-sm sm:text-base leading-relaxed text-slate-600 mb-7">
               APCAM (Asia Pacific Centre for Arbitration &amp; Mediation) is an
-              international ADR center formed jointly by about ten arbitration
-              and mediation centers from the Asia-Pacific countries, which host
-              APCAM centers in their respective countries. APCAM caters to the
-              requirement of international and cross-border business disputes,
-              and help the business community to resolve their international
-              commercial and business disputes by mediation or arbitration under
-              a single set of Mediation and Arbitration Rules and with a uniform
-              fee structure in all the member countries to minimize the hassle
-              of adhering to different laws or fees of different institutions.
+              international ADR center formed jointly by leading arbitration and
+              mediation institutions across Asia-Pacific countries. APCAM
+              enables businesses to resolve cross-border commercial disputes
+              under a single harmonized set of Mediation and Arbitration Rules
+              with a uniform fee structure across all member jurisdictions.
             </p>
-            <Link href="/apcam">
-              <button className="border-2 border-[#ddd] text-[#555] px-8 py-3 text-[12px] font-semibold tracking-[0.1em] uppercase hover:bg-[#10246e] hover:border-[#10246e] hover:text-white transition-all duration-300 rounded-sm">
-                Learn More
-              </button>
+            <Link
+              href="/apcam"
+              className="inline-flex items-center gap-2 border-2 border-[#0B1D48] text-[#0B1D48] px-7 py-3 text-xs font-bold tracking-[0.14em] uppercase hover:bg-[#0B1D48] hover:text-white transition-all duration-300 rounded-md"
+            >
+              Explore APCAM <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
@@ -536,10 +720,14 @@ function RequestCallback() {
     name: "",
     phone: "",
   });
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setSubmitting(true);
+    setErrorMsg("");
     try {
       const res = await fetch(`${API_URL}/callback-requests/`, {
         method: "POST",
@@ -552,177 +740,129 @@ function RequestCallback() {
       });
       if (res.ok) {
         setSubmitted(true);
-        setFormData({ service: "Mediation", name: "", phone: "" });
+        setFormData({ service: "Arbitration", name: "", phone: "" });
+      } else {
+        setErrorMsg("Unable to submit right now. Please try again.");
       }
-    } catch {}
+    } catch {
+      setErrorMsg("Network error. Please try again shortly.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
-    <section className="relative py-16 sm:py-20 overflow-hidden">
+    <section className="section-auto relative py-20 sm:py-24 overflow-hidden bg-[#081433]">
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-[#19256e]/50 z-10" />
-        <img
-          className="w-full h-full object-cover"
-          src="https://niac.asia/wp-content/uploads/2015/12/placeholder.gif"
-          alt="Background"
+        <Image
+          className="object-cover opacity-20"
+          src="/images/herobg.png"
+          alt="Kathmandu Skyline"
+          fill
+          sizes="100vw"
+          quality={75}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(120deg, rgba(8,20,51,0.95) 0%, rgba(15,36,84,0.88) 100%)",
+          }}
         />
       </div>
-      <div className="relative z-20 max-w-[1200px] mx-auto px-4 sm:px-8">
-        <div className="max-w-3xl">
-          <h3 className="text-white text-3xl sm:text-3xl font-bold font-serif mb-4 reveal">
-            REQUEST A CALL BACK
-          </h3>
-          <p className="text-white/80 text-base mb-8 reveal">
-            Send us an email and we&apos;ll get in touch shortly, or phone
-            between 8:00 and 18:00 Monday to Friday &mdash; we would be
-            delighted to speak.
-          </p>
-          {submitted ? (
-            <div className="bg-white/10 text-white p-6 rounded-sm reveal">
-              <p className="text-lg font-medium">
-                Thank you! We&apos;ll call you back soon.
-              </p>
+
+      <div className="relative z-20 max-w-[1200px] mx-auto px-5 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-5 reveal">
+            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#F2D58B] mb-3">
+              <span className="h-px w-6 bg-[#C9A961]" />
+              Secretariat Assistance
             </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="reveal">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <select
-                  value={formData.service}
-                  onChange={(e) =>
-                    setFormData({ ...formData, service: e.target.value })
-                  }
-                  className="bg-white/10 border border-white/20 text-white px-4 py-4 text-sm appearance-none focus:outline-none focus:border-[#9f8320] transition-colors rounded-sm"
-                >
-                  <option value="Mediation" className="text-[#333]">
-                    Mediation
-                  </option>
-                  <option value="Arbitration" className="text-[#333]">
-                    Arbitration
-                  </option>
-                  <option value="Adjudication" className="text-[#333]">
-                    Adjudication
-                  </option>
-                  <option value="Med-Arb/ Arb-Med" className="text-[#333]">
-                    Med-Arb/ Arb-Med
-                  </option>
-                </select>
-                <input
-                  type="text"
-                  placeholder="First name"
-                  value={formData.name}
-                  onChange={(e) =>
-                    setFormData({ ...formData, name: e.target.value })
-                  }
-                  required
-                  className="bg-white/10 border border-white/20 text-white px-4 py-4 text-sm placeholder:text-white/50 focus:outline-none focus:border-[#9f8320] transition-colors rounded-sm"
-                />
-                <input
-                  type="tel"
-                  placeholder="Phone number"
-                  value={formData.phone}
-                  onChange={(e) =>
-                    setFormData({ ...formData, phone: e.target.value })
-                  }
-                  required
-                  className="bg-white/10 border border-white/20 text-white px-4 py-4 text-sm placeholder:text-white/50 focus:outline-none focus:border-[#9f8320] transition-colors rounded-sm"
-                />
-                <button
-                  type="submit"
-                  className="bg-[#9f8320] hover:bg-[#b89a2e] text-white px-8 py-4 text-[13px] font-semibold tracking-[0.1em] uppercase transition-all duration-300 flex items-center justify-center gap-2 rounded-sm"
-                >
-                  Submit <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </form>
-          )}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ImageSlider() {
-  const slides = [
-    { id: 1, src: "/images/niac-slider-1.png" },
-    { id: 2, src: "/images/niac-slider-2.png" },
-    { id: 3, src: "/images/niac-slider-3.png" },
-    { id: 4, src: "/images/niac-slider-4.png" },
-    { id: 5, src: "/images/niac-slider-5.png" },
-  ];
-
-  const [current, setCurrent] = useState(0);
-  const len = slides.length;
-
-  const next = () => setCurrent((c) => (c + 1) % len);
-  const prev = () => setCurrent((c) => (c - 1 + len) % len);
-
-  useEffect(() => {
-    const timer = setInterval(next, 4000);
-    return () => clearInterval(timer);
-  }, []);
-
-  return (
-    <section className="relative w-full overflow-hidden bg-white">
-      <div
-        className="relative w-full"
-        style={{ height: "clamp(300px, 50vw, 700px)" }}
-      >
-        {slides.map((slide, i) => (
-          <div
-            key={slide.id}
-            className="absolute inset-0 transition-opacity duration-700"
-            style={{ opacity: i === current ? 1 : 0 }}
-          >
-            <img
-              className="w-full h-full object-cover"
-              src={slide.src}
-              alt={`Slide ${slide.id}`}
-            />
+            <h2 className="text-white text-3xl sm:text-4xl font-bold font-serif mb-4 leading-tight">
+              Request a Call Back
+            </h2>
+            <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Need guidance on initiating an arbitration, mediation, or summit
+              participation? Leave your details and our secretariat will reach
+              out between 8:00 and 18:00, Monday to Friday.
+            </p>
           </div>
-        ))}
-        <button
-          onClick={prev}
-          className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/40 text-white hover:bg-black/60 transition-colors z-10"
-          aria-label="Previous slide"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <path d="M15 18l-6-6 6-6" />
-          </svg>
-        </button>
-        <button
-          onClick={next}
-          className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/40 text-white hover:bg-black/60 transition-colors z-10"
-          aria-label="Next slide"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <path d="M9 18l6-6-6-6" />
-          </svg>
-        </button>
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
-          {slides.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setCurrent(i)}
-              className={`w-3 h-3 rounded-full transition-colors ${i === current ? "bg-white" : "bg-white/40"}`}
-              aria-label={`Go to slide ${i + 1}`}
-            />
-          ))}
+
+          <div className="lg:col-span-7 reveal">
+            {submitted ? (
+              <div className="bg-[#0F2454]/90 border border-[#C9A961]/45 text-white p-8 rounded-xl flex items-start gap-4">
+                <CheckCircle2 className="w-7 h-7 text-[#E6C87A] shrink-0 mt-0.5" />
+                <div>
+                  <h3 className="font-serif text-xl font-bold mb-1">
+                    Request Received
+                  </h3>
+                  <p className="text-sm text-slate-200">
+                    Thank you for contacting NIAC. Our secretariat team will
+                    call you back shortly.
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <form
+                onSubmit={handleSubmit}
+                className="bg-[#0F2454]/80 border border-white/15 p-6 sm:p-8 rounded-xl"
+              >
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <select
+                    value={formData.service}
+                    onChange={(e) =>
+                      setFormData({ ...formData, service: e.target.value })
+                    }
+                    className="bg-white/10 border border-white/20 text-white px-4 py-3.5 text-sm focus:outline-none focus:border-[#C9A961] transition-colors rounded-md"
+                  >
+                    <option value="Arbitration" className="text-slate-900">
+                      Arbitration
+                    </option>
+                    <option value="Mediation" className="text-slate-900">
+                      Mediation
+                    </option>
+                    <option value="Adjudication" className="text-slate-900">
+                      Adjudication
+                    </option>
+                    <option value="Med-Arb/ Arb-Med" className="text-slate-900">
+                      Med-Arb / Arb-Med
+                    </option>
+                  </select>
+                  <input
+                    type="text"
+                    placeholder="Your Full Name"
+                    value={formData.name}
+                    onChange={(e) =>
+                      setFormData({ ...formData, name: e.target.value })
+                    }
+                    required
+                    className="bg-white/10 border border-white/20 text-white px-4 py-3.5 text-sm placeholder:text-slate-300/60 focus:outline-none focus:border-[#C9A961] transition-colors rounded-md"
+                  />
+                  <input
+                    type="tel"
+                    placeholder="Phone Number"
+                    value={formData.phone}
+                    onChange={(e) =>
+                      setFormData({ ...formData, phone: e.target.value })
+                    }
+                    required
+                    className="bg-white/10 border border-white/20 text-white px-4 py-3.5 text-sm placeholder:text-slate-300/60 focus:outline-none focus:border-[#C9A961] transition-colors rounded-md"
+                  />
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="bg-gradient-to-b from-[#D4AF37] to-[#B08A2E] hover:from-[#E0BD49] hover:to-[#C0993A] disabled:opacity-60 text-white px-7 py-3.5 text-xs font-bold tracking-[0.15em] uppercase transition-all flex items-center justify-center gap-2 rounded-md shadow-md"
+                  >
+                    {submitting ? "Submitting..." : "Request Call Back"}
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+                {errorMsg && (
+                  <p className="text-xs text-rose-300 mt-3">{errorMsg}</p>
+                )}
+              </form>
+            )}
+          </div>
         </div>
       </div>
     </section>
@@ -732,17 +872,17 @@ function ImageSlider() {
 export default function Home() {
   return (
     <>
-      <RevealObserver />
       <HeroSection />
-      <CtaSection />
+      <PractitionerQuickBar />
       <ServicesSection />
-
       <WhyChooseUs />
+      <SummitFeatureBanner />
       <LatestNews />
+      <BulletinSection />
       <QuoteSection />
       <ApcamSection />
       <RequestCallback />
-      <ImageSlider />
+      <PhotoGallery limit={8} showHeader={true} showViewAllLink={true} />
     </>
   );
 }

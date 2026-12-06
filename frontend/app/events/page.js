@@ -14,26 +14,6 @@ import {
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
 
-function ScrollReveal() {
-  useEffect(() => {
-    const els = () => document.querySelectorAll(".reveal");
-    const cb = (entries) =>
-      entries.forEach((e) => {
-        if (e.isIntersecting) e.target.classList.add("active");
-      });
-    const obs = new IntersectionObserver(cb, { threshold: 0.08 });
-    const scan = () => els().forEach((el) => obs.observe(el));
-    scan();
-    const mo = new MutationObserver(scan);
-    mo.observe(document.body, { childList: true, subtree: true });
-    return () => {
-      obs.disconnect();
-      mo.disconnect();
-    };
-  }, []);
-  return null;
-}
-
 function EventCard({ event, index }) {
   const isUpcoming =
     event.event_start_date && new Date(event.event_start_date) > new Date();
@@ -113,13 +93,25 @@ function EventCard({ event, index }) {
             View Details
             <ChevronRight className="w-3.5 h-3.5" />
           </Link>
-          <Link
-            href={`/events/${event.slug}/register`}
-            className="ml-auto inline-flex items-center gap-1.5 text-sm font-semibold bg-[#9F8320]/10 hover:bg-[#9F8320]/20 text-[#9F8320] px-4 py-2 rounded-lg transition-all"
-          >
-            Register
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </Link>
+          {event.slug === "asia-adr-summit-2026-2nd-nepal-adr-week" ? (
+            <a
+              href="https://register.niac.org.np/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-auto inline-flex items-center gap-1.5 text-sm font-semibold bg-[#9F8320]/10 hover:bg-[#9F8320]/20 text-[#9F8320] px-4 py-2 rounded-lg transition-all"
+            >
+              Register
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+          ) : (
+            <Link
+              href={`/events/${event.slug}/register`}
+              className="ml-auto inline-flex items-center gap-1.5 text-sm font-semibold bg-[#9F8320]/10 hover:bg-[#9F8320]/20 text-[#9F8320] px-4 py-2 rounded-lg transition-all"
+            >
+              Register
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+          )}
         </div>
       </div>
     </article>
@@ -142,10 +134,8 @@ export default function EventsPage() {
 
   return (
     <>
-      <ScrollReveal />
-
       {/* Hero */}
-      <section className="relative pt-32 pb-24 md:pt-40 md:pb-32 bg-navy overflow-hidden">
+      <section className="relative pt-36 pb-20 md:pt-44 md:pb-28 bg-navy overflow-hidden">
         <div
           className="absolute inset-0 opacity-[0.12]"
           style={{

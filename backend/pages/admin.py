@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.utils.html import format_html
-from .models import Service, ServiceImage, ContactMessage, Appointment, AppointmentDay, AvailableHours, Team, Blog, Bulletin, Event, CallbackRequest
+from .models import Service, ServiceImage, ContactMessage, Appointment, AppointmentDay, AvailableHours, Team, Blog, Bulletin, Event, CallbackRequest, GalleryPhoto
 
 
 admin.site.site_header = "NIAC Admin"
@@ -307,3 +307,21 @@ class EventBookingAdmin(admin.ModelAdmin):
             return format_html('<a href="{}" target="_blank">View Receipt</a>', url)
         return "—"
     proof_status.short_description = "Proof"
+
+
+@admin.register(GalleryPhoto)
+class GalleryPhotoAdmin(admin.ModelAdmin):
+    list_display = ['title', 'category', 'year', 'order', 'is_active', 'image_preview']
+    list_filter = ['category', 'is_active', 'year']
+    search_fields = ['title', 'caption', 'category']
+    list_editable = ['order', 'is_active']
+    ordering = ['order', '-created_at']
+
+    def image_preview(self, obj):
+        if obj.image:
+            return format_html(
+                '<img src="{}" style="height:48px;width:64px;object-fit:cover;border-radius:4px;" />',
+                obj.image.url,
+            )
+        return "—"
+    image_preview.short_description = "Preview"

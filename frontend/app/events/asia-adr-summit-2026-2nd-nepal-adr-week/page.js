@@ -7,7 +7,7 @@ import {
   MapPin,
   ChevronRight,
   ArrowUpRight,
-  Sparkles,
+  Cpu,
   Globe,
   Scale,
   Leaf,
@@ -26,44 +26,26 @@ import {
   TreePine,
   Sailboat,
   Plane,
+  ArrowRight,
+  Handshake,
 } from "lucide-react";
 import Image from "next/image";
+import SummitCountdown from "@/app/components/SummitCountdown";
+import { HeroBackdrop } from "@/app/components/MotionPrimitives";
 
-/* ── Scroll Reveal Observer ─────────────────────────────────────────────── */
+const REGISTER_URL = "https://register.niac.org.np/";
 
-function ScrollReveal() {
-  useEffect(() => {
-    const els = () => document.querySelectorAll(".reveal");
-    const cb = (entries) =>
-      entries.forEach((e) => {
-        if (e.isIntersecting) e.target.classList.add("active");
-      });
-    const obs = new IntersectionObserver(cb, { threshold: 0.08 });
-    const scan = () => els().forEach((el) => obs.observe(el));
-    scan();
-    const mo = new MutationObserver(scan);
-    mo.observe(document.body, { childList: true, subtree: true });
-    return () => {
-      obs.disconnect();
-      mo.disconnect();
-    };
-  }, []);
-  return null;
-}
+/* ── Global RevealController in layout.js handles all .reveal elements ─── */
 
 function Banner() {
   return (
-    <div className="text-center bg-[#9F8320] mt-8 py-4">
-      {/* <p className="reveal text-stone-600 text-lg font-light italic max-w-2xl mx-auto leading-relaxed">
-            Join us in Nepal, where professional excellence meets the spirit of
-            wonders of Nepal.
-          </p> */}
-      <p className="reveal font-serif text-xl md:text-4xl text-white font-bold px-4 mt-6">
-        Nepal is <span className="text-[#1e3a8a]">calling</span> !
+    <div className="mt-12 rounded-2xl bg-gradient-to-r from-[#081433] via-[#0F2454] to-[#081433] border border-[#C9A961]/35 text-center px-6 sm:px-10 py-10 shadow-[0_18px_40px_rgba(8,20,51,0.16)]">
+      <p className="reveal font-serif text-2xl sm:text-3xl md:text-4xl text-white font-bold">
+        Nepal is <span className="text-[#F2D58B] italic">calling</span>!
       </p>
-      <p className="reveal text-stone-500 text-white text-xl px-4 mt-2">
-        AIADR and NIAC cordially invites abritrators, mediators, jurists,
-        lawyers, engineers, management personnels, chartered accountants and
+      <p className="reveal text-slate-200/90 text-sm sm:text-base md:text-lg max-w-3xl mx-auto mt-3 leading-relaxed">
+        AIADR and NIAC cordially invite arbitrators, mediators, jurists,
+        lawyers, engineers, management professionals, chartered accountants, and
         academics to participate in this historic event.
       </p>
     </div>
@@ -157,87 +139,120 @@ function SectionDivider() {
 
 function Hero() {
   return (
-    <section className="relative h-screen min-h-[800px] flex items-center justify-center overflow-hidden">
-      {/* Full-width Background */}
-      <div className="absolute inset-0 z-0">
-        <div
-          className="absolute inset-0 z-10"
-          style={{
-            background:
-              "linear-gradient(to bottom, rgba(0,6,102,0.2) 0%, rgba(0,6,102,0.4) 50%, rgba(0,6,102,0.7) 100%)",
-          }}
-        />
-        <img
-          alt="Kathmandu cityscape with mountains"
-          className="w-full h-full object-cover"
-          src="/images/screen.png"
-        />
-      </div>
+    <section className="relative min-h-[88vh] sm:min-h-[92vh] flex items-center justify-center overflow-hidden pt-32 pb-14 sm:pt-40 sm:pb-20">
+      {/* Lightweight Responsive Himalayan Backdrop */}
+      <HeroBackdrop
+        src="/images/screen.png"
+        alt="Kathmandu cityscape with Himalayan mountains"
+        overlayStyle={{
+          background:
+            "linear-gradient(180deg, rgba(6,15,41,0.72) 0%, rgba(9,23,61,0.78) 52%, rgba(6,15,41,0.92) 100%)",
+        }}
+        radialStyle={{
+          background:
+            "radial-gradient(ellipse 70% 50% at 50% 25%, rgba(201,169,97,0.16) 0%, transparent 70%)",
+        }}
+      />
 
-      <div className="relative z-20 text-center px-5 md:px-16 max-w-5xl mx-auto pt-24">
+      <div className="relative z-20 text-center px-4 sm:px-8 max-w-6xl mx-auto w-full">
         {/* Badge */}
-        <div className="mb-6 inline-flex items-center space-x-3 bg-white/10 px-4 py-2 rounded-full border border-white/20 backdrop-blur-sm">
-          <span className="w-2 h-2 rounded-full bg-[#c9a961] animate-pulse"></span>
-          <span className="text-white font-sans text-md uppercase tracking-widest font-bold">
-            Reaching the Pinnacle of ADR in a Changing World.
+        <div className="hero-enter hero-enter-1 mb-4 sm:mb-5 inline-flex items-center gap-2.5 sm:gap-3 bg-[#081433]/85 px-4 sm:px-5 py-1.5 rounded-full border border-[#C9A961]/45">
+          <span className="h-px w-3 sm:w-4 bg-[#C9A961]" />
+          <span className="text-[#F2D58B] font-sans text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.2em] font-semibold">
+            Reaching the Pinnacle of ADR in a Changing World
           </span>
+          <span className="h-px w-3 sm:w-4 bg-[#C9A961]" />
         </div>
 
         {/* Title */}
-        <p
+        <h1
           id="title"
-          className="text-white font-serif font-bold text-7xl md:text-7xl mb-6 leading-tight"
+          className="hero-enter hero-enter-2 text-white font-serif font-bold text-[34px] sm:text-5xl md:text-6xl lg:text-[68px] mb-4 sm:mb-5 leading-[1.1] tracking-tight"
         >
-          Asia ADR Summit & <br />
-          <span className="text-[#c9a961] italic">Nepal ADR Week 2026</span>
-        </p>
+          Asia ADR Summit &amp;{" "}
+          <span className="block sm:inline text-transparent bg-clip-text bg-gradient-to-r from-[#F2D58B] via-[#D8B665] to-[#C9A961] italic">
+            Nepal ADR Week 2027
+          </span>
+        </h1>
 
         {/* Subtitle */}
-        <p className="text-white font-sans text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
-          AIADR and NIAC cordially invites abritrators, mediators, jurists,
-          lawyers, engineers, management personnels, chartered accountants and
-          academics to participate in this historic event.
+        <p className="hero-enter hero-enter-3 text-slate-200/90 font-sans text-sm sm:text-base md:text-lg max-w-3xl mx-auto mb-7 sm:mb-8 leading-relaxed">
+          AIADR and NIAC cordially invite arbitrators, mediators, jurists,
+          lawyers, engineers, management professionals, chartered accountants,
+          and academics to participate in this historic event in Kathmandu.
         </p>
+
+        {/* Live Summit Countdown */}
+        <div className="hero-enter hero-enter-4 mb-8 sm:mb-9">
+          <SummitCountdown variant="hero" />
+        </div>
 
         {/* Hero CTAs */}
         <div
           id="register"
-          className="flex flex-col md:flex-row items-center justify-center gap-6 mb-16"
+          className="hero-enter hero-enter-5 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4 mb-10 sm:mb-12"
         >
-          <Link
-            href="/events/asia-adr-summit-2026-2nd-nepal-adr-week/register"
+          <a
+            href={REGISTER_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-gradient-to-b from-[#D4AF37] to-[#C5A059] text-white px-10 py-5 rounded font-sans text-sm hover:scale-105 transition-all uppercase tracking-widest min-w-[220px] shadow-lg shadow-[#C5A059]/30 font-semibold text-center"
+            className="btn-gold-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-b from-[#D4AF37] to-[#B08A2E] hover:from-[#E0BD49] hover:to-[#C0993A] text-white px-8 sm:px-9 py-3.5 sm:py-4 rounded-md font-sans text-xs sm:text-sm uppercase tracking-[0.16em] sm:min-w-[230px] shadow-lg hover:-translate-y-0.5 transition-all font-bold"
           >
             Register Now
-          </Link>
-          <span className="border-2 border-white/40 text-white px-10 py-5 rounded font-sans text-sm hover:bg-white/10 hover:border-white transition-all uppercase tracking-widest min-w-[220px] font-semibold text-center cursor-default">
-            Explore Events
-          </span>
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
+          <a
+            href="#about"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-white/40 bg-[#081433]/60 hover:bg-[#0F2454]/80 hover:border-[#E6C87A] text-white px-8 sm:px-9 py-3.5 sm:py-4 rounded-md font-sans text-xs sm:text-sm uppercase tracking-[0.16em] sm:min-w-[230px] transition-all font-semibold"
+          >
+            Explore Summit Details
+            <ArrowRight className="w-4 h-4" />
+          </a>
         </div>
 
-        {/* Event Highlights (Glass Cards) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white/5 backdrop-blur-md border border-white/10 p-6 rounded-lg text-white">
-            <Calendar className="text-[#c9a961] mb-4 w-10 h-10 mx-auto" />
-            <h3 className="font-bold text-lg mb-1">5-7 March 2027</h3>
-            <p className="text-sm opacity-70">Main Summit & Workshops</p>
+        {/* Event Highlights (4 Crisp Translucent Navy Cards — zero blur lag) */}
+        <div className="hero-enter hero-enter-6 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 max-w-5xl mx-auto">
+          <div className="bg-[#081433]/78 border border-white/15 hover:border-[#C9A961]/55 hover:-translate-y-0.5 p-3.5 sm:p-5 rounded-xl text-white transition-all">
+            <Calendar className="text-[#E6C87A] mb-2 sm:mb-2.5 w-6 h-6 sm:w-8 sm:h-8 mx-auto" />
+            <h3 className="font-serif font-bold text-sm sm:text-lg mb-0.5">
+              5–7 March 2027
+            </h3>
+            <p className="text-[11px] sm:text-xs text-slate-300/80">
+              Main Summit &amp; Workshops
+            </p>
           </div>
-          <div className="bg-white/5 backdrop-blur-md border border-white/10 p-6 rounded-lg text-white">
-            <MapPin className="text-[#c9a961] mb-4 w-10 h-10 mx-auto" />
-            <h3 className="font-bold text-lg mb-1">Kathmandu, Nepal</h3>
-            <p className="text-sm opacity-70">The Gateway to the Himalayas</p>
+          <div className="bg-[#081433]/78 border border-white/15 hover:border-[#C9A961]/55 hover:-translate-y-0.5 p-3.5 sm:p-5 rounded-xl text-white transition-all">
+            <MapPin className="text-[#E6C87A] mb-2 sm:mb-2.5 w-6 h-6 sm:w-8 sm:h-8 mx-auto" />
+            <h3 className="font-serif font-bold text-sm sm:text-lg mb-0.5">
+              Kathmandu, Nepal
+            </h3>
+            <p className="text-[11px] sm:text-xs text-slate-300/80">
+              Gateway to the Himalayas
+            </p>
           </div>
-          <div className="bg-white/5 backdrop-blur-md border border-white/10 p-6 rounded-lg text-white">
-            <Users className="text-[#c9a961] mb-4 w-10 h-10 mx-auto" />
-            <h3 className="font-bold text-lg mb-1">45+ Speakers</h3>
-            <p className="text-sm opacity-70">Elite Networking Opportunities</p>
+          <div className="bg-[#081433]/78 border border-white/15 hover:border-[#C9A961]/55 hover:-translate-y-0.5 p-3.5 sm:p-5 rounded-xl text-white transition-all">
+            <Users className="text-[#E6C87A] mb-2 sm:mb-2.5 w-6 h-6 sm:w-8 sm:h-8 mx-auto" />
+            <h3 className="font-serif font-bold text-sm sm:text-lg mb-0.5">
+              45+ Speakers
+            </h3>
+            <p className="text-[11px] sm:text-xs text-slate-300/80">
+              Elite Networking Opportunities
+            </p>
           </div>
+          <Link
+            href="/supporting-organizations"
+            className="bg-[#081433]/78 border border-white/15 hover:border-[#C9A961]/60 hover:bg-[#0F2454]/85 hover:-translate-y-0.5 p-3.5 sm:p-5 rounded-xl text-white transition-all block"
+          >
+            <Handshake className="text-[#E6C87A] mb-2 sm:mb-2.5 w-6 h-6 sm:w-8 sm:h-8 mx-auto" />
+            <h3 className="font-serif font-bold text-sm sm:text-lg mb-0.5">
+              40+ Partners
+            </h3>
+            <p className="text-[11px] sm:text-xs text-slate-300/80">
+              Supporting Organizations
+            </p>
+          </Link>
         </div>
       </div>
-
-      {/* Bottom Fade */}
     </section>
   );
 }
@@ -246,7 +261,10 @@ function Hero() {
 
 function Stats() {
   return (
-    <section id="stats" className="bg-[#10245f] py-14 md:py-16">
+    <section
+      id="stats"
+      className="bg-[#0B1D48] border-y border-[#C9A961]/25 py-14 md:py-16"
+    >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
           <Counter end={45} label="Expert Speakers" />
@@ -346,7 +364,7 @@ function About() {
       />
       <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-8 ">
         <SectionHeading subtitle="The Asian Institute of Alternative Dispute Resolution (AIADR) and the Nepal International ADR Centre (NIAC) are pleased to announce the Asia ADR Summit 2027 and the 2nd Nepal ADR Week, a landmark international event dedicated to advancing the field of Alternative Dispute Resolution (ADR).">
-          Nepal ADR Week 2026
+          Nepal ADR Week 2027
         </SectionHeading>
 
         <div className="grid grid-cols-1 mt-16 lg:grid-cols-2 gap-16 lg:gap-20 items-start">
@@ -415,7 +433,7 @@ function About() {
             Nepal is <span className="text-[#1e3a8a]">calling</span> !
           </p>
           <p className="reveal text-stone-500 text-base mt-2">
-            Join NIAC and AIADR for the Asia ADR Summit and Nepal ADR Week 2026.
+            Join NIAC and AIADR for the Asia ADR Summit and Nepal ADR Week 2027.
           </p>
         </div> */}
         <Banner />
@@ -543,7 +561,7 @@ function NepalGallery() {
   return (
     <section className="py-12 md:pb-24 bg-stone-50/60">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-8">
-        <SectionHeading subtitle="Nepal — a land of peace, natural beauty, and cultural richness, hosting the world for the Asia ADR Summit 2026.">
+        <SectionHeading subtitle="Nepal — a land of peace, natural beauty, and cultural richness, hosting the world for the Asia ADR Summit 2027.">
           Welcome to Nepal
         </SectionHeading>
 
@@ -653,7 +671,7 @@ function ExploreNepal() {
 
         <p className="reveal text-stone-600 text-center text-base md:text-lg max-w-4xl mx-auto leading-relaxed mb-16">
           To fully experience the breathtaking landscapes and deep serenity of
-          Nepal while attending the Asia ADR Summit and Nepal ADR Week 2026, you
+          Nepal while attending the Asia ADR Summit and Nepal ADR Week 2027, you
           can easily blend professional networking with world-class nature
           excursions.
         </p>
@@ -1002,7 +1020,7 @@ function Theme() {
       <div
         className="absolute inset-0 opacity-[0.2]"
         style={{
-          backgroundImage: "url('images/possibility1.jpg')",
+          backgroundImage: "url('/images/possibility1.jpg')",
         }}
       />
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] opacity-[0.08] pointer-events-none">
@@ -1050,7 +1068,7 @@ function Topics() {
       desc: "Exploring how dispute resolution adapts to geopolitical shifts and economic volatility.",
     },
     {
-      icon: Sparkles,
+      icon: Cpu,
       title: "The Future of Arbitration, Mediation, and AI",
       desc: "Examining the intersection of technology and traditional dispute resolution mechanisms.",
     },
@@ -1276,7 +1294,7 @@ function LookingAhead() {
             Nepal is <span className="text-[#1e3a8a]">calling</span> !
           </p>
           <p className="reveal text-stone-500 text-base mt-2">
-            Join NIAC and AIADR for the Asia ADR Summit and Nepal ADR Week 2026.
+            Join NIAC and AIADR for the Asia ADR Summit and Nepal ADR Week 2027.
           </p>
         </div>
       </div>
@@ -1313,15 +1331,15 @@ function Cta() {
         </p>
 
         <div className="reveal flex flex-wrap justify-center gap-4">
-          <Link
-            href="/events/asia-adr-summit-2026-2nd-nepal-adr-week/register"
+          <a
+            href={REGISTER_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex items-center gap-3 bg-[#9F8320] hover:bg-[#9F8320]/90 text-white font-semibold px-10 py-5 text-sm tracking-wider uppercase transition-all duration-500 shadow-lg shadow-[#9F8320]/20 rounded-lg"
+            className="group inline-flex items-center gap-3 bg-gradient-to-b from-[#D4AF37] to-[#B08A2E] hover:from-[#E0BD49] hover:to-[#C0993A] text-white font-bold px-10 py-4 text-xs sm:text-sm tracking-[0.16em] uppercase transition-all duration-300 shadow-[0_12px_30px_rgba(201,169,97,0.3)] hover:-translate-y-0.5 rounded-md"
           >
             Register Now
-            <ArrowUpRight className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
+            <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
         </div>
       </div>
     </section>
@@ -1333,7 +1351,6 @@ function Cta() {
 export default function EventsPage() {
   return (
     <>
-      <ScrollReveal />
       <Hero />
       <Stats />
       <SectionDivider />

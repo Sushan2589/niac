@@ -97,4 +97,8 @@ docker-compose.override.yml
 *.swp
 *.swo
 *~
-"backend/db.sqlite3" 
+"backend/db.sqlite3"
+graphify-out/
+.graphifyignore
+frontend/package-lock.json
+frontend/public/cached-images/

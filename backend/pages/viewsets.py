@@ -3,12 +3,12 @@ from rest_framework import viewsets, status, parsers
 from rest_framework.response import Response
 from rest_framework.decorators import action
 from datetime import datetime, timedelta
-from .models import Service, ContactMessage, Appointment, AppointmentDay, AvailableHours, Team, Bulletin, EventBooking, Event, CallbackRequest
+from .models import Service, ContactMessage, Appointment, AppointmentDay, AvailableHours, Team, Bulletin, EventBooking, Event, CallbackRequest, GalleryPhoto
 from .serializers import (
     ServiceSerializer, ContactMessageSerializer, 
     AppointmentSerializer, AppointmentDaySerializer, AvailableHoursSerializer, TeamSerializer,
     BulletinSerializer, EventSerializer, EventBookingSerializer, CallbackRequestSerializer,
-    ProofUploadSerializer, AdminVerifySerializer,
+    ProofUploadSerializer, AdminVerifySerializer, GalleryPhotoSerializer,
 )
 from .utils import send_contact_email_async, send_appointment_confirmation_email, send_callback_email_async, send_event_booking_email_async, send_proof_received_email_async, get_available_time_slots
 
@@ -406,3 +406,11 @@ class EventBookingViewSet(viewsets.ModelViewSet):
                 "registration_id": booking.registration_id,
                 "status": booking.status,
             })
+
+
+class GalleryPhotoViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = GalleryPhoto.objects.filter(is_active=True).order_by('order', '-created_at')
+    serializer_class = GalleryPhotoSerializer
+    pagination_class = None
+    search_fields = ['title', 'caption', 'category']
+    ordering_fields = ['order', 'created_at']
