@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import SummitCountdown from "@/app/components/SummitCountdown";
+import AddToCalendarButton from "@/app/components/AddToCalendarButton";
 import { HeroBackdrop } from "@/app/components/MotionPrimitives";
 
 const REGISTER_URL = "https://register.niac.org.np/";
@@ -208,6 +209,7 @@ function Hero() {
             Explore Summit Details
             <ArrowRight className="w-4 h-4" />
           </a>
+          <AddToCalendarButton label="Save Date" variant="hero" />
         </div>
 
         {/* Event Highlights (4 Crisp Translucent Navy Cards — zero blur lag) */}
@@ -1330,7 +1332,7 @@ function Cta() {
           your interest to receive updates.
         </p>
 
-        <div className="reveal flex flex-wrap justify-center gap-4">
+        <div className="reveal flex flex-wrap justify-center items-center gap-4">
           <a
             href={REGISTER_URL}
             target="_blank"
@@ -1340,6 +1342,7 @@ function Cta() {
             Register Now
             <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
+          <AddToCalendarButton label="Add to Calendar" variant="hero" dropUp />
         </div>
       </div>
     </section>

@@ -25,6 +25,7 @@ import { useBulletins } from "./hooks/useBulletins";
 import SummitCountdown from "./components/SummitCountdown";
 import PhotoGallery from "./components/PhotoGallery";
 import ModelClausesSection from "./components/ModelClausesSection";
+import AddToCalendarButton from "./components/AddToCalendarButton";
 import { HeroBackdrop, AnimatedCounter } from "./components/MotionPrimitives";
 import { getBlogFallbackImage } from "@/lib/media";
 
@@ -102,6 +103,7 @@ function HeroSection() {
             Explore Summit Details
             <ArrowRight className="w-4 h-4" />
           </Link>
+          <AddToCalendarButton label="Save Date" variant="hero" />
         </div>
 
         {/* Event Highlights (4 Crisp Translucent Navy Cards — zero blur lag) */}
@@ -467,6 +469,11 @@ function SummitFeatureBanner() {
                 >
                   View Summit Page <ArrowRight className="w-4 h-4" />
                 </Link>
+                <AddToCalendarButton
+                  label="Add to Calendar"
+                  variant="banner"
+                  align="right"
+                />
               </div>
             </div>
 
