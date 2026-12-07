@@ -114,7 +114,7 @@ function Dropdown({ link, active }) {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className={`relative flex items-center gap-1 px-3 py-2 text-[13.5px] font-semibold tracking-wide transition-colors duration-200 ${
+        className={`relative flex items-center gap-1 px-2.5 py-2 text-[13px] font-semibold tracking-wide transition-colors duration-200 whitespace-nowrap ${
           active ? "text-[#0B1D48]" : "text-slate-600 hover:text-[#0B1D48]"
         }`}
       >
@@ -399,7 +399,7 @@ export default function NiacHeader() {
             : "border-slate-200/70 shadow-sm"
         }`}
       >
-        <div className="px-4 sm:px-6 lg:px-8 max-w-[1320px] mx-auto flex items-center justify-between h-16 sm:h-[74px]">
+        <div className="px-4 sm:px-6 lg:px-8 max-w-[1360px] mx-auto flex items-center justify-between h-16 sm:h-[74px]">
           {/* Brand Logo */}
           <Link href="/" className="group flex items-center gap-3 shrink-0">
             <Image
@@ -427,7 +427,7 @@ export default function NiacHeader() {
                 <Link
                   key={link.label}
                   href={link.href}
-                  className={`relative px-3 py-2 text-[13.5px] font-semibold tracking-wide transition-colors duration-200 ${
+                  className={`relative px-2.5 py-2 text-[13px] font-semibold tracking-wide transition-colors duration-200 whitespace-nowrap ${
                     isLinkActive(link)
                       ? "text-[#0B1D48]"
                       : "text-slate-600 hover:text-[#0B1D48]"
@@ -435,7 +435,7 @@ export default function NiacHeader() {
                 >
                   <span>{link.label}</span>
                   {isLinkActive(link) && (
-                    <span className="absolute bottom-0 left-3 right-3 h-[2px] rounded-full bg-[#C9A961]" />
+                    <span className="absolute bottom-0 left-2.5 right-2.5 h-[2px] rounded-full bg-[#C9A961]" />
                   )}
                 </Link>
               )
@@ -443,10 +443,21 @@ export default function NiacHeader() {
           </nav>
 
           {/* Desktop Right CTAs */}
-          <div className="hidden xl:flex items-center gap-3 shrink-0">
+          <div className="hidden xl:flex items-center gap-2 shrink-0">
+            <a
+              href="https://hellowokil.com/?utm_source=niac&utm_medium=navbar_pill&utm_campaign=hellowokil_partner"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Hello Wokil — Nepal Legal AI Research (NKP Najir, Acts & Niti AI)"
+              className="group inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-[#C9A961]/70 bg-[#FAF7EE] hover:bg-[#081433] hover:border-[#081433] text-[#0B1D48] hover:text-[#F2D58B] text-[11.5px] font-bold tracking-[0.04em] transition-all whitespace-nowrap"
+            >
+              <Scale className="w-3.5 h-3.5 text-[#9F8320] group-hover:text-[#F2D58B] shrink-0 transition-colors" />
+              <span>Hello Wokil</span>
+              <ArrowUpRight className="w-3 h-3 opacity-75 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
             <Link
               href={SUMMIT_PATH}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#0B1D48] hover:bg-[#132C6B] text-white text-xs font-semibold uppercase tracking-[0.12em] transition-all shadow-sm"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#0B1D48] hover:bg-[#132C6B] text-white text-[11.5px] font-semibold uppercase tracking-[0.11em] transition-all shadow-sm whitespace-nowrap"
             >
               Summit 2027
             </Link>
@@ -454,7 +465,7 @@ export default function NiacHeader() {
               href={REGISTER_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-4 py-2 rounded-md bg-gradient-to-b from-[#C9A961] to-[#A68536] hover:from-[#D4B46A] hover:to-[#B59240] text-white text-xs font-semibold uppercase tracking-[0.12em] transition-all shadow-sm"
+              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-md bg-gradient-to-b from-[#C9A961] to-[#A68536] hover:from-[#D4B46A] hover:to-[#B59240] text-white text-[11.5px] font-semibold uppercase tracking-[0.11em] transition-all shadow-sm whitespace-nowrap"
             >
               Register <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
@@ -590,7 +601,7 @@ function ServicesDropdown({ items, active }) {
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
-        className={`relative flex items-center gap-1 px-3 py-2 text-[13.5px] font-semibold tracking-wide transition-colors duration-200 ${
+        className={`relative flex items-center gap-1 px-2.5 py-2 text-[13px] font-semibold tracking-wide transition-colors duration-200 whitespace-nowrap ${
           active ? "text-[#0B1D48]" : "text-slate-600 hover:text-[#0B1D48]"
         }`}
       >
