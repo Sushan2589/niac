@@ -26,6 +26,8 @@ import SummitCountdown from "./components/SummitCountdown";
 import PhotoGallery from "./components/PhotoGallery";
 import ModelClausesSection from "./components/ModelClausesSection";
 import AddToCalendarButton from "./components/AddToCalendarButton";
+import CaseLifecycleSection from "./components/CaseLifecycleSection";
+import PanelShowcaseSection from "./components/PanelShowcaseSection";
 import { HeroBackdrop, AnimatedCounter } from "./components/MotionPrimitives";
 import { getBlogFallbackImage } from "@/lib/media";
 
@@ -250,83 +252,126 @@ function ServicesSection() {
     image: s.featured_image_url || "/images/lawbg.jpg",
   }));
 
+  const isFourBento = services.length === 4;
+  const bentoSpans = [
+    "lg:col-span-7",
+    "lg:col-span-5",
+    "lg:col-span-5",
+    "lg:col-span-7",
+  ];
+
   return (
     <section className="py-20 sm:py-24 bg-white">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-14 reveal">
-          <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#9F8320] mb-3">
-            <span className="h-px w-6 bg-[#C9A961]" />
-            Dispute Resolution Services
-            <span className="h-px w-6 bg-[#C9A961]" />
+        {/* Editorial Left-Aligned Header + Action */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-14 reveal">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#9F8320] mb-3">
+              <span className="h-px w-6 bg-[#C9A961]" />
+              Dispute Resolution Practice
+            </div>
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-[42px] text-[#0B1D48] font-bold leading-[1.15]">
+              Our Institutional Services
+            </h2>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-[42px] text-[#0B1D48] font-bold leading-tight mb-3">
-            Our Services
-          </h2>
-          <p className="text-slate-500 text-sm sm:text-base leading-relaxed">
-            Institutional arbitration, commercial mediation, hybrid dispute
-            resolution, and capacity building tailored to domestic and
-            cross-border mandates.
-          </p>
+          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+            <p className="text-slate-500 text-sm max-w-sm leading-relaxed">
+              Arbitration, mediation, hybrid procedures, and specialized ADR
+              training administered under NIAC Rules.
+            </p>
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#0B1D48] hover:text-[#9F8320] transition-colors shrink-0"
+            >
+              All Services <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[1, 2, 3, 4].map((i) => (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+            {bentoSpans.map((spanClass, idx) => (
               <div
-                key={i}
-                className="animate-pulse rounded-xl overflow-hidden border border-slate-200"
-              >
-                <div className="aspect-[4/3] bg-slate-200" />
-                <div className="p-5 space-y-2">
-                  <div className="h-5 bg-slate-200 rounded w-2/3" />
-                  <div className="h-4 bg-slate-100 rounded w-full" />
-                </div>
-              </div>
+                key={idx}
+                className={`${spanClass} min-h-[320px] rounded-2xl bg-slate-100 border border-slate-200`}
+              />
             ))}
           </div>
         ) : services.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {services.map((service, i) => (
-              <Link
-                key={service.slug}
-                href={`/services/${service.slug}`}
-                className="group block reveal relative rounded-xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-[0_18px_40px_rgba(11,29,72,0.14)] hover:border-[#C9A961]/60 transition-all duration-500 hover:-translate-y-1 bg-[#0B1D48]"
-                style={{ transitionDelay: `${i * 80}ms` }}
-              >
-                <div className="relative aspect-[4/5] overflow-hidden">
-                  <img
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    src={service.image}
-                    alt={service.title}
-                    onError={(e) => {
-                      e.currentTarget.onerror = null;
-                      e.currentTarget.src = "/images/lawbg.jpg";
-                    }}
-                  />
-                  <div
-                    className="absolute inset-0 transition-opacity duration-300"
-                    style={{
-                      background:
-                        "linear-gradient(180deg, rgba(8,20,51,0.1) 0%, rgba(8,20,51,0.45) 48%, rgba(8,20,51,0.92) 100%)",
-                    }}
-                  />
-                  <div className="absolute inset-x-0 bottom-0 p-6 flex flex-col justify-end">
-                    <div className="h-[2px] w-8 bg-[#C9A961] mb-3 group-hover:w-14 transition-all duration-300" />
-                    <h3 className="font-serif font-bold text-xl text-white mb-2 leading-snug">
-                      {service.title}
-                    </h3>
-                    {service.excerpt && (
-                      <p className="text-xs text-slate-200/85 leading-relaxed line-clamp-2 mb-4">
-                        {service.excerpt}
-                      </p>
-                    )}
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#F2D58B] group-hover:gap-2.5 transition-all">
-                      Explore Service <ArrowRight className="w-3.5 h-3.5" />
-                    </span>
+          <div
+            className={
+              isFourBento
+                ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 sm:gap-6"
+                : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+            }
+          >
+            {services.map((service, i) => {
+              const isWide = isFourBento && (i === 0 || i === 3);
+              const numberLabel = String(i + 1).padStart(2, "0");
+              return (
+                <Link
+                  key={service.slug}
+                  href={`/services/${service.slug}`}
+                  className={`group block reveal relative rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-[0_22px_48px_rgba(8,20,51,0.18)] hover:border-[#C9A961]/70 transition-all duration-500 hover:-translate-y-1 bg-[#081433] ${
+                    isFourBento ? bentoSpans[i] : ""
+                  }`}
+                  style={{ transitionDelay: `${i * 75}ms` }}
+                >
+                  <div className="relative h-[320px] sm:h-[360px] overflow-hidden">
+                    <img
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      src={service.image}
+                      alt={service.title}
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = "/images/lawbg.jpg";
+                      }}
+                    />
+                    <div
+                      className="absolute inset-0 transition-opacity duration-300"
+                      style={{
+                        background:
+                          "linear-gradient(180deg, rgba(8,20,51,0.18) 0%, rgba(8,20,51,0.52) 45%, rgba(8,20,51,0.95) 100%)",
+                      }}
+                    />
+
+                    {/* Top Number & Arrow Corner */}
+                    <div className="absolute top-5 inset-x-6 flex items-center justify-between">
+                      <span className="inline-flex items-center gap-2 bg-[#081433]/85 border border-[#C9A961]/40 px-3 py-1 rounded-full text-[11px] font-bold tracking-[0.18em] text-[#F2D58B]">
+                        {numberLabel}
+                      </span>
+                      <span className="w-9 h-9 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white group-hover:bg-[#C9A961] group-hover:border-[#C9A961] group-hover:text-[#081433] transition-all duration-300">
+                        <ArrowUpRight className="w-4 h-4" />
+                      </span>
+                    </div>
+
+                    {/* Bottom Editorial Content */}
+                    <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 flex flex-col justify-end">
+                      <div className="h-[2px] w-8 bg-[#C9A961] mb-3 group-hover:w-16 transition-all duration-300" />
+                      <h3
+                        className={`font-serif font-bold text-white mb-2 leading-snug ${
+                          isWide ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"
+                        }`}
+                      >
+                        {service.title}
+                      </h3>
+                      {service.excerpt && (
+                        <p
+                          className={`text-xs sm:text-sm text-slate-200/85 leading-relaxed mb-4 ${
+                            isWide ? "max-w-xl line-clamp-2" : "line-clamp-2"
+                          }`}
+                        >
+                          {service.excerpt}
+                        </p>
+                      )}
+                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#F2D58B] group-hover:gap-2.5 transition-all">
+                        Explore Practice <ArrowRight className="w-3.5 h-3.5" />
+                      </span>
+                    </div>
                   </div>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              );
+            })}
           </div>
         ) : (
           <p className="text-center text-slate-500 text-sm py-16">
@@ -341,24 +386,27 @@ function ServicesSection() {
 function WhyChooseUs() {
   const features = [
     {
+      num: "01",
       icon: Clock,
       title: "Accessibility",
       description:
-        "NIAC has a dynamic secretariat in Kathmandu, Nepal which is accessible to domestic as well as international clientele. For clients based elsewhere, we also provide seamless services across eight countries of the Asia-Pacific region.",
+        "A responsive Secretariat in Kathmandu serving domestic and overseas parties, backed by seamless cross-border coordination across eight Asia-Pacific jurisdictions.",
       href: "/about",
     },
     {
+      num: "02",
       icon: ShieldCheck,
       title: "Credibility",
       description:
-        "NIAC maintains an international roster of neutrals who have passed a rigorous accreditation process and are selected for impartiality and competence—giving parties complete confidence in every proceeding.",
-      href: "/about",
+        "An independently vetted national and international roster of neutrals selected strictly for impartiality, integrity, and procedural competence.",
+      href: "/international-panelist",
     },
     {
+      num: "03",
       icon: Award,
-      title: "Expertise",
+      title: "Sector Expertise & Modern Rules",
       description:
-        "NIAC brings together a distinguished panel of ADR experts with decades of experience across commercial, infrastructure, investment, and civil disputes, delivering principled, tailor-made procedures.",
+        "Decades of combined expertise across commercial, infrastructure, energy, investment, and civil mandates—delivering principled, enforceable outcomes under NIAC & APCAM Rules.",
       href: "/about",
     },
   ];
@@ -366,49 +414,162 @@ function WhyChooseUs() {
   return (
     <section className="section-auto py-20 sm:py-24 bg-[#F6F7FA] border-y border-slate-200/70">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-14 reveal">
-          <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#9F8320] mb-3">
-            <span className="h-px w-6 bg-[#C9A961]" />
-            The NIAC Standard
-            <span className="h-px w-6 bg-[#C9A961]" />
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#9F8320] mb-3">
+              <span className="h-px w-6 bg-[#C9A961]" />
+              The NIAC Standard
+            </div>
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-[42px] text-[#0B1D48] font-bold leading-tight">
+              Why Choose NIAC
+            </h2>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl md:text-[42px] text-[#0B1D48] font-bold leading-tight">
-            Why Choose NIAC
-          </h2>
+          <p className="text-slate-500 text-sm sm:text-base max-w-md leading-relaxed">
+            Strategic neutrality between India and China, aligned with the 1958
+            New York Convention and UNCITRAL standards.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-          {features.map((feature, i) => {
-            const Icon = feature.icon;
-            return (
-              <div
-                key={feature.title}
-                className="reveal group bg-white p-8 sm:p-9 rounded-xl border border-slate-200/80 border-t-[3px] border-t-[#C9A961] shadow-sm hover:shadow-[0_16px_36px_rgba(11,29,72,0.08)] hover:-translate-y-1 transition-all duration-300 flex flex-col"
-                style={{ transitionDelay: `${i * 90}ms` }}
-              >
-                <div className="w-12 h-12 rounded-lg bg-[#0B1D48]/[0.05] border border-[#0B1D48]/10 flex items-center justify-center text-[#0B1D48] group-hover:bg-[#0B1D48] group-hover:text-[#F2D58B] transition-colors mb-6">
-                  <Icon className="w-6 h-6" />
-                </div>
-                <h3 className="font-serif text-2xl text-[#0B1D48] font-bold mb-3">
+        {/* Asymmetric 12-Col Dribbble Bento Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+          {/* Left Deep Himalayan Navy Editorial Pillar */}
+          <div className="reveal lg:col-span-5 rounded-2xl bg-[#081433] text-white p-7 sm:p-9 border-t-[3px] border-t-[#C9A961] flex flex-col justify-between relative overflow-hidden shadow-lg">
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(ellipse 80% 70% at 95% 5%, rgba(201,169,97,0.18), transparent 65%)",
+              }}
+            />
+            <div className="relative z-10">
+              <span className="inline-block text-[10px] font-bold uppercase tracking-[0.22em] text-[#F2D58B] mb-4">
+                Neutral Seat · Kathmandu
+              </span>
+              <h3 className="font-serif text-2xl sm:text-3xl font-bold leading-snug mb-5">
+                Principled Resolution Without Courtroom Delay
+              </h3>
+              <blockquote className="border-l-2 border-[#C9A961] pl-4 text-sm text-slate-200/90 italic leading-relaxed mb-6">
+                &ldquo;Discourage litigation. Persuade your neighbours to
+                compromise whenever you can. As a peace-maker, the lawyer has a
+                superior opportunity of being a good man.&rdquo;
+                <footer className="not-italic text-[11px] font-bold uppercase tracking-[0.16em] text-[#F2D58B] mt-2">
+                  — Abraham Lincoln
+                </footer>
+              </blockquote>
+            </div>
+
+            {/* Institutional Metrics Strip */}
+            <div className="relative z-10 grid grid-cols-3 gap-3 pt-6 border-t border-white/15">
+              <div>
+                <p className="font-serif text-2xl sm:text-3xl font-bold text-[#F2D58B]">
+                  <AnimatedCounter value={2013} duration={1100} />
+                </p>
+                <p className="text-[10px] uppercase tracking-[0.14em] text-slate-300 mt-1">
+                  Established
+                </p>
+              </div>
+              <div>
+                <p className="font-serif text-2xl sm:text-3xl font-bold text-[#F2D58B]">
+                  <AnimatedCounter value={8} suffix="+" duration={900} />
+                </p>
+                <p className="text-[10px] uppercase tracking-[0.14em] text-slate-300 mt-1">
+                  APCAM Hubs
+                </p>
+              </div>
+              <div>
+                <p className="font-serif text-2xl sm:text-3xl font-bold text-[#F2D58B]">
+                  <AnimatedCounter value={170} suffix="+" duration={1200} />
+                </p>
+                <p className="text-[10px] uppercase tracking-[0.14em] text-slate-300 mt-1">
+                  NY Conv. States
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Ivory Architectural Bento Matrix */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+            {features.slice(0, 2).map((feature, i) => {
+              const Icon = feature.icon;
+              return (
+                <div
+                  key={feature.title}
+                  className="reveal group bg-white p-7 rounded-2xl border border-slate-200/90 border-t-[3px] border-t-[#C9A961] shadow-sm hover:shadow-[0_16px_36px_rgba(11,29,72,0.09)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+                  style={{ transitionDelay: `${i * 80}ms` }}
+                >
+                  <div>
+                    <div className="flex items-center justify-between mb-5">
+                      <div className="w-11 h-11 rounded-lg bg-[#0B1D48]/[0.05] border border-[#0B1D48]/10 flex items-center justify-center text-[#0B1D48] group-hover:bg-[#0B1D48] group-hover:text-[#F2D58B] transition-colors">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <span className="font-serif text-xl font-bold text-[#C9A961]/70">
+                        {feature.num}
+                      </span>
+                    </div>
+                    <h3 className="font-serif text-2xl text-[#0B1D48] font-bold mb-2.5">
+                      <Link
+                        href={feature.href}
+                        className="hover:text-[#9F8320] transition-colors"
+                      >
+                        {feature.title}
+                      </Link>
+                    </h3>
+                    <p className="text-sm leading-relaxed text-slate-600 mb-5">
+                      {feature.description}
+                    </p>
+                  </div>
                   <Link
                     href={feature.href}
-                    className="hover:text-[#9F8320] transition-colors"
+                    className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-[#9F8320] hover:text-[#0B1D48] transition-colors"
                   >
-                    {feature.title}
+                    Learn more <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
-                </h3>
-                <p className="text-sm leading-relaxed text-slate-600 mb-6 flex-1">
-                  {feature.description}
-                </p>
-                <Link
-                  href={feature.href}
-                  className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-[#9F8320] hover:text-[#0B1D48] transition-colors"
-                >
-                  Learn more <ArrowRight className="w-3.5 h-3.5" />
-                </Link>
-              </div>
-            );
-          })}
+                </div>
+              );
+            })}
+
+            {/* Wide Bottom Bento Card */}
+            {(() => {
+              const wide = features[2];
+              const WideIcon = wide.icon;
+              return (
+                <div className="reveal sm:col-span-2 group bg-white p-7 sm:p-8 rounded-2xl border border-slate-200/90 border-l-[4px] border-l-[#C9A961] shadow-sm hover:shadow-[0_16px_36px_rgba(11,29,72,0.09)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                  <div className="flex items-start gap-4 sm:gap-5">
+                    <div className="w-12 h-12 rounded-xl bg-[#0B1D48]/[0.05] border border-[#0B1D48]/10 flex items-center justify-center text-[#0B1D48] group-hover:bg-[#0B1D48] group-hover:text-[#F2D58B] transition-colors shrink-0">
+                      <WideIcon className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="font-serif text-sm font-bold text-[#C9A961]">
+                          {wide.num}
+                        </span>
+                        <h3 className="font-serif text-xl sm:text-2xl text-[#0B1D48] font-bold">
+                          {wide.title}
+                        </h3>
+                      </div>
+                      <p className="text-sm leading-relaxed text-slate-600 max-w-xl">
+                        {wide.description}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex sm:flex-col gap-2.5 shrink-0">
+                    <Link
+                      href="/about"
+                      className="inline-flex items-center justify-center gap-1.5 bg-[#081433] hover:bg-[#0B1D48] text-white px-4 py-2.5 rounded-lg text-[11px] font-bold uppercase tracking-[0.14em] transition-colors"
+                    >
+                      About NIAC <ArrowRight className="w-3.5 h-3.5 text-[#F2D58B]" />
+                    </Link>
+                    <Link
+                      href="/fee-calculator"
+                      className="inline-flex items-center justify-center gap-1.5 border border-slate-300 hover:border-[#0B1D48] text-[#0B1D48] px-4 py-2.5 rounded-lg text-[11px] font-bold uppercase tracking-[0.14em] transition-colors"
+                    >
+                      Fee Schedule
+                    </Link>
+                  </div>
+                </div>
+              );
+            })()}
+          </div>
         </div>
       </div>
     </section>
@@ -491,201 +652,190 @@ function SummitFeatureBanner() {
   );
 }
 
-function LatestNews() {
-  const { blogs, loading } = useBlogs();
-  const displayBlogs = blogs.slice(0, 4);
+function PublicationsSection() {
+  const { blogs, loading: blogsLoading } = useBlogs();
+  const { bulletins, loading: bulletinsLoading } = useBulletins();
+
+  const leadBlog = blogs[0] || null;
+  const sideBlogs = blogs.slice(1, 3);
+  const latestBulletin = bulletins[0] || null;
 
   return (
-    <section className="section-auto py-16 sm:py-24 bg-white">
+    <section className="section-auto py-16 sm:py-24 bg-[#F6F7FA] border-y border-slate-200/70">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
+        {/* Editorial Magazine Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
           <div>
             <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#9F8320] mb-2">
               <span className="h-px w-6 bg-[#C9A961]" />
-              Updates &amp; Publications
+              Journal &amp; Official Bulletin
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl md:text-[42px] text-[#0B1D48] font-bold leading-tight">
-              NIAC Activities
+              NIAC Activities &amp; Insights
             </h2>
           </div>
           <Link
             href="/blogs"
             className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#0B1D48] hover:text-[#9F8320] transition-colors"
           >
-            View All Articles <ArrowRight className="w-4 h-4" />
+            View All Publications <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
-        {loading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {[1, 2, 3, 4].map((i) => (
-              <div
-                key={i}
-                className="animate-pulse rounded-xl overflow-hidden border border-slate-200"
-              >
-                <div className="aspect-[16/11] bg-slate-200" />
-                <div className="p-5 space-y-3">
-                  <div className="h-4 bg-slate-200 rounded w-1/3" />
-                  <div className="h-5 bg-slate-200 rounded w-3/4" />
-                  <div className="h-4 bg-slate-100 rounded w-full" />
+        {blogsLoading ? (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="lg:col-span-7 min-h-[420px] rounded-2xl bg-slate-200/70" />
+            <div className="lg:col-span-5 space-y-5">
+              <div className="h-36 rounded-2xl bg-slate-200/70" />
+              <div className="h-36 rounded-2xl bg-slate-200/70" />
+              <div className="h-40 rounded-2xl bg-slate-200/70" />
+            </div>
+          </div>
+        ) : leadBlog ? (
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+            {/* Left: Featured Magazine Lead Story */}
+            <Link
+              href={`/blogs/${leadBlog.slug}`}
+              className="group reveal lg:col-span-7 flex flex-col rounded-2xl overflow-hidden bg-white border border-slate-200/90 shadow-sm hover:shadow-[0_20px_44px_rgba(11,29,72,0.12)] hover:border-[#C9A961]/60 transition-all duration-400"
+            >
+              <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+                <img
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  src={
+                    leadBlog.featured_image ||
+                    getBlogFallbackImage(leadBlog.slug || leadBlog.title, 0)
+                  }
+                  alt={leadBlog.title}
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = getBlogFallbackImage(
+                      leadBlog.slug || leadBlog.title,
+                      0
+                    );
+                  }}
+                />
+                <div className="absolute top-4 left-4 flex items-center gap-2">
+                  <span className="px-3 py-1 rounded-full bg-[#081433]/90 text-[10px] font-bold uppercase tracking-[0.16em] text-[#F2D58B] border border-[#C9A961]/40">
+                    {leadBlog.category || "Featured Insight"}
+                  </span>
                 </div>
               </div>
-            ))}
-          </div>
-        ) : displayBlogs.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {displayBlogs.map((blog, i) => (
-              <Link
-                key={blog.slug || blog.id}
-                href={`/blogs/${blog.slug}`}
-                className="group flex flex-col reveal rounded-xl overflow-hidden bg-white border border-slate-200/80 shadow-sm hover:shadow-[0_16px_36px_rgba(11,29,72,0.1)] hover:border-[#C9A961]/50 hover:-translate-y-1 transition-all duration-300"
-                style={{ transitionDelay: `${i * 70}ms` }}
-              >
-                <div className="relative aspect-[16/11] overflow-hidden bg-slate-100">
-                  <img
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    src={
-                      blog.featured_image ||
-                      getBlogFallbackImage(blog.slug || blog.title, i)
-                    }
-                    alt={blog.title}
-                    onError={(e) => {
-                      e.currentTarget.onerror = null;
-                      e.currentTarget.src = getBlogFallbackImage(
-                        blog.slug || blog.title,
-                        i
-                      );
-                    }}
-                  />
-                  {blog.category && (
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#081433]/90 text-[10px] font-bold uppercase tracking-wider text-[#F2D58B]">
-                      {blog.category}
-                    </span>
-                  )}
-                </div>
-                <div className="p-5 flex flex-col flex-1">
-                  <span className="text-[11px] font-medium text-slate-400 mb-2">
-                    {blog.published_date
-                      ? new Date(blog.published_date).toLocaleDateString(
+              <div className="p-6 sm:p-8 flex flex-col flex-1 justify-between">
+                <div>
+                  <span className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400 block mb-2.5">
+                    {leadBlog.published_date
+                      ? new Date(leadBlog.published_date).toLocaleDateString(
                           "en-US",
                           { month: "long", day: "numeric", year: "numeric" }
                         )
-                      : ""}
+                      : "NIAC Journal"}
                   </span>
-                  <h3 className="font-serif text-lg font-bold text-[#0B1D48] mb-2 line-clamp-2 group-hover:text-[#9F8320] transition-colors leading-snug">
-                    {blog.title}
+                  <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1D48] mb-3 group-hover:text-[#9F8320] transition-colors leading-snug">
+                    {leadBlog.title}
                   </h3>
-                  {blog.excerpt && (
-                    <p className="text-xs sm:text-sm text-slate-500 leading-relaxed mb-4 line-clamp-2 flex-1">
-                      {blog.excerpt.replace(/<[^>]*>/g, "")}
+                  {leadBlog.excerpt && (
+                    <p className="text-sm sm:text-base text-slate-600 leading-relaxed line-clamp-3 mb-6">
+                      {leadBlog.excerpt.replace(/<[^>]*>/g, "")}
                     </p>
                   )}
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#9F8320] group-hover:text-[#0B1D48] transition-colors mt-auto">
-                    Read Article <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
                 </div>
-              </Link>
-            ))}
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#9F8320] group-hover:text-[#0B1D48] transition-colors">
+                  Read Full Article <ArrowRight className="w-4 h-4" />
+                </span>
+              </div>
+            </Link>
+
+            {/* Right: 2 Editorial Stories + Official Bulletin Card */}
+            <div className="lg:col-span-5 flex flex-col gap-5">
+              {sideBlogs.map((blog, i) => (
+                <Link
+                  key={blog.slug || blog.id}
+                  href={`/blogs/${blog.slug}`}
+                  className="group reveal flex gap-4 p-4 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md hover:border-[#C9A961]/60 transition-all duration-300"
+                  style={{ transitionDelay: `${(i + 1) * 70}ms` }}
+                >
+                  <div className="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-xl overflow-hidden bg-slate-100">
+                    <img
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      src={
+                        blog.featured_image ||
+                        getBlogFallbackImage(blog.slug || blog.title, i + 1)
+                      }
+                      alt={blog.title}
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = getBlogFallbackImage(
+                          blog.slug || blog.title,
+                          i + 1
+                        );
+                      }}
+                    />
+                  </div>
+                  <div className="flex flex-col justify-between min-w-0 py-0.5">
+                    <div>
+                      <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#9F8320] block mb-1">
+                        {blog.published_date
+                          ? new Date(blog.published_date).toLocaleDateString(
+                              "en-US",
+                              { month: "short", day: "numeric", year: "numeric" }
+                            )
+                          : "Update"}
+                      </span>
+                      <h3 className="font-serif text-base sm:text-lg font-bold text-[#0B1D48] line-clamp-2 group-hover:text-[#9F8320] transition-colors leading-snug">
+                        {blog.title}
+                      </h3>
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 group-hover:text-[#0B1D48] mt-2">
+                      Read <ArrowRight className="w-3.5 h-3.5" />
+                    </span>
+                  </div>
+                </Link>
+              ))}
+
+              {/* Integrated Official NIAC Bulletin Card */}
+              {!bulletinsLoading && latestBulletin && (
+                <div className="reveal mt-auto rounded-2xl bg-[#081433] text-white p-5 sm:p-6 border-t-[3px] border-t-[#C9A961] flex items-center gap-4 shadow-md">
+                  <div className="w-20 h-24 shrink-0 rounded-lg overflow-hidden border border-white/15 bg-[#0F204A]">
+                    <img
+                      className="w-full h-full object-cover"
+                      src={
+                        latestBulletin.image_url || "/images/niac-slider-1.png"
+                      }
+                      alt={latestBulletin.title}
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = "/images/niac-slider-1.png";
+                      }}
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <span className="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-[#F2D58B] mb-1">
+                      Official Bulletin
+                    </span>
+                    <h3 className="font-serif text-base sm:text-lg font-bold text-white line-clamp-2 leading-snug mb-1.5">
+                      {latestBulletin.title}
+                    </h3>
+                    {latestBulletin.description && (
+                      <p className="text-xs text-slate-300/85 line-clamp-2 mb-3">
+                        {latestBulletin.description}
+                      </p>
+                    )}
+                    <Link
+                      href="/blogs"
+                      className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#F2D58B] hover:text-white transition-colors"
+                    >
+                      Read Publication <ArrowUpRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         ) : (
           <p className="text-center text-slate-500 text-sm py-16">
             No news articles yet.
           </p>
         )}
-      </div>
-    </section>
-  );
-}
-
-function BulletinSection() {
-  const { bulletins, loading } = useBulletins();
-  if (!loading && bulletins.length === 0) return null;
-
-  return (
-    <section className="py-16 sm:py-20 bg-[#F6F7FA] border-t border-slate-200/70">
-      <div className="max-w-[1100px] mx-auto px-5 sm:px-8">
-        <div className="reveal grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-10 shadow-sm">
-          <div className="lg:col-span-5">
-            {loading ? (
-              <div className="animate-pulse aspect-[4/3] bg-slate-200 rounded-xl" />
-            ) : (
-              <div className="overflow-hidden rounded-xl border border-slate-200 shadow-md">
-                <img
-                  className="w-full h-auto max-h-[360px] object-cover"
-                  src={bulletins[0].image_url || "/images/niac-slider-1.png"}
-                  alt={bulletins[0].title}
-                  onError={(e) => {
-                    e.currentTarget.onerror = null;
-                    e.currentTarget.src = "/images/niac-slider-1.png";
-                  }}
-                />
-              </div>
-            )}
-          </div>
-          <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#9F8320] mb-3">
-              <span className="h-px w-6 bg-[#C9A961]" />
-              NIAC Publication
-            </div>
-            <h2 className="font-serif text-2xl sm:text-3xl text-[#0B1D48] font-bold mb-4 leading-snug">
-              {loading ? "NIAC Bulletin" : bulletins[0].title}
-            </h2>
-            {!loading && bulletins[0].description && (
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
-                {bulletins[0].description}
-              </p>
-            )}
-            <Link
-              href="/blogs"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-[#0B1D48] hover:bg-[#132C6B] text-white text-xs font-bold uppercase tracking-[0.14em] transition-colors"
-            >
-              Explore Publications <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function QuoteSection() {
-  return (
-    <section className="section-auto relative py-20 sm:py-28 overflow-hidden bg-[#081433]">
-      <div className="absolute inset-0 z-0">
-        <Image
-          className="object-cover opacity-25"
-          src="/images/lawbg.jpg"
-          alt="Dispute Resolution Heritage"
-          fill
-          sizes="100vw"
-          quality={75}
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(8,20,51,0.85) 0%, rgba(11,29,72,0.88) 100%)",
-          }}
-        />
-      </div>
-      <div className="relative z-20 max-w-[880px] mx-auto px-5 sm:px-8 text-center reveal">
-        <div className="font-serif text-6xl text-[#C9A961]/60 leading-none mb-2">
-          &ldquo;
-        </div>
-        <blockquote className="text-white font-serif text-xl sm:text-2xl md:text-[26px] leading-relaxed font-normal italic mb-6">
-          Discourage litigation. Persuade your neighbours to compromise whenever
-          you can. Point out to them how the nominal winner is often the real
-          loser &ndash; in fees, and expenses, and waste of time. As a
-          peace-maker, the lawyer has a superior opportunity of being a good
-          man. There will still be business enough.
-        </blockquote>
-        <div className="inline-flex items-center gap-3">
-          <span className="h-px w-8 bg-[#C9A961]/60" />
-          <p className="text-[#F2D58B] text-sm sm:text-base font-semibold tracking-wider uppercase">
-            Abraham Lincoln
-          </p>
-          <span className="h-px w-8 bg-[#C9A961]/60" />
-        </div>
       </div>
     </section>
   );
@@ -897,11 +1047,11 @@ export default function Home() {
       <PractitionerQuickBar />
       <ServicesSection />
       <WhyChooseUs />
+      <CaseLifecycleSection />
+      <PanelShowcaseSection />
       <ModelClausesSection />
       <SummitFeatureBanner />
-      <LatestNews />
-      <BulletinSection />
-      <QuoteSection />
+      <PublicationsSection />
       <ApcamSection />
       <RequestCallback />
       <PhotoGallery limit={8} showHeader={true} showViewAllLink={true} />
