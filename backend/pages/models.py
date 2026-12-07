@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils import timezone
 from django_ckeditor_5.fields import CKEditor5Field
 from datetime import datetime, timedelta
 import uuid
@@ -191,7 +192,7 @@ class Blog(models.Model):
     excerpt = models.TextField(max_length=500, help_text="Short summary of the blog post")
     content = CKEditor5Field(help_text="Main content of the blog post")
     category = models.CharField(max_length=100, blank=True, help_text="Blog category/topic")
-    published_date = models.DateField(auto_now_add=True)
+    published_date = models.DateField(default=timezone.localdate, help_text="Original publication date shown on the website")
     updated_date = models.DateTimeField(auto_now=True)
     is_published = models.BooleanField(default=True, help_text="Whether this blog is visible on the website")
     created_at = models.DateTimeField(auto_now_add=True)

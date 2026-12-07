@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { fetchBlogsPage } from "@/lib/api";
 import { baseUrl } from "@/lib/seo";
-import { getBlogFallbackImage } from "@/lib/media";
+import { getBlogFallbackImage, formatBlogDate } from "@/lib/media";
 import { Calendar, User, ChevronRight, ChevronLeft } from "lucide-react";
 import PageHero from "../components/PageHero";
 
@@ -192,7 +192,7 @@ export default async function BlogsPage({ searchParams }) {
                       <div className="flex items-center justify-between text-[11px] text-on-surface-variant border-t border-outline-variant pt-4">
                         <div className="flex items-center gap-1.5">
                           <Calendar className="w-3.5 h-3.5" />
-                          <span className="font-medium">{formatDate(blog.published_date)}</span>
+                          <span className="font-medium">{formatBlogDate(blog, "long")}</span>
                         </div>
 
                         <div className="flex items-center gap-1.5 min-w-0">

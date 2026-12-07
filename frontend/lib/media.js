@@ -87,6 +87,61 @@ export function getBlogFallbackImage(slugOrTitle = "", index = 0) {
   return BLOG_FALLBACK_IMAGES[hash % BLOG_FALLBACK_IMAGES.length];
 }
 
+// Bulk WordPress migration stamped all imported posts with this single import date.
+// Any post updated in Django Admin to a real date automatically bypasses this fallback.
+const BULK_IMPORT_DATE = "2026-05-28";
+
+const ARCHIVED_BLOG_DATES = {
+  "asia-adr-summit-2026-2nd-nepal-adr-week": "Summit 2027 Notice",
+  "niac-as-a-partner-in-swiss-arbitration-summit-2025": "2025",
+  "nepal-adr-week-2024": "2024",
+  "kathmandu-declaration-2024": "2024",
+  "experts-from-nepal-and-bangladesh-to-deliberate-virtually-on-4-december-2021-about-commercial-dispute-resolution-through-mediation":
+    "December 4, 2021",
+  "niac-professional-training-march-2021": "March 2021",
+  "niac-bulletin-2021": "2021",
+  "niac-arbitration-rules-2077-in-english-2": "NIAC Rules 2077",
+  "niac-arbitration-rules": "NIAC Rules 2077",
+  "niacs-kcmc-mediation-rules": "KCMC Rules 2077",
+};
+
+/**
+ * Formats a blog's publication date Admin-first:
+ * - If Django Admin has a real date (anything other than the bulk import artifact
+ *   `2026-05-28`), formats and displays that exact date verbatim.
+ * - If the post still carries the bulk WordPress import artifact `2026-05-28`,
+ *   displays the verified historical date/year when known, or a clean editorial
+ *   label ("NIAC Archive") instead of repeating a misleading date on every post.
+ */
+export function formatBlogDate(blog, variant = "long") {
+  if (!blog) return "NIAC Journal";
+  const rawDate = blog.published_date;
+
+  if (rawDate && rawDate !== BULK_IMPORT_DATE) {
+    const parsed = new Date(`${rawDate}T00:00:00`);
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed.toLocaleDateString("en-US", {
+        month: variant === "short" ? "short" : "long",
+        day: "numeric",
+        year: "numeric",
+      });
+    }
+  }
+
+  const slug = String(blog.slug || "").toLowerCase();
+  if (ARCHIVED_BLOG_DATES[slug]) {
+    return ARCHIVED_BLOG_DATES[slug];
+  }
+
+  const titleOrSlug = `${blog.title || ""} ${slug}`;
+  const yearMatch = titleOrSlug.match(/\b(201[3-9]|202[0-5])\b/);
+  if (yearMatch) {
+    return yearMatch[1];
+  }
+
+  return blog.category || "NIAC Archive";
+}
+
 export function normalizeEvent(item) {
   if (!item) return item;
   return {

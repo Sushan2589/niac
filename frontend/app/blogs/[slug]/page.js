@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { fetchBlogs, fetchBlog } from '@/lib/api';
 import { generateBlogSchema, generateBreadcrumbSchema, baseUrl } from '@/lib/seo';
-import { getBlogFallbackImage } from '@/lib/media';
+import { getBlogFallbackImage, formatBlogDate } from '@/lib/media';
 import { Calendar, User, ChevronRight, ArrowRight } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import HelloWokilCard from '../../components/HelloWokilCard';
@@ -129,7 +129,7 @@ export default async function BlogDetailPage({ params }) {
                 )}
                 <div className="flex items-center gap-1.5">
                   <Calendar className="w-3.5 h-3.5" />
-                  <span>{formatDate(blog.published_date)}</span>
+                  <span>{formatBlogDate(blog, 'long')}</span>
                 </div>
                 <div className="flex items-center gap-1.5 min-w-0">
                   <User className="w-3.5 h-3.5" />
@@ -274,7 +274,7 @@ export default async function BlogDetailPage({ params }) {
                           <h4 className="line-clamp-2 text-sm font-medium leading-5 text-primary-container group-hover:text-tertiary transition-colors">
                             {relatedBlog.title}
                           </h4>
-                          <p className="mt-1 text-[11px] text-on-surface-variant">{formatDate(relatedBlog.published_date)}</p>
+                          <p className="mt-1 text-[11px] text-on-surface-variant">{formatBlogDate(relatedBlog, 'short')}</p>
                         </div>
                       </Link>
                     ))

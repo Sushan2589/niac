@@ -30,7 +30,7 @@ import AddToCalendarButton from "./components/AddToCalendarButton";
 import CaseLifecycleSection from "./components/CaseLifecycleSection";
 import PanelShowcaseSection from "./components/PanelShowcaseSection";
 import { HeroBackdrop, AnimatedCounter } from "./components/MotionPrimitives";
-import { getBlogFallbackImage } from "@/lib/media";
+import { getBlogFallbackImage, formatBlogDate } from "@/lib/media";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
 const REGISTER_URL = "https://register.niac.org.np/";
@@ -746,12 +746,7 @@ function PublicationsSection() {
               <div className="p-6 sm:p-8 flex flex-col flex-1 justify-between">
                 <div>
                   <span className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400 block mb-2.5">
-                    {leadBlog.published_date
-                      ? new Date(leadBlog.published_date).toLocaleDateString(
-                          "en-US",
-                          { month: "long", day: "numeric", year: "numeric" }
-                        )
-                      : "NIAC Journal"}
+                    {formatBlogDate(leadBlog, "long")}
                   </span>
                   <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1D48] mb-3 group-hover:text-[#9F8320] transition-colors leading-snug">
                     {leadBlog.title}
@@ -797,12 +792,7 @@ function PublicationsSection() {
                   <div className="flex flex-col justify-between min-w-0 py-0.5">
                     <div>
                       <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#9F8320] block mb-1">
-                        {blog.published_date
-                          ? new Date(blog.published_date).toLocaleDateString(
-                              "en-US",
-                              { month: "short", day: "numeric", year: "numeric" }
-                            )
-                          : "Update"}
+                        {formatBlogDate(blog, "short")}
                       </span>
                       <h3 className="font-serif text-base sm:text-lg font-bold text-[#0B1D48] line-clamp-2 group-hover:text-[#9F8320] transition-colors leading-snug">
                         {blog.title}

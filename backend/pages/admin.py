@@ -132,9 +132,10 @@ admin.site.register(Team)
 
 class BlogAdmin(admin.ModelAdmin):
     list_display = ['title', 'published_date', 'category', 'is_published', 'featured_image_preview']
+    list_editable = ['published_date', 'is_published']
     list_filter = ['is_published', 'published_date', 'category', 'author']
     search_fields = ['title', 'excerpt', 'content', 'author', 'category']
-    readonly_fields = ['id', 'slug', 'published_date', 'updated_date', 'created_at']
+    readonly_fields = ['id', 'slug', 'updated_date', 'created_at']
     fieldsets = (
         ('Blog Information', {
             'fields': ('title', 'slug', 'excerpt', 'author')
@@ -143,10 +144,10 @@ class BlogAdmin(admin.ModelAdmin):
             'fields': ('content', 'featured_image')
         }),
         ('Organization', {
-            'fields': ('category', 'is_published')
+            'fields': ('category', 'published_date', 'is_published')
         }),
         ('Metadata', {
-            'fields': ('id', 'published_date', 'updated_date', 'created_at'),
+            'fields': ('id', 'updated_date', 'created_at'),
             'classes': ('collapse',)
         }),
     )

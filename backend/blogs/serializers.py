@@ -25,4 +25,4 @@ class BlogSerializer(serializers.ModelSerializer):
             'is_published',
             'created_at',
         ]
-        read_only_fields = ['slug', 'published_date', 'updated_date', 'created_at']
+        read_only_fields = ['slug', 'updated_date', 'created_at']
