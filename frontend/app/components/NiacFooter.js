@@ -191,7 +191,7 @@ export default function NiacFooter() {
                 </p>
                 <p className="flex items-center gap-2">
                   <MapPin className="w-3.5 h-3.5 text-[#E6C87A] shrink-0" />
-                  Kathmandu, Nepal
+                  The Everest Hotel, Kathmandu
                 </p>
                 <p className="flex items-center gap-2">
                   <Mail className="w-3.5 h-3.5 text-[#E6C87A] shrink-0" />
@@ -221,8 +221,8 @@ export default function NiacFooter() {
 
       {/* Bottom Legal Bar */}
       <div className="border-t border-white/10">
-        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400">
-          <p>
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-5 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400">
+          <p className="text-center sm:text-left">
             &copy; {new Date().getFullYear()} NIAC &mdash; Nepal International ADR
             Center. All Rights Reserved.
           </p>
@@ -234,6 +234,66 @@ export default function NiacFooter() {
               Secretariat Contact
             </Link>
           </div>
+        </div>
+      </div>
+
+      {/* Zoteva Prestige Digital Agency Colophon Strip */}
+      <div className="bg-[#050D24] border-t border-[#C9A961]/20">
+        <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-4 flex items-center justify-center gap-4 sm:gap-6">
+          <span
+            aria-hidden="true"
+            className="hidden sm:block h-px flex-1 max-w-[160px] bg-gradient-to-r from-transparent to-[#C9A961]/45"
+          />
+
+          <a
+            href="https://zoteva.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Zoteva — Digital Design & Software Engineering"
+            className="btn-gold-sheen group relative inline-flex flex-wrap sm:flex-nowrap items-center justify-center gap-2.5 sm:gap-3 rounded-full bg-[#09173A] hover:bg-[#0D1F4D] border border-[#C9A961]/35 hover:border-[#F2D58B]/80 px-4 sm:px-5 py-2 shadow-[0_6px_22px_rgba(0,0,0,0.35)] hover:-translate-y-0.5 transition-all duration-300"
+          >
+            {/* Geometric Z Monogram Crest */}
+            <span className="w-6 h-6 rounded-full bg-[#050D24] border border-[#C9A961]/60 flex items-center justify-center shrink-0 group-hover:border-[#F2D58B] transition-colors">
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 3.25H13L5.2 12.75H13"
+                  stroke="#F2D58B"
+                  strokeWidth="2.1"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+
+            <span className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-slate-300/85">
+              Designed &amp; Engineered by
+            </span>
+
+            <span className="inline-flex items-center gap-2">
+              <span className="text-xs sm:text-[13px] font-bold tracking-[0.12em] uppercase text-transparent bg-clip-text bg-gradient-to-r from-[#F7E2A6] via-[#E2C06B] to-[#C9A961]">
+                Zoteva
+              </span>
+              <span className="hidden xs:inline-block sm:inline-block h-3 w-px bg-white/15" />
+              <span className="text-[11px] font-medium text-slate-300/80 group-hover:text-white transition-colors">
+                zoteva.com
+              </span>
+            </span>
+
+            <span className="w-5 h-5 rounded-full bg-[#C9A961]/15 group-hover:bg-[#C9A961] text-[#F2D58B] group-hover:text-[#050D24] flex items-center justify-center transition-all duration-300 shrink-0">
+              <ArrowUpRight className="w-3 h-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </span>
+          </a>
+
+          <span
+            aria-hidden="true"
+            className="hidden sm:block h-px flex-1 max-w-[160px] bg-gradient-to-l from-transparent to-[#C9A961]/45"
+          />
         </div>
       </div>
     </footer>
