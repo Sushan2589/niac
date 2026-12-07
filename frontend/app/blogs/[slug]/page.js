@@ -4,6 +4,7 @@ import { generateBlogSchema, generateBreadcrumbSchema, baseUrl } from '@/lib/seo
 import { getBlogFallbackImage } from '@/lib/media';
 import { Calendar, User, ChevronRight, ArrowRight } from 'lucide-react';
 import { notFound } from 'next/navigation';
+import HelloWokilCard from '../../components/HelloWokilCard';
 
 function formatDate(dateString) {
   const options = { year: 'numeric', month: 'long', day: 'numeric' };
@@ -235,6 +236,9 @@ export default async function BlogDetailPage({ params }) {
                   <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
+
+              {/* Nepal Legal Research Companion (Hello Wokil) */}
+              <HelloWokilCard variant="sidebar" medium="blog_sidebar" />
 
               {/* More Blogs */}
               <div className="border border-outline-variant bg-white p-6">

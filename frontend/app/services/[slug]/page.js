@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { ChevronRight, FileText, Phone } from 'lucide-react';
 import PageHero from '../../components/PageHero';
+import HelloWokilCard from '../../components/HelloWokilCard';
 
 export async function generateStaticParams() {
   const areas = await fetchServices();
@@ -162,6 +163,9 @@ export default async function ServiceDetail({ params }) {
                   Contact Secretariat
                 </Link>
               </div>
+
+              {/* Nepal Legal Research Companion (Hello Wokil) */}
+              <HelloWokilCard variant="sidebar" medium="service_sidebar" />
             </div>
           </div>
         </div>

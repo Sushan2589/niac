@@ -11,6 +11,7 @@ import {
   ArrowUpRight,
   ArrowRight,
 } from "lucide-react";
+import HelloWokilCard from "./HelloWokilCard";
 
 const CLAUSE_TABS = [
   {
@@ -359,6 +360,9 @@ export default function ModelClausesSection() {
                   ))}
                 </div>
               </div>
+
+              {/* Contextual Legal Research Companion (Hello Wokil) */}
+              <HelloWokilCard variant="strip" medium="model_clauses" />
             </div>
           </div>
         </div>
