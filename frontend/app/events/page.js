@@ -12,6 +12,7 @@ import {
   Loader2,
 } from "lucide-react";
 import { normalizeEvent } from "@/lib/media";
+import PageHero from "../components/PageHero";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
 
@@ -137,51 +138,20 @@ export default function EventsPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative pt-36 pb-20 md:pt-44 md:pb-28 bg-navy overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-[0.12]"
-          style={{
-            backgroundImage: "url('/images/possibility1.jpg')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-          }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-navy/60 via-navy/40 to-navy" />
-        <div className="absolute top-0 right-0 w-1/3 h-1 bg-[#9F8320] z-10" />
-        <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-8 text-center">
-          <div className="reveal flex items-center justify-center gap-3 text-xs tracking-[0.2em] uppercase text-[#9F8320]/70 font-medium mb-6">
-            <span className="h-px w-8 bg-[#9F8320]/40" />
-            Upcoming & Past Events
-            <span className="h-px w-8 bg-[#9F8320]/40" />
-          </div>
-          <h1 className="reveal font-serif text-4xl sm:text-5xl md:text-6xl text-white font-bold leading-tight mb-4">
-            Events at NIAC
-          </h1>
-          <p className="reveal text-white/60 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
-            Discover conferences, summits, and programs hosted by the Nepal
-            International ADR Center.
-          </p>
-        </div>
-        <div className="absolute bottom-0 left-0 right-0 leading-none">
-          <svg viewBox="0 0 1440 72" fill="none" className="w-full h-auto">
-            <path
-              d="M0 72V0C240 48 480 72 720 72C960 72 1200 48 1440 0V72H0Z"
-              fill="#ffffff"
-            />
-          </svg>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Upcoming & Past Events"
+        title="Events at NIAC"
+        subtitle="Discover international conferences, summits, workshops, and ADR training programs hosted by the Nepal International ADR Center."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Events" },
+        ]}
+        align="center"
+      />
 
       {/* Events List */}
-      <section className="py-16 md:py-24 bg-white relative overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-[0.03] pointer-events-none"
-          style={{
-            backgroundImage:
-              "url('https://www.transparenttextures.com/patterns/simple-dashed.png')",
-          }}
-        />
-        <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-8">
+      <section className="py-14 sm:py-20 bg-white">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-8">
           {loading ? (
             <div className="flex items-center justify-center py-32">
               <Loader2 className="w-8 h-8 text-[#9F8320] animate-spin" />

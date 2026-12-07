@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import PageHero from "../../components/PageHero";
 import {
-  ChevronRight,
   Scale,
   Shield,
   Handshake,
@@ -59,29 +59,22 @@ export default function KCMCPage() {
       <RevealObserver />
 
       {/* Hero */}
-      <section className="relative bg-[#9F8320] overflow-hidden pt-[150px] pb-[50px]">
-        <div className="absolute inset-0 z-0"></div>
-        <div className="relative z-10 max-w-[1280px] mx-auto px-8 w-full">
-          <nav className="flex items-center gap-2 mb-4 text-white/80 text-[11px] font-semibold tracking-[0.1em] uppercase">
-            <span className="text-white">Home</span>
-            <ChevronRight className="w-3.5 h-3.5 text-white" />
-            <span className="text-tertiary-fixed">KCMC</span>
-          </nav>
-          <h1 className="font-serif text-4xl sm:text-5xl text-white max-w-2xl mb-6">
-            Kathmandu Center for Mediation &amp; Conciliation
-          </h1>
-          <p className="text-white text-base sm:text-lg max-w-xl">
-            Promoting amicable dispute resolution through professional mediation
-            and conciliation services.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Mediation Wing"
+        title="Kathmandu Center for Mediation & Conciliation"
+        subtitle="Promoting amicable dispute resolution through professional mediation and conciliation services in Nepal."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "About", href: "/about" },
+          { label: "KCMC" },
+        ]}
+      />
 
       {/* About KCMC */}
-      <section className="max-w-[1280px] mx-auto px-8 py-[50px]">
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-8 py-14 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           <div className="md:col-span-7 fade-up opacity-0 translate-y-10 transition-all duration-700">
-            <h2 class="relative text-blue-900 inline-block after:content-[''] mb-8 after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-2 after:bg-[#b08d2a] after:rounded-full">
+            <h2 className="relative text-[#0B1D48] inline-block after:content-[''] mb-8 after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-1.5 after:bg-[#C9A961] after:rounded-full">
               About KCMC
             </h2>
 <div className="

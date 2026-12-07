@@ -94,7 +94,7 @@ export default async function BlogDetailPage({ params }) {
   ]);
 
   return (
-    <div className="min-h-screen bg-white pt-[200px] pb-20">
+    <div className="min-h-screen bg-white pt-32 sm:pt-36 pb-20">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogSchema) }}
@@ -105,17 +105,17 @@ export default async function BlogDetailPage({ params }) {
       />
 
       {/* Breadcrumb */}
-      <div className="max-w-[1200px] mx-auto px-8 pt-8">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-8 pt-4">
         <nav className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.1em] uppercase text-on-surface-variant">
           <Link href="/" className="hover:text-tertiary transition-colors">Home</Link>
           <ChevronRight className="w-3.5 h-3.5" />
           <Link href="/blogs" className="hover:text-tertiary transition-colors">News & Insights</Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-tertiary truncate max-w-[200px]">{blog.title}</span>
+          <span className="text-tertiary truncate max-w-[200px] sm:max-w-[400px]">{blog.title}</span>
         </nav>
       </div>
 
-      <div className="max-w-[1200px] mx-auto px-8 py-8">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-8 py-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Main content */}
           <div className="lg:col-span-8">

@@ -25,26 +25,6 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
 
 const EARLY_BIRD_DEADLINE = new Date("2026-11-31T23:59:59+05:45"); // Nepal time
 
-function ScrollReveal() {
-  useEffect(() => {
-    const els = () => document.querySelectorAll(".reveal");
-    const cb = (entries) =>
-      entries.forEach((e) => {
-        if (e.isIntersecting) e.target.classList.add("active");
-      });
-    const obs = new IntersectionObserver(cb, { threshold: 0.08 });
-    const scan = () => els().forEach((el) => obs.observe(el));
-    scan();
-    const mo = new MutationObserver(scan);
-    mo.observe(document.body, { childList: true, subtree: true });
-    return () => {
-      obs.disconnect();
-      mo.disconnect();
-    };
-  }, []);
-  return null;
-}
-
 const COUNTRIES = [
   "Afghanistan",
   "Albania",
@@ -717,16 +697,8 @@ export default function EventRegistrationPage() {
   if (success) {
     return (
       <>
-        <ScrollReveal />
-        <section className="min-h-screen bg-white pt-28 pb-24 relative overflow-hidden">
-          <div
-            className="absolute inset-0 opacity-[0.03] pointer-events-none"
-            style={{
-              backgroundImage:
-                "url('https://www.transparenttextures.com/patterns/simple-dashed.png')",
-            }}
-          />
-          <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-8">
+        <section className="min-h-screen bg-white pt-32 pb-24">
+          <div className="max-w-3xl mx-auto px-4 sm:px-8">
             {/* Success header */}
             <div className="text-center mb-6">
               <div className="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -999,10 +971,8 @@ export default function EventRegistrationPage() {
 
   return (
     <>
-      <ScrollReveal />
-
       {/* Hero Banner */}
-      <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 bg-navy overflow-hidden">
+      <section className="relative pt-32 pb-16 md:pt-36 md:pb-20 bg-[#081433] overflow-hidden">
         <div
           className="absolute inset-0 opacity-[0.15]"
           style={{
@@ -1011,52 +981,34 @@ export default function EventRegistrationPage() {
             backgroundPosition: "center",
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-navy/70 via-navy/50 to-navy" />
-        <div className="absolute top-0 right-0 w-1/3 h-1 bg-[#9F8320] z-10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#081433]/75 via-[#081433]/65 to-[#081433]" />
+        <div className="absolute top-0 right-0 w-1/3 h-[3px] bg-[#C9A961] z-10" />
         <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-8">
           <Link
             href={`/events/${slug}`}
-            className="reveal inline-flex items-center gap-2 text-white/60 hover:text-[#9F8320] text-sm transition-colors mb-8"
+            className="inline-flex items-center gap-2 text-white/70 hover:text-[#F2D58B] text-sm transition-colors mb-6"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Event
           </Link>
           <div className="max-w-3xl">
-            <div className="reveal flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#9F8320]/70 font-medium mb-4">
-              <span className="h-px w-8 bg-[#9F8320]/40" />
+            <div className="flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#C9A961] font-medium mb-4">
+              <span className="h-px w-8 bg-[#C9A961]" />
               Event Registration
             </div>
-            <h1 className="reveal font-serif text-4xl sm:text-5xl md:text-6xl text-white font-bold leading-tight mb-4">
-              {/* {event?.title} Had to hardcode it */}
+            <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-white font-bold leading-tight mb-4">
               Asia ADR Summit & 2nd Nepal ADR Week 2027
             </h1>
-            <div className="reveal flex flex-wrap items-center gap-4 mt-6">
+            <div className="flex flex-wrap items-center gap-3 mt-6">
               {event?.event_start_date && (
-                <span className="inline-flex items-center gap-2 bg-white/[0.08] backdrop-blur-sm border border-white/15 px-5 py-2.5 rounded-full text-sm text-white/80">
-                  <Calendar className="w-4 h-4 text-[#9F8320]" />
-                  {/* {new Date(event.event_start_date).toLocaleDateString(
-                    "en-US",
-                    {
-                      month: "long",
-                      day: "numeric",
-                      year: "numeric",
-                    },
-                  )}
-                  {event?.event_end_date &&
-                    ` — ${new Date(event.event_end_date).toLocaleDateString(
-                      "en-US",
-                      {
-                        month: "long",
-                        day: "numeric",
-                        year: "numeric",
-                      },
-                    )}`} */}
+                <span className="inline-flex items-center gap-2 bg-[#081433]/85 border border-white/20 px-4 py-2 rounded-full text-sm text-white/90">
+                  <Calendar className="w-4 h-4 text-[#C9A961]" />
                     March 5, 2027 — March 7, 2027
                 </span>
               )}
-              <span className="inline-flex items-center gap-2 bg-white/[0.08] backdrop-blur-sm border border-white/15 px-5 py-2.5 rounded-full text-sm text-white/80">
-                <MapPin className="w-4 h-4 text-[#9F8320]" />
-                Kathmandu, Nepal
+              <span className="inline-flex items-center gap-2 bg-[#081433]/85 border border-white/20 px-4 py-2 rounded-full text-sm text-white/90">
+                <MapPin className="w-4 h-4 text-[#C9A961]" />
+                The Everest Hotel, Kathmandu
               </span>
             </div>
             {(event?.nepali_price_npr ||
@@ -1163,15 +1115,8 @@ export default function EventRegistrationPage() {
       </section>
 
       {/* Registration Form */}
-      <section className="py-16 md:py-24 bg-white relative overflow-hidden">
-        <div
-          className="absolute inset-0 opacity-[0.03] pointer-events-none"
-          style={{
-            backgroundImage:
-              "url('https://www.transparenttextures.com/patterns/simple-dashed.png')",
-          }}
-        />
-        <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-8">
+      <section className="py-16 md:py-24 bg-white">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
             {/* Sidebar Info */}
             <div className="lg:col-span-2 space-y-8">

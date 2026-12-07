@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { ChevronRight, FileText, Phone } from 'lucide-react';
+import PageHero from '../../components/PageHero';
 
 export async function generateStaticParams() {
   const areas = await fetchServices();
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }) {
         height: 630,
         alt: area.name,
       }] : [{
-        url: `${baseUrl}/images/og-image.jpg`,
+        url: `${baseUrl}/images/screen.png`,
         width: 1200,
         height: 630,
         alt: 'NIAC',
@@ -88,37 +89,39 @@ export default async function ServiceDetail({ params }) {
         }
       `}</style>
 
+      {/* Hero */}
+      <PageHero
+        eyebrow="Dispute Resolution Service"
+        title={area.name}
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Services', href: '/services' },
+          { label: area.name },
+        ]}
+      />
+
       {/* Main Content */}
-      <section className="max-w-[1200px] mx-auto py-16">
-        <div className="max-w-[1200px] mt-20 mx-auto py-4">
-          <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.05em] uppercase text-gray-500">
-            <Link href="/" className="text-gray-500 hover:text-primary transition-colors">Home</Link>
-            <ChevronRight className="w-3 h-3" />
-            <Link href="/services" className="text-gray-500 hover:text-primary transition-colors">Services</Link>
-            <ChevronRight className="w-3 h-3" />
-            <span className="text-primary font-bold">{area.name}</span>
-          </div>
-        </div>
-        <div className="grid grid-cols-1 lg:grid-cols-13 gap-12">
-          {/* Left Column - 9/12 */}
-          <div className="lg:col-span-9">
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-8 py-14 sm:py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          {/* Left Column - 8/12 */}
+          <div className="lg:col-span-8">
             {area.featured_image_url && (
-              <div className="mb-10 overflow-hidden">
+              <div className="mb-10 overflow-hidden border border-slate-200">
                 <Image
                   src={area.featured_image_url}
                   alt={area.name}
                   width={1000}
                   height={550}
                   className="w-full h-auto object-cover"
-                  sizes="(max-width: 1024px) 100vw, 75vw"
+                  sizes="(max-width: 1024px) 100vw, 66vw"
                 />
               </div>
             )}
 
-              <h2 class="relative text-blue-900 inline-block after:content-[''] mb-8 after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-2 after:bg-[#b08d2a] after:rounded-full">
+            <h2 className="relative text-[#0B1D48] inline-block after:content-[''] mb-8 after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-1.5 after:bg-[#C9A961] after:rounded-full">
               {area.name}
-              </h2>
-            <div className="service-content text-black leading-relaxed text-[#555] space-y-4">
+            </h2>
+            <div className="service-content text-slate-700 leading-relaxed space-y-4">
               <div
                 dangerouslySetInnerHTML={{
                   __html: area.description,
@@ -127,34 +130,36 @@ export default async function ServiceDetail({ params }) {
             </div>
           </div>
 
-          {/* Right Sidebar - 3/12, hidden on mobile */}
-          <div className="hidden lg:block lg:col-span-4">
-            <div className="space-y-8">
-              {/* Company Presentation Button */}
+          {/* Right Sidebar - 4/12 */}
+          <div className="lg:col-span-4">
+            <div className="space-y-6 lg:sticky lg:top-32">
+              {/* NIAC Arbitration Rules Button */}
               <div>
-                <Link
-                  href="/pdfs/company-presentation.pdf"
-                  className="flex items-center gap-4 w-full bg-blue-900 text-white px-6 py-5 text-[13px] font-semibold tracking-[0.05em] uppercase hover:bg-primary/90 transition-all rounded-sm"
+                <a
+                  href="/pdfs/NIAC-Arbitration-Rules-2077-English-PDF.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-4 w-full bg-[#081433] text-white px-6 py-5 text-[12px] font-semibold tracking-[0.08em] uppercase hover:bg-[#0B1D48] transition-all border-t-2 border-t-[#C9A961]"
                 >
-                  <FileText className="w-6 h-6 shrink-0" />
-                  <span>Company presentation</span>
-                </Link>
+                  <FileText className="w-5 h-5 text-[#C9A961] shrink-0" />
+                  <span>NIAC Arbitration Rules (PDF)</span>
+                </a>
               </div>
 
               {/* How can we help you? */}
-              <div className="bg-[#9F8320] p-8">
-                <h3 className="text-base font-bold  mb-4">
+              <div className="bg-[#FAFBFD] border border-slate-200 border-t-2 border-t-[#C9A961] p-7">
+                <h3 className="font-serif text-lg font-semibold text-[#0B1D48] mb-3">
                   How can we help you?
                 </h3>
-                <p className="text-sm leading-relaxed  mb-6">
-                  Contact us at the NIAC office nearest to you or submit an inquiry online.
+                <p className="text-sm text-slate-600 leading-relaxed mb-6">
+                  Contact us at the NIAC Secretariat in Kathmandu or submit an inquiry online.
                 </p>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 bg-white text-primary px-5 py-3 text-[12px] font-semibold tracking-[0.05em] uppercase hover:bg-primary hover:text-white transition-all rounded-sm border border-gray-200"
+                  className="inline-flex items-center gap-2 bg-[#081433] text-white px-5 py-3 text-[11px] font-semibold tracking-[0.12em] uppercase hover:bg-[#0B1D48] transition-all"
                 >
-                  <Phone className="w-4 h-4" />
-                  contacts
+                  <Phone className="w-4 h-4 text-[#C9A961]" />
+                  Contact Secretariat
                 </Link>
               </div>
             </div>
@@ -163,17 +168,22 @@ export default async function ServiceDetail({ params }) {
       </section>
 
       {/* Bottom CTA */}
-      <section className="bg-[#f5f5f5]">
-        <div className="max-w-[1200px] mx-auto px-8 py-12">
+      <section className="bg-[#081433] border-t border-[#C9A961]/30">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-8 py-10">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-            <h2 className="text-xl font-bold text-[#222]">
-              Looking for a Best in Class ADR Consultants?
-            </h2>
+            <div>
+              <h2 className="font-serif text-xl sm:text-2xl font-semibold text-white">
+                Need Institutional Arbitration or Mediation?
+              </h2>
+              <p className="text-sm text-white/75 mt-1">
+                Speak with the NIAC Secretariat or estimate your institutional fees online.
+              </p>
+            </div>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 bg-primary text-white px-8 py-4 text-[13px] font-semibold tracking-[0.05em] uppercase hover:bg-primary/90 transition-all rounded-sm"
+              className="inline-flex items-center gap-2 bg-[#C9A961] text-[#081433] px-7 py-3.5 text-[12px] font-bold tracking-[0.12em] uppercase hover:bg-[#F2D58B] transition-all shrink-0"
             >
-              get a quote <ChevronRight className="w-4 h-4" />
+              Contact Secretariat <ChevronRight className="w-4 h-4" />
             </Link>
           </div>
         </div>

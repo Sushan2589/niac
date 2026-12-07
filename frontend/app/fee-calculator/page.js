@@ -2,6 +2,7 @@
 
 import { useState, useCallback } from "react";
 import { Info, FileText, Wallet } from "lucide-react";
+import PageHero from "../components/PageHero";
 
 function animateValue(id, start, end, duration) {
   const obj = document.getElementById(id);
@@ -227,32 +228,21 @@ export default function FeeCalculatorPage() {
   return (
     <>
       {/* Hero Banner */}
-      <section className="relative overflow-hidden pt-[120px] pb-[100px] px-8 bg-[#9F8320]">
-        <div className="absolute inset-0 bg-gradient-to-b from-white/[0.03] to-transparent" />
-        <div className="max-w-[1200px] mx-auto px-10 pt-10 relative z-10">
-          <div className="animate-fade-in">
-            <span className="inline-flex items-center gap-3 text-[10px] font-semibold tracking-[0.25em] uppercase text-white mb-4">
-              Fee Calculator
-              <span className="h-px w-8 bg-tertiary-fixed/50" />
-            </span>
-            <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.08] tracking-tight font-bold text-white mb-6 max-w-7xl">
-              Fee Calculator
-            </h1>
-            <p className="text-base sm:text-lg lg:text-xl leading-relaxed text-white max-w-2xl opacity-90">
-              A transparent tool for estimating administrative and arbitrator fees.
-              Calculate your total investment in professional dispute resolution
-              based on institutional regulations.
-            </p>
-          </div>
-        </div>
-        <div className="absolute -right-1/4 -top-1/4 w-[600px] h-[600px] bg-tertiary opacity-10 blur-[120px] rounded-full" />
-      </section>
+      <PageHero
+        eyebrow="NIAC Fee Schedule"
+        title="Arbitration Fee Calculator"
+        subtitle="A transparent tool for estimating administrative and arbitrator fees. Calculate your total investment in institutional dispute resolution based on the NIAC schedule."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "Fee Calculator" },
+        ]}
+      />
 
       {/* Calculator */}
-      <section className="max-w-[1200px] mx-auto px-8 py-[120px]">
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-8 py-12 sm:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left: Inputs */}
-          <div className="lg:col-span-7 bg-white border border-outline-variant border-t-[3px] border-t-tertiary-container p-10 animate-fade-in-up animate-delay-100">
+          <div className="lg:col-span-7 bg-white border border-slate-200 border-t-[3px] border-t-[#C9A961] p-6 sm:p-10 animate-fade-in-up animate-delay-100">
             <form className="space-y-12" onSubmit={handleSubmit}>
               {/* Step 1: Contract Type */}
               <div>
@@ -352,7 +342,7 @@ export default function FeeCalculatorPage() {
 
           {/* Right: Results */}
           <div className="lg:col-span-5 space-y-8">
-            <div className="bg-blue-900 text-white p-10 border-t-[3px] border-t-tertiary animate-fade-in-up animate-delay-200">
+            <div className="bg-[#081433] text-white p-6 sm:p-10 border-t-[3px] border-t-[#C9A961] animate-fade-in-up animate-delay-200">
               <h3 className="text-[11px] font-semibold tracking-[0.1em] uppercase mb-8 opacity-70">
                 Total Estimate
               </h3>
@@ -432,47 +422,53 @@ export default function FeeCalculatorPage() {
       </section>
 
       {/* Rules & Regulations */}
-      <section className="max-w-[1200px] mx-auto px-8 pb-[120px] border-t border-outline-variant pt-[80px]">
-        <div className="grid md:grid-cols-2 gap-12 items-center animate-fade-in-up animate-delay-300">
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-8 pb-20 border-t border-slate-200 pt-14 sm:pt-16">
+        <div className="grid md:grid-cols-2 gap-10 lg:gap-12 items-center animate-fade-in-up animate-delay-300">
           <div>
-            <h3 className="font-serif text-3xl sm:text-4xl text-primary mb-6">
+            <h3 className="font-serif text-3xl sm:text-4xl text-[#0B1D48] mb-5">
               Official Rules &amp; Regulations
             </h3>
-            <p className="text-base leading-relaxed text-secondary mb-8">
-              The International Arbitration Center operates under a strict set
-              of procedural rules designed to ensure impartiality, efficiency,
-              and legal certainty in all proceedings.
+            <p className="text-base leading-relaxed text-slate-600 mb-8">
+              The Nepal International ADR Center (NIAC) operates under institutional
+              arbitration and mediation rules designed to ensure impartiality,
+              procedural efficiency, and enforceability in both domestic and
+              cross-border proceedings.
             </p>
             <div className="space-y-4">
               <a
-                href="#"
+                href="/pdfs/NIAC-Arbitration-Rules-2077-English-PDF.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-4 group"
               >
-                <span className="p-3 bg-secondary-container text-on-secondary-container">
+                <span className="p-3 bg-[#081433] text-[#C9A961]">
                   <FileText className="w-5 h-5" />
                 </span>
-                <span className="text-[11px] font-semibold tracking-[0.1em] uppercase border-b border-transparent group-hover:border-tertiary transition-all">
-                  Download Rules of Arbitration (PDF)
+                <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#0B1D48] border-b border-transparent group-hover:border-[#C9A961] transition-all">
+                  Download NIAC Arbitration Rules (English PDF)
                 </span>
               </a>
               <a
-                href="#"
+                href="/pdfs/NIAC-Arbitration-Rules-2077-Nepali-PDF.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-4 group"
               >
-                <span className="p-3 bg-secondary-container text-on-secondary-container">
+                <span className="p-3 bg-[#081433] text-[#C9A961]">
                   <Wallet className="w-5 h-5" />
                 </span>
-                <span className="text-[11px] font-semibold tracking-[0.1em] uppercase border-b border-transparent group-hover:border-tertiary transition-all">
-                  View Full Fee Schedule
+                <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#0B1D48] border-b border-transparent group-hover:border-[#C9A961] transition-all">
+                  Download NIAC Arbitration Rules (Nepali PDF)
                 </span>
               </a>
             </div>
           </div>
-          <div className="relative h-64 overflow-hidden">
+          <div className="relative h-64 overflow-hidden border border-slate-200">
             <img
-              className="w-full h-full object-cover grayscale brightness-90"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuACQelxIeneVZKYY1dnGWXyRg7tznZZkqI9tzmQmeIyqV6ArJ5ELa0a5Bk9j4Da137HoggRNlFSco_CIHiFYnOvwErS9llYT9WIg2zlBteuIC3MYInSkQodnqgOyP-c1gMlXHfN7xlJ52k9_xTONYbcOtjxcSIp2BU3a1e_f4BHMzfhoQeBN5cbF6jrnIuQGfb5Ys3yoETyqDCIAV2AM59nwwS_9SfgoOfs8hUrNE5T0-YbDUtFG8oykv82sPeI5gsyGbSXjEZ3FShH"
-              alt="Legal Gavel"
+              className="w-full h-full object-cover"
+              src="/images/lawbg.jpg"
+              alt="NIAC Arbitration and Institutional Rules"
+              loading="lazy"
             />
           </div>
         </div>

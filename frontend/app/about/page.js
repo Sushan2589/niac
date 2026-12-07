@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import PageHero from "../components/PageHero";
 import {
-  ChevronRight,
   Quote,
   CheckCircle,
   BadgeCheck,
@@ -66,44 +66,25 @@ function RevealObserver() {
 export default function AboutPage() {
   const [showMore, setShowMore] = useState(false);
   return (
-    <div className="bg-white px-4 sm:px-0">
+    <div className="bg-white">
       <RevealObserver />
 
       {/* Hero */}
-      {/* <section className="relative overflow-hidden bg-primary-container pt-[200px] pb-[120px]">
-        <div className="absolute inset-0 z-0">
-          <div
-            className="w-full h-full bg-cover bg-center"
-            style={{
-              backgroundImage:
-                "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCkhaHZh4zXeTLzrXvrkuN-R1ThgwMOwIs3K4JeA-f5Bgecemn1_zh4pwYETiJsK3fTcXiwEbgbPg1E0QXRrfjXZzueu9fbtc8_NVxqMbdt5BBSaZ_pY4xj-mCA2_eZHLI2L1lTOWSOLEQnksSAWPT_cD1JxhH4_ChrSPomNrewPTLfLovb3wU1PVKq3KfMBIhOk8Ker6qOAKW9e0ku1bUxh_zbKjg3RxNGCVf7dqeiQM_zhY5730AVPK90zRIjfGxdtIT8oKjkfPN8')",
-            }}
-          />
-          <div
-            className="absolute inset-0"
-            style={{ background: "linear-gradient(rgba(16, 28, 46, 0.85), rgba(16, 28, 46, 0.95))" }}
-          />
-        </div>
-        <div className="relative z-10 max-w-[1200px] mx-auto px-8 w-full">
-          <nav className="flex items-center gap-2 mb-4 text-white/60 text-[11px] font-semibold tracking-[0.1em] uppercase">
-            <span className="text-white">Home</span>
-            <ChevronRight className="w-3.5 h-3.5 text-white" />
-            <span className="text-tertiary-fixed">Company Profile</span>
-          </nav>
-          <h1 className="font-serif text-4xl sm:text-5xl text-white max-w-2xl mb-6">
-            Institutional Excellence in Dispute Resolution
-          </h1>
-          <p className="text-white text-base sm:text-lg max-w-xl">
-            The Nepal International ADR Center (NIAC) serves as the premiere neutral venue for domestic and international arbitration and mediation.
-          </p>
-        </div>
-      </section> */}
+      <PageHero
+        eyebrow="Institutional Profile"
+        title="Institutional Excellence in Dispute Resolution"
+        subtitle="The Nepal International ADR Center (NIAC) serves as Nepal's premier neutral institution for domestic and international arbitration, mediation, and conciliation."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "About NIAC" },
+        ]}
+      />
 
       {/* Institutional Overview */}
-      <section className="max-w-[1200px] mt-16 text-black mx-auto pt-[100px] pb-[50px]">
+      <section className="max-w-[1200px] text-black mx-auto px-4 sm:px-8 pt-14 sm:pt-16 pb-12">
         <div className="grid grid-cols-1 md:grid-cols-10 gap-8">
           <div className="md:col-span-7 fade-up opacity-0 translate-y-10 transition-all duration-700">
-            <h2 class="relative text-blue-900 inline-block after:content-[''] mb-8 after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-2 after:bg-[#b08d2a] after:rounded-full">
+            <h2 className="relative text-[#0B1D48] inline-block after:content-[''] mb-8 after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-1.5 after:bg-[#C9A961] after:rounded-full">
               Nepal International ADR Center - NIAC
             </h2>
             {/* <div className="md:space-y-2 text-black sm:text-lg leading-[1.5] tracking-wide ">
@@ -415,10 +396,10 @@ export default function AboutPage() {
       {/* Transnational Reach & APCAM */}
 
       {/* Strategic Legal Framework */}
-      <section className="max-w-[1200px] mx-auto text-black  pb-[120px]">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-20">
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-8 text-black pb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
           <div className="fade-up opacity-0 translate-y-10 transition-all duration-700">
-            <h2 class="relative text-blue-900 inline-block after:content-['']  mb-8 after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-2 after:bg-[#b08d2a] after:rounded-full">
+            <h2 className="relative text-[#0B1D48] inline-block after:content-[''] mb-8 after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-1.5 after:bg-[#C9A961] after:rounded-full">
               Strategic Legal Framework
             </h2>
             <p className="text-base sm:text-lg leading-relaxed tracking-wide mb-6">
@@ -428,7 +409,7 @@ export default function AboutPage() {
               standards:
             </p>
             <div className="space-y-4">
-              {legalFrameworks.map((item) => (
+              {legalFrameworks.map((item) => (    
                 <div
                   key={item}
                   className="py-4 border-b border-outline-variant flex justify-between items-center"
@@ -442,7 +423,7 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="flex flex-col justify-center fade-up opacity-0 translate-y-10 transition-all duration-700">
-            <div className="bg-primary-container p-8 text-white">
+            <div className="bg-[#081433] border-t-[3px] border-t-[#C9A961] p-8 text-white">
               <h3 className="font-serif text-xl sm:text-2xl mb-4">
                 A Neutral Venue
               </h3>
@@ -451,21 +432,24 @@ export default function AboutPage() {
                 Everest and the birthplace of Lord Buddha in Lumbini, provides a
                 serene and neutral backdrop for resolving complex disputes.
               </p>
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-3 gap-3 sm:gap-4">
                 <img
                   className="h-24 w-full object-cover"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuBVl9gRoNdbQFQi_d40A6nqU66KAgS0fYhz0D13h8pYSBpwRrfA7co5Sci_UxAxUstXt6OXWxSHygW4m1E84q5muFPsTPM-4iFEz-nL5LSzetisi2yXjfWITh4bTxyCGq1A8j3DB4Vl1qfcS5FqmV6nKwZEtJTgZgLbPn9TMXdAPZ16WEWZ3n10Mync41aB0Lm4--peDGgME0gdMhyKTIEMCwi__Tvsj8pWkl1FW0toYmOVZ5H4nD4xDHoaXs_6mdADfhyWjpl-fdk2"
-                  alt="Mountain Peak"
+                  src="/images/possibility1.jpg"
+                  alt="Himalayan Mountain Peaks in Nepal"
+                  loading="lazy"
                 />
                 <img
                   className="h-24 w-full object-cover"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCA0D22VZVGw72AQR3o-exokoxwskXHfsH2jp7cwMmAyZCJMIF6-4AtYPhqK8a4vHOoein5VrtlfGLUSZzfhT3AcLo6xX6ovg24Up4jnY3gin9vpVcgriie7Vcyw6UvP2ZFJSkUaqJJQvsUkxwhh3AIDzFcMqm7RqZ397PsG6fx8FjK5i0P9_qrrI4zY7Ffff77Cdi5LxiITrpEADyO4fH3CyF9CV_z9qdJ6yO_IQJtXoMdWjH2oyuHYX6YBdmvAZYTl5dXssh-X4Dq"
-                  alt="Temple Architecture"
+                  src="/images/possibility2.jpg"
+                  alt="Kathmandu Valley Heritage Architecture"
+                  loading="lazy"
                 />
                 <img
                   className="h-24 w-full object-cover"
-                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTR75x1d5YhQabHbDcvnqvvZj8VZ9nCZ2F6fwbTD3AQqrVCAmJvgejIn-wZ_OGGGagY98O5pLFQgodc_AuY6WqhTUWLJwkiSqg3NW1Iwya0mWDoCah9wzemck15BPAlZ9fFQIo_uKha-B3z3IcYykeEbmTAfwRVNpiz6ZRDmppergF3iQkoe0Dp0JiOmmOUPl4KC08yrnPdPtYdq_boQz2mMdaBuS_DFMrK5Jw0DxIoshSSni-GCLlLGeTTC8nQvlCFZ2KapB0SBXO"
-                  alt="Peaceful Temple"
+                  src="/images/lumbini.png"
+                  alt="Lumbini Birthplace of Lord Buddha"
+                  loading="lazy"
                 />
               </div>
             </div>
@@ -474,11 +458,11 @@ export default function AboutPage() {
       </section>
 
       {/* Vision, Mission & Objectives */}
-      <section className="bg-surface py-[50px]">
-        <div className="max-w-[1200px] mx-auto ">
+      <section className="bg-surface py-14 sm:py-16">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-8">
           {/* Objectives */}
-          <div className=" text-white md:col-span-3 mb-8 fade-up opacity-0 translate-y-10 transition-all duration-700">
-            <h2 class="relative text-blue-900 inline-block after:content-[''] after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-2 after:bg-[#b08d2a] after:rounded-full">
+          <div className="text-white md:col-span-3 mb-8 fade-up opacity-0 translate-y-10 transition-all duration-700">
+            <h2 className="relative text-[#0B1D48] inline-block after:content-[''] after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-1.5 after:bg-[#C9A961] after:rounded-full">
               Our Objectives
             </h2>
             <ul className="mt-8 space-y-4">

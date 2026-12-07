@@ -33,7 +33,7 @@ export default function TeamsGrid({ teams }) {
                 )}
 
                 {/* Overlay Label */}
-                <div className="absolute hover:backdrop-blur-sm text-center bottom-0 left-0 right-0 p-6 bg-transparent bg-black/20 bg-opacity-80">
+                <div className="absolute text-center bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-[#081433]/90 via-[#081433]/60 to-transparent">
                   <p className="text-xs font-semibold text-amber-400 tracking-wider uppercase mb-2">
                     {team.job_title || 'Team at Law'}
                   </p>

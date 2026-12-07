@@ -3,6 +3,7 @@ import { generateTeamSchema, generateBreadcrumbSchema, baseUrl } from '@/lib/seo
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
+import PageHero from '../../components/PageHero';
 
 // Generate static pages for all teams at build time
 export async function generateStaticParams() {
@@ -46,7 +47,7 @@ export async function generateMetadata({ params }) {
           alt: team.full_name,
         }]
         : [{
-          url: `${baseUrl}/images/og-image.jpg`,
+          url: `${baseUrl}/images/screen.png`,
           width: 1200,
           height: 630,
           alt: 'NIAC',
@@ -56,7 +57,7 @@ export async function generateMetadata({ params }) {
       card: 'summary_large_image',
       title: `${team.full_name}${team.job_title ? ` - ${team.job_title}` : ''} | NIAC`,
       description,
-      images: team.photo_url ? [team.photo_url] : [`${baseUrl}/images/og-image.jpg`],
+      images: team.photo_url ? [team.photo_url] : [`${baseUrl}/images/screen.png`],
     },
     alternates: {
       canonical: `${baseUrl}/team/${team.slug}`,
@@ -96,37 +97,19 @@ export default async function TeamDetailsPage({ params }) {
       />
 
       {/* Hero */}
-      <section className="relative overflow-hidden pt-[160px] pb-[90px]">
-        <div className="absolute inset-0 z-0">
-          <img
-            className="w-full h-full object-cover brightness-50"
-            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC__ARamoasU8vudNnniF55FAu2RLVGMqLQCUDe4jA6rrEGgzcKngsu5STJOME5Zwb-45IjN4VFk9ZVS4nc0NUVjA3sli3TlVYQnP2y2dKwI0S8hsiFmNq3EA_0YEnbuNwRi-TysXryDANgKzQVrbrby9Z0AMGj6ZksI_ix6P9xjyw0Re7-7eF3ZCnvg29_kYqK8tG1bhmRrrNNd3DW5xWVSnhbXE6kvo6whxlMfP4JWMvT5u5oVBYSTu5p8KR00kny2z-zVgWW7WZz"
-            alt="NIAC panelist profile hero"
-          />
-          <div
-            className="absolute inset-0"
-            style={{ background: 'linear-gradient(rgba(16, 28, 46, 0.9), rgba(16, 28, 46, 0.98))' }}
-          />
-        </div>
-        <div className="relative z-10 max-w-[1200px] mx-auto px-8">
-          <div className="flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-white/70 mb-6">
-            <Link href="/" className="hover:text-tertiary-fixed transition-colors">Home</Link>
-            <span>•</span>
-            <Link href="/team" className="hover:text-tertiary-fixed transition-colors">Team</Link>
-            <span>•</span>
-            <span className="text-white">{team.full_name}</span>
-          </div>
-          <h1 className="font-serif text-4xl md:text-5xl text-white mb-3 leading-tight">
-            {team.full_name}
-          </h1>
-          <p className="text-lg text-white/80 max-w-2xl">
-            {team.job_title || 'NIAC Panelist'}
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow={team.category || 'Panel of Neutrals'}
+        title={team.full_name}
+        subtitle={team.job_title || 'NIAC Panelist'}
+        breadcrumbs={[
+          { label: 'Home', href: '/' },
+          { label: 'Team', href: '/team' },
+          { label: team.full_name },
+        ]}
+      />
 
       {/* Profile */}
-      <section className="max-w-[1200px] mx-auto px-8 py-[90px]">
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-8 py-14 sm:py-20">
         <div className="grid grid-cols-1 lg:grid-cols-[360px_1fr] gap-10 items-start">
           <div className="bg-surface-container-lowest border border-outline-variant/70 p-6">
             <div className="relative w-full aspect-[5/4] overflow-hidden">

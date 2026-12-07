@@ -3,6 +3,7 @@ import { fetchBlogsPage } from "@/lib/api";
 import { baseUrl } from "@/lib/seo";
 import { getBlogFallbackImage } from "@/lib/media";
 import { Calendar, User, ChevronRight, ChevronLeft } from "lucide-react";
+import PageHero from "../components/PageHero";
 
 export const metadata = {
   title: "News & Insights",
@@ -123,25 +124,18 @@ export default async function BlogsPage({ searchParams }) {
   return (
     <div className="bg-white">
       {/* Hero */}
-      <section className="relative overflow-hidden bg-[#0F1B4B] pt-[200px]">
-        <div className="relative z-10 max-w-[1200px] mx-auto px-8 pb-[50px]">
-          <nav className="flex items-center gap-2 mb-4 text-white/60 text-[11px] font-semibold tracking-[0.1em] uppercase">
-            <Link href="/" className="text-white hover:text-tertiary-fixed transition-colors">Home</Link>
-            <ChevronRight className="w-3.5 h-3.5 text-white" />
-            <span className="text-tertiary-fixed">News & Insights</span>
-          </nav>
-          <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-white max-w-3xl mb-6 leading-tight">
-            News & Insights
-          </h1>
-          <p className="text-base sm:text-lg text-white max-w-2xl leading-relaxed">
-            Stay informed with the latest developments in arbitration, mediation, and alternative dispute resolution from NIAC and the global ADR community.
-          </p>
-        </div>
-        <div className="absolute -right-1/4 -top-1/4 w-[600px] h-[600px] bg-[#755b00] opacity-10 blur-[120px] rounded-full pointer-events-none" />
-      </section>
+      <PageHero
+        eyebrow="Publications & Updates"
+        title="News & Insights"
+        subtitle="Stay informed with the latest developments in arbitration, mediation, and alternative dispute resolution from NIAC and the global ADR community."
+        breadcrumbs={[
+          { label: "Home", href: "/" },
+          { label: "News & Insights" },
+        ]}
+      />
 
       {/* Blog Grid */}
-      <section className="max-w-[1200px] mx-auto px-8 py-[50px]">
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-8 py-12 sm:py-16">
         {blogs.length === 0 ? (
           <div className="text-center max-w-7xl mx-auto py-20">
             <div className="text-6xl mb-4">&#128214;</div>
