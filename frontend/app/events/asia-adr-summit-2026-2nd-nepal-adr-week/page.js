@@ -104,7 +104,7 @@ function SectionHeading({ children, subtitle }) {
       {/* <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-[#1e3a8a] mb-4 tracking-tight leading-tight border-b-8 border-[#9F8320] py-3  inline-block ">
         {children}
       </h2> */}
-      <h2 className="relative font-serif text-3xl md:text-4xl lg:text-5xl text-[#1e3a8a] mb-4 pb-4 tracking-tight leading-tight inline-block after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-2 after:w-12 after:bg-[#9F8320] after:rounded-full">
+      <h2 className="relative font-serif text-3xl md:text-4xl lg:text-5xl text-[#0B1D48] mb-4 pb-4 tracking-tight leading-tight inline-block after:content-[''] after:absolute after:left-1/2 after:-translate-x-1/2 after:bottom-0 after:h-1 after:w-14 after:bg-[#C9A961] after:rounded-full">
         {children}
       </h2>
       {subtitle && (
@@ -226,10 +226,10 @@ function Hero() {
           <div className="bg-[#081433]/82 border border-white/15 hover:border-[#C9A961]/55 hover:-translate-y-0.5 p-3 sm:p-4 rounded-xl text-white transition-all">
             <MapPin className="text-[#E6C87A] mb-1.5 sm:mb-2 w-5 h-5 sm:w-6 sm:h-6 mx-auto" />
             <h3 className="font-serif font-bold text-sm sm:text-base mb-0.5">
-              Kathmandu, Nepal
+              The Everest Hotel
             </h3>
             <p className="text-[11px] sm:text-xs text-slate-300/80">
-              Gateway to the Himalayas
+              Kathmandu, Nepal
             </p>
           </div>
           <div className="bg-[#081433]/82 border border-white/15 hover:border-[#C9A961]/55 hover:-translate-y-0.5 p-3 sm:p-4 rounded-xl text-white transition-all">
@@ -265,10 +265,10 @@ function Stats() {
   return (
     <section
       id="stats"
-      className="bg-[#0B1D48] border-y border-[#C9A961]/25 py-14 md:py-16"
+      className="bg-[#0B1D48] border-y border-[#C9A961]/25 py-12 md:py-16"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 md:gap-12">
           <Counter end={45} label="Expert Speakers" />
           <Counter end={30} label="Countries" />
           <Counter end={3} label="Conference Days" />
@@ -276,6 +276,43 @@ function Stats() {
         </div>
       </div>
     </section>
+  );
+}
+
+/* ── Quick-Jump Section Nav ──────────────────────────────────────────────── */
+
+function SummitQuickNav() {
+  const links = [
+    { label: "Invitation", href: "#invitation" },
+    { label: "Overview", href: "#about" },
+    { label: "Past Highlights", href: "#highlights" },
+    { label: "Organizers", href: "#organizers" },
+    { label: "Theme", href: "#theme" },
+    { label: "Key Topics", href: "#topics" },
+    { label: "Official Venue", href: "#venue" },
+    { label: "Explore Nepal", href: "#explore-nepal" },
+  ];
+
+  return (
+    <nav
+      aria-label="Summit sections"
+      className="bg-white border-b border-slate-200/80"
+    >
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-8 py-3.5 flex items-center gap-2 overflow-x-auto scrollbar-hide">
+        <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#9F8320] shrink-0 pr-2 border-r border-slate-200">
+          On This Page
+        </span>
+        {links.map((item) => (
+          <a
+            key={item.href}
+            href={item.href}
+            className="px-3 py-1.5 rounded-md text-xs font-semibold text-slate-600 hover:text-[#0B1D48] hover:bg-[#F6F7FA] whitespace-nowrap transition-colors shrink-0"
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
+    </nav>
   );
 }
 
@@ -301,41 +338,37 @@ function Invitation() {
   ];
 
   return (
-    <section className="py-24 md:py-32 bg-gray-100 relative overflow-hidden">
-      <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage:
-            "url('https://www.transparenttextures.com/patterns/simple-dashed.png')",
-        }}
-      />
+    <section
+      id="invitation"
+      className="section-auto py-16 sm:py-24 bg-[#F6F7FA] relative overflow-hidden"
+    >
       <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-8">
-        <SectionHeading subtitle="It is with great humility and immense joy, the Nepal International ADR Center (NIAC) and the Asian Institute of Alternative Dispute Resolution (AIADR) extend a cordial invitation to our esteemed friends and colleagues in the global legal and ADR community. We invite you to join us in Kathmandu, where the earth meets the sky, to share our collective wisdom and reach the pinnacle of professional excellence.">
+        <SectionHeading subtitle="It is with great humility and immense joy that the Nepal International ADR Center (NIAC) and the Asian Institute of Alternative Dispute Resolution (AIADR) extend a cordial invitation to our esteemed friends and colleagues in the global legal and ADR community. We invite you to join us in Kathmandu, where the earth meets the sky, to share our collective wisdom and reach the pinnacle of professional excellence.">
           A Warm Invitation from the Heart of the Himalayas
         </SectionHeading>
 
-        <div className="text-center mb-16">
-          <p className="reveal font-serif text-2xl md:text-3xl text-[#9F8320] font-semibold italic">
+        <div className="text-center mb-10 sm:mb-14">
+          <p className="reveal font-serif text-xl sm:text-2xl md:text-3xl text-[#9F8320] font-semibold italic">
             Why Join Us in Nepal?
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           {cards.map((card, i) => {
             const Icon = card.icon;
             return (
               <div
                 key={card.title}
-                className="reveal bg-white p-8 border-t-4 border-[#9F8320] shadow-sm hover:shadow-md transition-all duration-500 hover:-translate-y-1 rounded-lg"
-                style={{ transitionDelay: `${i * 100}ms` }}
+                className="reveal bg-white p-6 sm:p-8 border border-slate-200/80 border-t-[3px] border-t-[#C9A961] shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 rounded-xl"
+                style={{ transitionDelay: `${i * 90}ms` }}
               >
-                <div className="w-12 h-12 bg-stone-100 rounded-lg flex items-center justify-center mb-6 text-[#9F8320]">
-                  <Icon className="w-6 h-6" />
+                <div className="w-11 h-11 bg-[#0B1D48]/[0.05] border border-[#0B1D48]/10 rounded-lg flex items-center justify-center mb-5 text-[#9F8320]">
+                  <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="font-serif text-xl text-[#1e3a8a] mb-4 font-semibold">
+                <h3 className="font-serif text-lg sm:text-xl text-[#0B1D48] mb-3 font-semibold">
                   {card.title}
                 </h3>
-                <p className="text-stone-500 text-sm leading-relaxed">
+                <p className="text-slate-600 text-sm leading-relaxed">
                   {card.desc}
                 </p>
               </div>
@@ -349,36 +382,33 @@ function Invitation() {
   );
 }
 
-/* ── Nepal ADR Week 2026 ────────────────────────────────────────────────── */
+/* ── Nepal ADR Week 2027 ────────────────────────────────────────────────── */
 
 function About() {
   return (
     <section
       id="about"
-      className="py-24 md:py-32 bg-white relative overflow-hidden"
+      className="section-auto py-16 sm:py-24 bg-white relative overflow-hidden"
     >
-      <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage:
-            "url('https://www.transparenttextures.com/patterns/simple-dashed.png')",
-        }}
-      />
-      <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-8 ">
-        <SectionHeading subtitle="The Asian Institute of Alternative Dispute Resolution (AIADR) and the Nepal International ADR Centre (NIAC) are pleased to announce the Asia ADR Summit 2027 and the 2nd Nepal ADR Week, a landmark international event dedicated to advancing the field of Alternative Dispute Resolution (ADR).">
+      <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-8">
+        <SectionHeading subtitle="The Asian Institute of Alternative Dispute Resolution (AIADR) and the Nepal International ADR Center (NIAC) are pleased to announce the Asia ADR Summit 2027 and the 2nd Nepal ADR Week, a landmark international event dedicated to advancing the field of Alternative Dispute Resolution (ADR).">
           Nepal ADR Week 2027
         </SectionHeading>
 
-        <div className="grid grid-cols-1 mt-16 lg:grid-cols-2 gap-16 lg:gap-20 items-start">
-          <div className="space-y-6">
-            <p className="reveal text-stone-600 leading-relaxed text-base lg:text-lg">
-              The summit will take place from <strong>5–7 March 2027</strong>{" "}
-              in <strong>Kathmandu, Nepal</strong>, under the theme{" "}
-              <strong className="text-[#1e3a8a]">
+        <div className="grid grid-cols-1 mt-10 sm:mt-14 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+          <div className="space-y-5">
+            <p className="reveal text-slate-600 leading-relaxed text-base lg:text-lg">
+              The summit will take place from{" "}
+              <strong className="text-[#0B1D48]">5–7 March 2027</strong> at{" "}
+              <strong className="text-[#0B1D48]">
+                The Everest Hotel, Kathmandu, Nepal
+              </strong>
+              , under the theme{" "}
+              <strong className="text-[#0B1D48]">
                 &ldquo;Reaching the Pinnacle of ADR in a Changing World.&rdquo;
               </strong>
             </p>
-            <p className="reveal text-stone-600 leading-relaxed text-base lg:text-lg">
+            <p className="reveal text-slate-600 leading-relaxed text-base lg:text-lg">
               This prestigious gathering aims to bring together leading ADR
               practitioners, academics, policymakers, and industry experts from
               across Asia and beyond to exchange ideas, discuss emerging trends,
@@ -388,63 +418,48 @@ function About() {
           </div>
 
           <div className="reveal">
-            <div className="relative group">
-              <div className="absolute -inset-3 bg-[#1e3a8a]/200 rounded-xl group-hover:scale-105 transition-transform duration-500" />
-              <div className="relative bg-white p-8 md:p-10 border border-stone-200 rounded-xl">
-                <Quote className="w-8 h-8 text-[#9F8320]/30 mb-4" />
-                <h3 className="font-serif text-2xl text-[#1e3a8a] mb-4 font-semibold leading-snug">
-                  A Platform for Collaboration
-                  <br />
-                  <span className="text-[#9F8320]">and Innovation</span>
-                </h3>
-                <p className="text-stone-500 leading-relaxed text-sm mb-6">
-                  As dispute resolution mechanisms continue to evolve in
-                  response to technological advancement, globalization, and
-                  societal changes, the Asia ADR Summit will serve as a vital
-                  platform for meaningful dialogue and professional
-                  collaboration.
+            <div className="bg-[#FAFBFD] p-6 sm:p-8 md:p-10 border border-slate-200/90 border-t-[3px] border-t-[#C9A961] rounded-2xl shadow-sm">
+              <Quote className="w-7 h-7 text-[#C9A961]/50 mb-3" />
+              <h3 className="font-serif text-xl sm:text-2xl text-[#0B1D48] mb-3 font-semibold leading-snug">
+                A Platform for Collaboration{" "}
+                <span className="text-[#9F8320]">and Innovation</span>
+              </h3>
+              <p className="text-slate-600 leading-relaxed text-sm mb-5">
+                As dispute resolution mechanisms continue to evolve in response
+                to technological advancement, globalization, and societal
+                changes, the Asia ADR Summit will serve as a vital platform for
+                meaningful dialogue and professional collaboration.
+              </p>
+              <div className="bg-white p-4 sm:p-5 rounded-xl border border-slate-200/80">
+                <p className="text-[#0B1D48] font-semibold text-sm mb-3">
+                  Participants will:
                 </p>
-                <div className="bg-stone-50 p-5 rounded-lg">
-                  <p className="text-navy font-semibold text-sm mb-3">
-                    Participants will:
-                  </p>
-                  <ul className="space-y-2">
-                    {[
-                      "Engage in high-level discussions and panel sessions",
-                      "Strengthen regional and international networking",
-                      "Share best practices in arbitration, mediation, and other ADR mechanisms",
-                      "Explore future directions for ADR development",
-                    ].map((item, j) => (
-                      <li
-                        key={j}
-                        className="flex items-start gap-2 text-stone-500 text-sm"
-                      >
-                        <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#9F8320] flex-shrink-0" />
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <ul className="space-y-2">
+                  {[
+                    "Engage in high-level discussions and panel sessions",
+                    "Strengthen regional and international networking",
+                    "Share best practices in arbitration, mediation, and other ADR mechanisms",
+                    "Explore future directions for ADR development",
+                  ].map((item, j) => (
+                    <li
+                      key={j}
+                      className="flex items-start gap-2.5 text-slate-600 text-sm"
+                    >
+                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#C9A961] flex-shrink-0" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
         </div>
-
-        {/* <div className="text-center mt-16">
-          <p className="reveal font-serif text-xl md:text-2xl text-[#9F8320] font-bold">
-            Nepal is <span className="text-[#1e3a8a]">calling</span> !
-          </p>
-          <p className="reveal text-stone-500 text-base mt-2">
-            Join NIAC and AIADR for the Asia ADR Summit and Nepal ADR Week 2027.
-          </p>
-        </div> */}
-        <Banner />
       </div>
     </section>
   );
 }
 
-/* ── Summit 2025 Highlights Carousel ────────────────────────────────────── */
+/* ── Summit Highlights Carousel ─────────────────────────────────────────── */
 
 function Summit2025Carousel() {
   const images = [
@@ -463,7 +478,7 @@ function Summit2025Carousel() {
   const len = images.length;
 
   useEffect(() => {
-    const t = setInterval(() => setCurrent((c) => (c + 1) % len), 4000);
+    const t = setInterval(() => setCurrent((c) => (c + 1) % len), 4500);
     return () => clearInterval(t);
   }, [len]);
 
@@ -471,63 +486,69 @@ function Summit2025Carousel() {
   const next = () => setCurrent((c) => (c + 1) % len);
 
   return (
-    <section className="py-12 bg-amber-50/60 relative overflow-hidden">
-      <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage:
-            "url('https://www.transparenttextures.com/patterns/simple-dashed.png')",
-        }}
-      />
+    <section
+      id="highlights"
+      className="section-auto py-16 sm:py-20 bg-[#F6F7FA] relative overflow-hidden"
+    >
       <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-8">
-        <SectionHeading subtitle="Relive the moments from the past ADR Summits.">
+        <SectionHeading subtitle="Relive key moments from past Nepal ADR Weeks and international conclaves.">
           Past Summit Highlights
         </SectionHeading>
 
-        <div className="relative max-w-7xl mx-auto">
-          <div className="relative w-full h-[300px] sm:h-[400px] md:h-[600px] overflow-hidden rounded-xl border border-stone-200 shadow-lg">
+        <div className="relative max-w-5xl mx-auto">
+          <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] max-h-[540px] overflow-hidden rounded-2xl border border-slate-200 shadow-lg bg-[#081433]">
             {images.map((src, i) => (
               <div
-                key={i}
-                className="absolute inset-0 transition-all duration-700 ease-out"
+                key={src}
+                className="absolute inset-0 transition-opacity duration-700 ease-out"
                 style={{
                   opacity: i === current ? 1 : 0,
-                  transform: i === current ? "scale(1)" : "scale(1.05)",
+                  pointerEvents: i === current ? "auto" : "none",
                 }}
               >
-                <img
+                <Image
                   src={src}
-                  alt={`Summit 2025 - Image ${i + 1}`}
-                  className="w-full h-full object-cover"
+                  alt={`Past ADR Summit Highlight ${i + 1}`}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 1024px"
+                  quality={75}
+                  className="object-cover"
                 />
               </div>
             ))}
 
+            <div className="absolute top-3.5 right-3.5 z-20 px-3 py-1 rounded-full bg-[#081433]/85 border border-white/15 text-[11px] font-semibold text-[#F2D58B] tabular-nums">
+              {current + 1} / {len}
+            </div>
+
             <button
+              type="button"
               onClick={prev}
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-white/80 backdrop-blur-sm hover:bg-white rounded-full flex items-center justify-center shadow-md transition-all duration-300 z-20"
-              aria-label="Previous"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 bg-[#081433]/80 hover:bg-[#C9A961] border border-white/20 text-white rounded-full flex items-center justify-center shadow-md transition-colors z-20"
+              aria-label="Previous highlight"
             >
-              <ChevronLeft className="w-5 h-5 text-navy" />
+              <ChevronLeft className="w-5 h-5" />
             </button>
             <button
+              type="button"
               onClick={next}
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-white/80 backdrop-blur-sm hover:bg-white rounded-full flex items-center justify-center shadow-md transition-all duration-300 z-20"
-              aria-label="Next"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 bg-[#081433]/80 hover:bg-[#C9A961] border border-white/20 text-white rounded-full flex items-center justify-center shadow-md transition-colors z-20"
+              aria-label="Next highlight"
             >
-              <ChevronRight className="w-5 h-5 text-navy" />
+              <ChevronRight className="w-5 h-5" />
             </button>
           </div>
 
-          <div className="flex items-center justify-center gap-2 mt-6">
+          <div className="flex items-center justify-center gap-2 mt-5">
             {images.map((_, i) => (
               <button
+                type="button"
                 key={i}
                 onClick={() => setCurrent(i)}
-                className={`h-2 rounded-full transition-all duration-500 ${
+                className={`h-2 rounded-full transition-all duration-300 ${
                   i === current
-                    ? "bg-[#9F8320] w-8"
-                    : "bg-stone-300 w-2 hover:bg-stone-400"
+                    ? "bg-[#C9A961] w-8"
+                    : "bg-slate-300 w-2 hover:bg-slate-400"
                 }`}
                 aria-label={`Go to slide ${i + 1}`}
               />
@@ -561,32 +582,41 @@ function NepalGallery() {
   ];
 
   return (
-    <section className="py-12 md:pb-24 bg-stone-50/60">
+    <section className="section-auto py-16 sm:py-20 bg-white">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-8">
         <SectionHeading subtitle="Nepal — a land of peace, natural beauty, and cultural richness, hosting the world for the Asia ADR Summit 2027.">
           Welcome to Nepal
         </SectionHeading>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-6">
           {images.map((img, i) => (
             <div
-              key={i}
-              className="reveal group relative overflow-hidden rounded-lg border border-stone-200"
-              style={{ transitionDelay: `${i * 120}ms` }}
+              key={img.caption}
+              className="reveal group relative overflow-hidden rounded-xl border border-slate-200 bg-[#081433] shadow-sm"
+              style={{ transitionDelay: `${i * 90}ms` }}
             >
-              <div className="aspect-[4/5] overflow-hidden">
-                <img
+              <div className="relative aspect-[16/11] sm:aspect-[4/5] overflow-hidden">
+                <Image
                   src={img.url}
                   alt={img.caption}
-                  className="w-full h-full object-cover transition-all duration-700 group-hover:scale-105"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 33vw"
+                  quality={75}
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
-              <div className="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <div className="absolute bottom-0 left-0 right-0 p-6 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
-                <p className="text-white font-serif text-lg font-semibold">
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(8,20,51,0.05) 35%, rgba(8,20,51,0.85) 100%)",
+                }}
+              />
+              <div className="absolute bottom-0 left-0 right-0 p-5">
+                <p className="text-white font-serif text-lg font-semibold leading-snug">
                   {img.caption}
                 </p>
-                <p className="text-white/70 text-xs mt-1 tracking-wide">
+                <p className="text-[#F2D58B] text-xs mt-1 tracking-wide">
                   {img.credit}
                 </p>
               </div>
@@ -652,20 +682,15 @@ function ExploreNepal() {
           title: "Lumbini Pilgrimage",
           desc: "Journey to the birthplace of Buddha in the Terai plains, home to the sacred Maya Devi Temple, the Ashoka Pillar, and monasteries built by Buddhist communities from around the world.",
         },
-        ,
       ],
     },
   ];
 
   return (
-    <section className="py-24 md:py-32 bg-white relative overflow-hidden">
-      <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage:
-            "url('https://www.transparenttextures.com/patterns/simple-dashed.png')",
-        }}
-      />
+    <section
+      id="explore-nepal"
+      className="section-auto py-16 sm:py-24 bg-[#F6F7FA] relative overflow-hidden"
+    >
       <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-8">
         <SectionHeading subtitle="Here are the best ways to see and feel the natural beauty of Nepal during your trip.">
           Explore the Wonders of Nepal
@@ -773,51 +798,43 @@ function TravelPartner() {
   ];
 
   return (
-    <section className="py-24 md:py-32 bg-stone-50/60 relative overflow-hidden">
-      <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage:
-            "url('https://www.transparenttextures.com/patterns/simple-dashed.png')",
-        }}
-      />
-
-     <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-8">
+    <section className="section-auto py-16 sm:py-20 bg-white relative overflow-hidden">
+      <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-8">
         <SectionHeading subtitle="Your trusted partner for travel and tour arrangements during the Asia ADR Summit 2027 and Nepal ADR Week.">
-          Official Travel & Tour Guide
+          Official Travel &amp; Tour Guide
         </SectionHeading>
 
-        <div className="mt-12 reveal">
-          <div className="bg-white p-6 border-t-4 border-[#9F8320] shadow-sm rounded-lg">
-            <div className="flex flex-col md:flex-row md:items-center gap-6">
+        <div className="mt-10 reveal">
+          <div className="bg-[#FAFBFD] p-6 sm:p-8 border border-slate-200/85 border-t-[3px] border-t-[#C9A961] shadow-sm rounded-2xl">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
               {/* Left: Logo + Name */}
               <a
                 href="https://www.touchkailash.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 md:w-1/4 hover:opacity-80 transition-opacity"
+                className="lg:col-span-4 flex items-center gap-3.5 hover:opacity-85 transition-opacity"
               >
-                <div className="w-10 h-10 bg-[#1e3a8a] rounded-lg flex items-center justify-center flex-shrink-0">
-                  <Mountain className="w-5 h-5 text-[#c9a961]" />
+                <div className="w-11 h-11 bg-[#0B1D48] rounded-xl flex items-center justify-center flex-shrink-0">
+                  <Mountain className="w-5 h-5 text-[#F2D58B]" />
                 </div>
                 <div>
-                  <h3 className="font-serif text-base text-[#1e3a8a] font-bold leading-tight">
+                  <h3 className="font-serif text-lg text-[#0B1D48] font-bold leading-tight">
                     Touch Kailash
                   </h3>
-                  <p className="text-[#9F8320] text-xs font-medium tracking-wide">
+                  <p className="text-[#9F8320] text-xs font-semibold tracking-wide">
                     Official Travel Partner
                   </p>
                 </div>
               </a>
 
-              {/* Middle: One-line description */}
-              <p className="text-stone-500 text-xs leading-relaxed md:w-2/5">
-                Airport transfers, hotel bookings, and post-summit tour packages
-                across Nepal.
+              {/* Middle: Description */}
+              <p className="lg:col-span-4 text-slate-600 text-sm leading-relaxed">
+                Airport transfers, accommodation support near The Everest Hotel,
+                and curated post-summit tour packages across Nepal.
               </p>
 
-              {/* Right: Contact info, inline */}
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 md:w-1/3 md:justify-end">
+              {/* Right: Contact info */}
+              <div className="lg:col-span-4 flex flex-col gap-2 text-xs">
                 {contactItems.map((item, i) => {
                   const Icon = item.icon;
                   return (
@@ -828,27 +845,29 @@ function TravelPartner() {
                           href={item.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-[#1e3a8a] text-xs font-medium hover:text-[#9F8320] transition-colors"
+                          className="text-[#0B1D48] font-medium hover:text-[#9F8320] transition-colors break-all"
                         >
                           {item.value}
                         </a>
                       ) : (
-                        <span className="text-stone-600 text-xs font-medium">
+                        <span className="text-slate-600 font-medium">
                           {item.value}
                         </span>
                       )}
                     </div>
                   );
                 })}
-                {phones.map((phone, i) => (
-                  <a
-                    key={i}
-                    href={`tel:${phone.number.replace(/\s/g, "")}`}
-                    className="text-[#1e3a8a] text-xs font-semibold hover:text-[#9F8320] transition-colors"
-                  >
-                    {phone.number}
-                  </a>
-                ))}
+                <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1">
+                  {phones.map((phone, i) => (
+                    <a
+                      key={i}
+                      href={`tel:${phone.number.replace(/\s/g, "")}`}
+                      className="text-[#0B1D48] font-semibold hover:text-[#9F8320] transition-colors"
+                    >
+                      {phone.number}
+                    </a>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -880,17 +899,10 @@ function WhyNiac() {
   ];
 
   return (
-    <section className="py-12 bg-[#9F8320]/20 relative overflow-hidden">
-      <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage:
-            "url('https://www.transparenttextures.com/patterns/simple-dashed.png')",
-        }}
-      />
+    <section className="section-auto py-16 sm:py-20 bg-[#F6F7FA] relative overflow-hidden">
       <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-8">
         <SectionHeading subtitle="NIAC is more than an institution; it is a gateway to excellence in dispute resolution within the Himalayan region.">
-          Why Partnership with NIAC?
+          Why Partner with NIAC?
         </SectionHeading>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -899,16 +911,16 @@ function WhyNiac() {
             return (
               <div
                 key={card.title}
-                className="reveal bg-white p-8 border-t-4 border-[#9F8320] shadow-sm hover:shadow-md transition-all duration-500 hover:-translate-y-1 rounded-lg"
-                style={{ transitionDelay: `${i * 100}ms` }}
+                className="reveal bg-white p-6 sm:p-8 border border-slate-200/80 border-t-[3px] border-t-[#C9A961] shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-1 rounded-xl"
+                style={{ transitionDelay: `${i * 90}ms` }}
               >
-                <div className="w-12 h-12 bg-stone-100 rounded-lg flex items-center justify-center mb-6 text-[#9F8320]">
-                  <Icon className="w-6 h-6" />
+                <div className="w-11 h-11 bg-[#0B1D48]/[0.05] border border-[#0B1D48]/10 rounded-lg flex items-center justify-center mb-5 text-[#9F8320]">
+                  <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="font-serif text-xl text-[#1e3a8a] mb-4 font-semibold">
+                <h3 className="font-serif text-lg sm:text-xl text-[#0B1D48] mb-3 font-semibold">
                   {card.title}
                 </h3>
-                <p className="text-stone-500 text-sm leading-relaxed">
+                <p className="text-slate-600 text-sm leading-relaxed">
                   {card.desc}
                 </p>
               </div>
@@ -916,23 +928,34 @@ function WhyNiac() {
           })}
         </div>
 
-        <div className="mt-16 relative rounded-xl overflow-hidden h-[350px]">
-          <img
-            src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1200&q=80"
-            alt="Lumbini"
-            className="w-full h-full object-cover"
+        <div className="mt-12 relative rounded-2xl overflow-hidden min-h-[260px] sm:min-h-[320px] flex items-center bg-[#081433]">
+          <Image
+            src="/images/lumbini.png"
+            alt="Lumbini — Peace & ADR Heritage"
+            fill
+            sizes="(max-width: 1200px) 100vw, 1200px"
+            quality={75}
+            className="object-cover opacity-50"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-navy/80 to-transparent flex items-center px-12">
-            <div className="max-w-md text-white">
-              <h4 className="font-serif text-3xl md:text-4xl font-bold mb-4">
-                A Founding Voice
-              </h4>
-              <p className="opacity-90 text-base leading-relaxed">
-                Proud founding member of the Asia Pacific Centre for Arbitration
-                &amp; Mediation (APCAM), bringing Nepal to the forefront of
-                regional dispute resolution.
-              </p>
-            </div>
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(8,20,51,0.92) 0%, rgba(8,20,51,0.6) 60%, rgba(8,20,51,0.25) 100%)",
+            }}
+          />
+          <div className="relative z-10 p-6 sm:p-10 md:p-12 max-w-lg text-white">
+            <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F2D58B] mb-2">
+              Regional Leadership
+            </p>
+            <h4 className="font-serif text-2xl sm:text-3xl md:text-4xl font-bold mb-3">
+              A Founding Voice
+            </h4>
+            <p className="text-slate-200 text-sm sm:text-base leading-relaxed">
+              Proud founding member of the Asia Pacific Centre for Arbitration
+              &amp; Mediation (APCAM), bringing Nepal to the forefront of
+              regional dispute resolution.
+            </p>
           </div>
         </div>
       </div>
@@ -976,7 +999,10 @@ function Organizers() {
   ];
 
   return (
-    <section className="py-12 bg-stone-50/60 relative">
+    <section
+      id="organizers"
+      className="section-auto py-16 sm:py-24 bg-white relative"
+    >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-8">
         <SectionHeading subtitle="Two leading institutions joining forces to advance the future of dispute resolution in Asia and beyond.">
           Organizers
@@ -986,22 +1012,32 @@ function Organizers() {
           {orgs.map((org, i) => (
             <div
               key={org.name}
-              className="reveal bg-white p-8 border-t-4 border-[#9F8320] shadow-sm hover:shadow-md transition-all duration-500 hover:-translate-y-1 rounded-lg"
-              style={{ transitionDelay: `${i * 150}ms` }}
+              className="reveal bg-[#FAFBFD] p-6 sm:p-8 border border-slate-200/85 border-t-[3px] border-t-[#C9A961] shadow-sm hover:shadow-md transition-all duration-300 rounded-2xl"
+              style={{ transitionDelay: `${i * 120}ms` }}
             >
-              <div className="flex justify-center items-center h-[180px]">
-                <Image
-                  src={org.logo}
-                  width={org.width}
-                  height={org.height}
-                  className="p-4"
-                  alt={org.name}
-                />
+              <div className="flex flex-col sm:flex-row items-center gap-4 pb-6 mb-6 border-b border-slate-200/80">
+                <div className="bg-white border border-slate-200/80 rounded-xl px-5 py-3 flex items-center justify-center h-[88px] w-[170px] shrink-0">
+                  <Image
+                    src={org.logo}
+                    width={org.width}
+                    height={org.height}
+                    className="max-h-14 w-auto object-contain"
+                    alt={org.name}
+                  />
+                </div>
+                <div className="text-center sm:text-left">
+                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#0B1D48]">
+                    {org.name}
+                  </h3>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#9F8320] mt-0.5">
+                    {org.sub}
+                  </p>
+                </div>
               </div>
               {org.text.map((p, j) => (
                 <p
                   key={j}
-                  className="text-stone-500 text-sm leading-relaxed mb-2 last:mb-0"
+                  className="text-slate-600 text-sm leading-relaxed mb-3 last:mb-0"
                 >
                   {p}
                 </p>
@@ -1018,37 +1054,44 @@ function Organizers() {
 
 function Theme() {
   return (
-    <section className="py-24 md:py-32 bg-navy relative overflow-hidden">
-      <div
-        className="absolute inset-0 opacity-[0.2]"
-        style={{
-          backgroundImage: "url('/images/possibility1.jpg')",
-        }}
-      />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] opacity-[0.08] pointer-events-none">
-        <div
-          className="w-full h-full rounded-full"
-          style={{
-            background: "radial-gradient(circle, #c9a961 0%, transparent 90%)",
-          }}
+    <section
+      id="theme"
+      className="section-auto py-20 sm:py-28 bg-[#081433] relative overflow-hidden"
+    >
+      <div className="absolute inset-0 opacity-20">
+        <Image
+          src="/images/possibility1.jpg"
+          alt="Himalayan Summit Theme Backdrop"
+          fill
+          sizes="100vw"
+          quality={75}
+          className="object-cover"
         />
       </div>
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(8,20,51,0.88) 0%, rgba(11,29,72,0.92) 100%)",
+        }}
+      />
 
       <div className="relative z-10 max-w-[900px] mx-auto px-4 sm:px-8 text-center">
-        <div className="reveal text-xs tracking-[0.2em] uppercase text-[#9F8320]/70 font-medium mb-6">
+        <div className="reveal text-[11px] tracking-[0.22em] uppercase text-[#F2D58B] font-bold mb-4">
           This Year&apos;s Theme
         </div>
-        <h2 className="reveal font-serif text-3xl md:text-4xl lg:text-5xl text-white font-bold leading-tight mb-8">
-          &ldquo;Reaching the Pinnacle of ADR
-          <br />
-          <span className="text-[#9F8320]">in a Changing World&rdquo;</span>
+        <h2 className="reveal font-serif text-3xl sm:text-4xl lg:text-5xl text-white font-bold leading-tight mb-6">
+          &ldquo;Reaching the Pinnacle of ADR{" "}
+          <span className="block sm:inline text-[#F2D58B] italic">
+            in a Changing World&rdquo;
+          </span>
         </h2>
-        <div className="reveal flex items-center justify-center gap-3 mb-10">
-          <span className="h-px w-6 bg-[#9F8320]/40" />
-          <span className="h-2 w-2 rotate-45 border border-[#9F8320]/60" />
-          <span className="h-px w-6 bg-[#9F8320]/40" />
+        <div className="reveal flex items-center justify-center gap-3 mb-8">
+          <span className="h-px w-8 bg-[#C9A961]/60" />
+          <span className="h-2 w-2 rotate-45 border border-[#C9A961]" />
+          <span className="h-px w-8 bg-[#C9A961]/60" />
         </div>
-        <p className="reveal text-white/70 leading-relaxed text-base lg:text-lg max-w-3xl mx-auto">
+        <p className="reveal text-slate-200/85 leading-relaxed text-sm sm:text-base lg:text-lg max-w-3xl mx-auto">
           Drawing together leading practitioners, institutions, policymakers,
           academics, and industry stakeholders, the Asia ADR Summit 2027 will
           explore how arbitration, mediation, and emerging ADR processes can
@@ -1107,28 +1150,28 @@ function Topics() {
   ];
 
   return (
-    <section className="py-24 md:py-32 bg-white">
+    <section id="topics" className="section-auto py-16 sm:py-24 bg-white">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-8">
         <SectionHeading subtitle="Eight pivotal streams shaping the discourse on the future of dispute resolution.">
           Key Topics Covered
         </SectionHeading>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {items.map((item, i) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.title}
-                className="reveal group bg-white border border-stone-200 hover:border-[#9F8320]/40 p-7 transition-all duration-500 hover:-translate-y-1 hover:shadow-lg hover:shadow-[#9F8320]/5 rounded-lg"
-                style={{ transitionDelay: `${i * 70}ms` }}
+                className="reveal group bg-white border border-slate-200/85 hover:border-[#C9A961]/70 p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-md rounded-xl"
+                style={{ transitionDelay: `${i * 50}ms` }}
               >
-                <div className="w-11 h-11 bg-[#9F8320]/10 group-hover:bg-[#9F8320]/20 flex items-center justify-center mb-5 transition-all duration-500 rounded-lg">
-                  <Icon className="w-5 h-5 text-[#9F8320]" />
+                <div className="w-11 h-11 bg-[#0B1D48]/[0.05] group-hover:bg-[#0B1D48] text-[#9F8320] group-hover:text-[#F2D58B] flex items-center justify-center mb-4 transition-colors duration-300 rounded-lg">
+                  <Icon className="w-5 h-5" />
                 </div>
-                <h3 className="font-serif text-base text-navy font-semibold mb-3 leading-snug">
+                <h3 className="font-serif text-base text-[#0B1D48] font-semibold mb-2.5 leading-snug">
                   {item.title}
                 </h3>
-                <p className="text-stone-400 text-sm leading-relaxed">
+                <p className="text-slate-500 text-sm leading-relaxed">
                   {item.desc}
                 </p>
               </div>
@@ -1140,107 +1183,129 @@ function Topics() {
   );
 }
 
-/* ── Venue ───────────────────────────────────────────────────────────────── */
+/* ── Official Venue: The Everest Hotel, Kathmandu ────────────────────────── */
 
 function Venue() {
-  const slides = [
-    "/images/hotel1.jpg",
-    "/images/hotel2.jpg",
-    "/images/hotelbw.jpg",
-    
+  const venueHighlights = [
+    {
+      title: "The Grande Ballroom & Plenary Halls",
+      desc: "Purpose-built flagship conference halls and breakout rooms for plenaries, panels, and gala evenings.",
+    },
+    {
+      title: "~10 Minutes from Tribhuvan International Airport",
+      desc: "Convenient access for international delegates flying directly into Kathmandu (TIA).",
+    },
+    {
+      title: "Central New Baneshwor Location",
+      desc: "Minutes from diplomatic missions, legal chambers, corporate hubs, and UNESCO World Heritage sites.",
+    },
   ];
 
-  const [current, setCurrent] = useState(0);
-  const len = slides.length;
-
-  useEffect(() => {
-    const t = setInterval(() => setCurrent((c) => (c + 1) % len), 5000);
-    return () => clearInterval(t);
-  }, [len]);
-
   return (
-    <section className="py-12 bg-amber-50 relative overflow-hidden">
-      <div
-        className="absolute inset-0 opacity-[0.06]"
-        style={{
-          backgroundImage:
-            "url('https://www.transparenttextures.com/patterns/simple-dashed.png')",
-        }}
-      />
-      <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-8 text-center">
-        <MapPin
-          className="inline-block text-[#9F8320] text-5xl mb-6"
-          size={48}
-        />
-        <h2 className="font-serif text-3xl md:text-4xl lg:text-5xl text-[#1e3a8a] font-bold mb-6">
+    <section
+      id="venue"
+      className="section-auto py-16 sm:py-24 bg-[#F6F7FA] border-y border-slate-200/80 relative overflow-hidden"
+    >
+      <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-8">
+        <SectionHeading subtitle="Hosting all main plenary sessions, workshops, and gala hospitality at Kathmandu's iconic 5-star landmark.">
           The Official Venue
-        </h2>
-        <p className="font-serif text-2xl md:text-3xl text-[#9F8320] mb-2">
-          The Everest Hotel, Kathmandu, Nepal
-        </p>
-        <p className="font-serif text-2xl md:text-3xl text-[#9F8320] mb-12">
-          Royal Tulip Hotel, Lalitpur, Nepal
-        </p>
-        <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-          <div className="rounded-xl overflow-hidden shadow-lg">
-            <p className="text-sm font-semibold text-stone-700 mb-2 text-left">
-              The Everest Hotel
-            </p>
-            <iframe
-              src="https://maps.google.com/maps?q=The%20Everest%20Hotel%20Kathmandu&output=embed"
-              width="100%"
-              height="220"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              title="Everest Hotel location"
-              className="rounded-lg"
-            />
+        </SectionHeading>
+
+        {/* Flagship 2-Column Venue Card */}
+        <div className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          {/* Left: The Everest Hotel Hero Photo */}
+          <div className="lg:col-span-7 reveal">
+            <div className="relative h-full min-h-[240px] sm:min-h-[340px] lg:min-h-[420px] rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#081433]">
+              <Image
+                src="/images/hotel1.jpg"
+                alt="The Everest Hotel, Kathmandu — Official Summit Venue"
+                fill
+                sizes="(max-width: 1024px) 100vw, 60vw"
+                quality={75}
+                className="object-cover"
+              />
+              <div
+                className="absolute inset-0"
+                style={{
+                  background:
+                    "linear-gradient(180deg, rgba(8,20,51,0.08) 45%, rgba(8,20,51,0.88) 100%)",
+                }}
+              />
+              <div className="absolute top-4 left-4">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-[#081433]/90 border border-[#C9A961]/50 text-[10px] font-bold uppercase tracking-[0.18em] text-[#F2D58B]">
+                  Official 5-Star Venue
+                </span>
+              </div>
+              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
+                <p className="font-serif text-xl sm:text-2xl md:text-3xl text-white font-bold">
+                  The Everest Hotel
+                </p>
+                <p className="text-xs sm:text-sm text-[#F2D58B] mt-1 flex items-center gap-1.5">
+                  <MapPin className="w-4 h-4 shrink-0" />
+                  New Baneshwor, Kathmandu 44600, Nepal
+                </p>
+              </div>
+            </div>
           </div>
-          <div className="rounded-xl overflow-hidden shadow-lg">
-            <p className="text-sm font-semibold text-stone-700 mb-2 text-left">
-              Royal Tulip Hotel
-            </p>
-            <iframe
-              src="https://maps.google.com/maps?q=Royal%20Tulip%20Hotel%20Lalitpur&output=embed"
-              width="100%"
-              height="220"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              title="Royal Tulip Hotel location"
-              className="rounded-lg"
-            />
+
+          {/* Right: Venue Info & Delegate Details */}
+          <div className="lg:col-span-5 reveal flex flex-col justify-between bg-white rounded-2xl border border-slate-200/90 border-t-[3px] border-t-[#C9A961] p-6 sm:p-8 shadow-sm">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#9F8320] mb-2">
+                5–7 March 2027 &middot; Kathmandu
+              </p>
+              <h3 className="font-serif text-2xl sm:text-3xl text-[#0B1D48] font-bold mb-3">
+                The Everest Hotel, Kathmandu
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed mb-6">
+                One of Kathmandu&apos;s most distinguished 5-star conference
+                hotels, offering The Grande Ballroom, executive suites, and
+                seamless international delegate hospitality.
+              </p>
+
+              <ul className="space-y-4 mb-7">
+                {venueHighlights.map((item) => (
+                  <li key={item.title} className="flex items-start gap-3">
+                    <span className="mt-1.5 h-2 w-2 rounded-full bg-[#C9A961] shrink-0" />
+                    <div>
+                      <p className="text-sm font-semibold text-[#0B1D48]">
+                        {item.title}
+                      </p>
+                      <p className="text-xs text-slate-500 leading-relaxed mt-0.5">
+                        {item.desc}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-slate-100">
+              <a
+                href="https://maps.google.com/?q=The+Everest+Hotel+Kathmandu"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-[#0B1D48] hover:bg-[#132C6B] text-white text-xs font-bold uppercase tracking-[0.14em] transition-colors"
+              >
+                Open in Google Maps
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            </div>
           </div>
         </div>
 
-        <div className="mt-12 max-w-7xl mx-auto relative w-full h-[600px] md:h-[600px] overflow-hidden rounded-xl border border-white/10">
-          {slides.map((src, i) => (
-            <div
-              key={i}
-              className="absolute inset-0 transition-all duration-1000 ease-out"
-              style={{
-                opacity: i === current ? 1 : 0,
-                transform: i === current ? "scale(1)" : "scale(1.08)",
-              }}
-            >
-              <img src={src} alt="" className="w-full h-full object-cover" />
-            </div>
-          ))}
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-            {slides.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setCurrent(i)}
-                className={`h-1.5 rounded-full transition-all duration-700 ${
-                  i === current
-                    ? "bg-[#9F8320] w-8"
-                    : "bg-white/30 w-1.5 hover:bg-white/50"
-                }`}
-                aria-label={`Slide ${i + 1}`}
-              />
-            ))}
-          </div>
+        {/* Full-Width Responsive Map */}
+        <div className="mt-8 reveal rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm bg-white p-2">
+          <iframe
+            src="https://maps.google.com/maps?q=The%20Everest%20Hotel%20Kathmandu&output=embed"
+            width="100%"
+            height="320"
+            style={{ border: 0 }}
+            allowFullScreen
+            loading="lazy"
+            title="The Everest Hotel, Kathmandu Location Map"
+            className="w-full h-[260px] sm:h-[320px] rounded-xl"
+          />
         </div>
       </div>
     </section>
@@ -1251,39 +1316,24 @@ function Venue() {
 
 function LookingAhead() {
   return (
-    <section className="py-24 md:py-32 bg-white relative overflow-hidden">
-      <div
-        className="absolute inset-0 opacity-[0.03] pointer-events-none"
-        style={{
-          backgroundImage:
-            "url('https://www.transparenttextures.com/patterns/simple-dashed.png')",
-        }}
-      />
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none">
-        <div
-          className="w-full h-full"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 30% 40%, #c9a961 0%, transparent 60%), radial-gradient(circle at 70% 60%, #c9a961 0%, transparent 40%)",
-          }}
-        />
-      </div>
+    <section className="section-auto py-16 sm:py-24 bg-white relative overflow-hidden">
       <div className="relative z-10 max-w-[900px] mx-auto px-4 sm:px-8 text-center">
         <SectionHeading subtitle="The Asia ADR Summit 2027 and 2nd Nepal ADR Week promise to be an important milestone in strengthening ADR cooperation and knowledge exchange throughout the region.">
           Looking Ahead to March 2027
         </SectionHeading>
 
-        <div className="reveal max-w-2xl mx-auto space-y-8">
-          <div className="bg-stone-50 p-8 rounded-xl border border-stone-200">
-            <h3 className="font-serif text-xl text-[#1e3a8a] font-semibold mb-4">
+        <div className="reveal max-w-2xl mx-auto">
+          <div className="bg-[#FAFBFD] p-6 sm:p-8 rounded-2xl border border-slate-200/90">
+            <h3 className="font-serif text-xl text-[#0B1D48] font-semibold mb-3">
               Invitation to the Global ADR Community
             </h3>
-            <p className="text-stone-500 text-sm leading-relaxed mb-4">
+            <p className="text-slate-600 text-sm leading-relaxed mb-3">
               The organizers warmly invite international and regional
               practitioners, legal professionals, scholars, and industry
-              stakeholders to participate in this significant event.
+              stakeholders to participate in this significant event at The
+              Everest Hotel, Kathmandu.
             </p>
-            <p className="text-stone-500 text-sm leading-relaxed">
+            <p className="text-slate-600 text-sm leading-relaxed">
               Participants will gain valuable insights, connect with peers, and
               contribute to discussions shaping the future of dispute resolution
               in Asia and beyond.
@@ -1291,11 +1341,11 @@ function LookingAhead() {
           </div>
         </div>
 
-        <div className="mt-16">
-          <p className="reveal font-serif text-2xl md:text-3xl text-[#9F8320] font-bold">
-            Nepal is <span className="text-[#1e3a8a]">calling</span> !
+        <div className="mt-12">
+          <p className="reveal font-serif text-2xl sm:text-3xl text-[#9F8320] font-bold">
+            Nepal is <span className="text-[#0B1D48]">calling</span>!
           </p>
-          <p className="reveal text-stone-500 text-base mt-2">
+          <p className="reveal text-slate-500 text-sm sm:text-base mt-2">
             Join NIAC and AIADR for the Asia ADR Summit and Nepal ADR Week 2027.
           </p>
         </div>
@@ -1308,14 +1358,7 @@ function LookingAhead() {
 
 function Cta() {
   return (
-    <section className="py-24 md:py-32 bg-navy relative overflow-hidden">
-      <div
-        className="absolute inset-0 opacity-[0.06]"
-        style={{
-          backgroundImage:
-            "url('https://www.transparenttextures.com/patterns/simple-dashed.png')",
-        }}
-      />
+    <section className="section-auto py-20 sm:py-28 bg-[#081433] relative overflow-hidden">
       <div className="relative z-10 max-w-[800px] mx-auto px-4 sm:px-8 text-center">
         <div className="reveal flex items-center justify-center gap-3 text-xs tracking-[0.2em] uppercase text-[#9F8320]/70 font-medium mb-6">
           <span className="h-px w-8 bg-[#9F8320]/40" />
@@ -1356,23 +1399,21 @@ export default function EventsPage() {
     <>
       <Hero />
       <Stats />
-      <SectionDivider />
+      <SummitQuickNav />
       <Invitation />
       <SectionDivider />
-      <Summit2025Carousel />
       <About />
       <SectionDivider />
+      <Summit2025Carousel />
+      <SectionDivider />
+      <Organizers />
+      <Theme />
+      <Topics />
+      <Venue />
       <NepalGallery />
       <ExploreNepal />
       <TravelPartner />
       <WhyNiac />
-      <SectionDivider />
-      <Organizers />
-      <Theme />
-      <SectionDivider />
-      <Topics />
-      <SectionDivider />
-      <Venue />
       <LookingAhead />
       <Cta />
     </>

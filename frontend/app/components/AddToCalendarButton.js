@@ -4,8 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { CalendarPlus, Download, ExternalLink, Check, ChevronDown } from "lucide-react";
 
 const EVENT_TITLE = "Asia ADR Summit & 2nd Nepal ADR Week 2027";
-const EVENT_LOCATION =
-  "Best Western Plus Kathmandu, Pingalasthan, Vijay Chowk, Kathmandu 44600, Nepal";
+const EVENT_LOCATION = "The Everest Hotel, New Baneshwor, Kathmandu, Nepal";
 const EVENT_DESCRIPTION =
   "Co-hosted by Nepal International ADR Center (NIAC) and Asian Institute of Alternative Dispute Resolution (AIADR). Theme: Reaching the Pinnacle of ADR in a Changing World. Summit details: https://www.niac.org.np/events/asia-adr-summit-2026-2nd-nepal-adr-week | Register: https://register.niac.org.np/";
 

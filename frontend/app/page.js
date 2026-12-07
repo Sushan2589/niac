@@ -121,10 +121,10 @@ function HeroSection() {
           <div className="bg-[#081433]/82 border border-white/15 hover:border-[#C9A961]/55 hover:-translate-y-0.5 p-3 sm:p-4 rounded-xl text-white transition-all">
             <MapPin className="text-[#E6C87A] mb-1.5 sm:mb-2 w-5 h-5 sm:w-6 sm:h-6 mx-auto" />
             <h3 className="font-serif font-bold text-sm sm:text-base mb-0.5">
-              Kathmandu, Nepal
+              The Everest Hotel
             </h3>
             <p className="text-[11px] sm:text-xs text-slate-300/80">
-              Gateway to the Himalayas
+              Kathmandu, Nepal
             </p>
           </div>
 

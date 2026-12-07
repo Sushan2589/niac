@@ -127,26 +127,10 @@ export const GALLERY_PHOTOS = [
 
   // Kathmandu Venue & Heritage
   {
-    id: "venue-bw",
-    src: "/images/hotelbw.jpg",
-    title: "Best Western Plus Kathmandu — Summit Venue",
-    caption: "Modern hospitality and conference facilities welcoming Asia ADR Summit 2027 delegates.",
-    category: "Kathmandu Venue & Heritage",
-    year: "2027",
-  },
-  {
-    id: "venue-1",
+    id: "venue-everest",
     src: "/images/hotel1.jpg",
-    title: "Conference Hall & Delegate Hospitality",
-    caption: "Purpose-built conference rooms and breakout spaces for summit plenaries and workshops.",
-    category: "Kathmandu Venue & Heritage",
-    year: "2027",
-  },
-  {
-    id: "venue-2",
-    src: "/images/hotel2.jpg",
-    title: "Kathmandu Accommodation & Reception",
-    caption: "Comfortable delegate stay conveniently located near Tribhuvan International Airport.",
+    title: "The Everest Hotel, Kathmandu — Official Summit Venue",
+    caption: "Iconic 5-star landmark and The Grande Ballroom welcoming Asia ADR Summit 2027 delegates.",
     category: "Kathmandu Venue & Heritage",
     year: "2027",
   },
