@@ -146,6 +146,14 @@ export default function NiacFooter() {
                 </Link>
               </li>
               <li>
+                <Link
+                  href="/#model-clauses"
+                  className="hover:text-[#F2D58B] transition-colors"
+                >
+                  Model Dispute Clauses
+                </Link>
+              </li>
+              <li>
                 <a
                   href="/pdfs/NIAC-Arbitration-Rules-2077-English-PDF.pdf"
                   target="_blank"

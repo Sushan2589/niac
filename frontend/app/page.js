@@ -24,6 +24,7 @@ import { useBlogs } from "./hooks/useBlogs";
 import { useBulletins } from "./hooks/useBulletins";
 import SummitCountdown from "./components/SummitCountdown";
 import PhotoGallery from "./components/PhotoGallery";
+import ModelClausesSection from "./components/ModelClausesSection";
 import { HeroBackdrop, AnimatedCounter } from "./components/MotionPrimitives";
 import { getBlogFallbackImage } from "@/lib/media";
 
@@ -889,6 +890,7 @@ export default function Home() {
       <PractitionerQuickBar />
       <ServicesSection />
       <WhyChooseUs />
+      <ModelClausesSection />
       <SummitFeatureBanner />
       <LatestNews />
       <BulletinSection />

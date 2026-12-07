@@ -60,6 +60,10 @@ const navLinks = [
     href: "#",
     dropdown: [
       {
+        label: "Model Dispute Clauses",
+        href: "/#model-clauses",
+      },
+      {
         label: "NIAC Arbitration Rules (English)",
         href: "/pdfs/NIAC-Arbitration-Rules-2077-English-PDF.pdf",
         target: "_blank",
