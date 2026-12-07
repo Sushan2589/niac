@@ -461,25 +461,25 @@ function WhyChooseUs() {
             {/* Institutional Metrics Strip */}
             <div className="relative z-10 grid grid-cols-3 gap-3 pt-6 border-t border-white/15">
               <div>
-                <p className="font-serif text-2xl sm:text-3xl font-bold text-[#F2D58B]">
-                  <AnimatedCounter value={2013} duration={1100} />
-                </p>
+                <div className="font-serif text-2xl sm:text-3xl font-bold text-[#F2D58B]">
+                  <AnimatedCounter end={2013} suffix="" duration={1100} />
+                </div>
                 <p className="text-[10px] uppercase tracking-[0.14em] text-slate-300 mt-1">
                   Established
                 </p>
               </div>
               <div>
-                <p className="font-serif text-2xl sm:text-3xl font-bold text-[#F2D58B]">
-                  <AnimatedCounter value={8} suffix="+" duration={900} />
-                </p>
+                <div className="font-serif text-2xl sm:text-3xl font-bold text-[#F2D58B]">
+                  <AnimatedCounter end={8} suffix="+" duration={900} />
+                </div>
                 <p className="text-[10px] uppercase tracking-[0.14em] text-slate-300 mt-1">
                   APCAM Hubs
                 </p>
               </div>
               <div>
-                <p className="font-serif text-2xl sm:text-3xl font-bold text-[#F2D58B]">
-                  <AnimatedCounter value={170} suffix="+" duration={1200} />
-                </p>
+                <div className="font-serif text-2xl sm:text-3xl font-bold text-[#F2D58B]">
+                  <AnimatedCounter end={170} suffix="+" duration={1200} />
+                </div>
                 <p className="text-[10px] uppercase tracking-[0.14em] text-slate-300 mt-1">
                   NY Conv. States
                 </p>

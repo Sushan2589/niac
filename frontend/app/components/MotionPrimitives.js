@@ -147,9 +147,21 @@ export function HeroBackdrop({
 
 /**
  * Smooth ease-out counter that animates once when scrolled into view.
+ * Accepts `end` (or `value` alias) and renders either a standalone stat block
+ * (when `label` is provided) or an inline span (when `label` is omitted).
  */
-export function AnimatedCounter({ end, suffix = "+", label, sublabel }) {
-  const [value, setValue] = useState(0);
+export function AnimatedCounter({
+  end,
+  value: valueProp,
+  suffix = "+",
+  duration = 1100,
+  label,
+  sublabel,
+}) {
+  const target = Number.isFinite(Number(end ?? valueProp))
+    ? Number(end ?? valueProp)
+    : 0;
+  const [display, setDisplay] = useState(target);
   const ref = useRef(null);
   const started = useRef(false);
 
@@ -158,8 +170,8 @@ export function AnimatedCounter({ end, suffix = "+", label, sublabel }) {
     if (!el) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      setValue(end);
+    if (reduced || target <= 0) {
+      setDisplay(target);
       return;
     }
 
@@ -167,13 +179,12 @@ export function AnimatedCounter({ end, suffix = "+", label, sublabel }) {
       ([entry]) => {
         if (entry.isIntersecting && !started.current) {
           started.current = true;
-          const duration = 1100;
           const startTime = performance.now();
           const tick = (now) => {
             const elapsed = now - startTime;
             const t = Math.min(1, elapsed / duration);
             const eased = 1 - Math.pow(1 - t, 3);
-            setValue(Math.round(eased * end));
+            setDisplay(Math.round(eased * target));
             if (t < 1) {
               requestAnimationFrame(tick);
             }
@@ -182,17 +193,26 @@ export function AnimatedCounter({ end, suffix = "+", label, sublabel }) {
           obs.disconnect();
         }
       },
-      { threshold: 0.25 }
+      { threshold: 0.2 }
     );
 
     obs.observe(el);
     return () => obs.disconnect();
-  }, [end]);
+  }, [target, duration]);
+
+  if (!label) {
+    return (
+      <span ref={ref} className="tabular-nums">
+        {display}
+        {suffix}
+      </span>
+    );
+  }
 
   return (
     <div ref={ref} className="text-center">
       <div className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-[#F2D58B] tracking-tight tabular-nums leading-none">
-        {value}
+        {display}
         {suffix}
       </div>
       <div className="text-[11px] sm:text-xs text-white/90 font-semibold tracking-[0.16em] uppercase mt-2">
