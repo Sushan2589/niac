@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X, ChevronDown, ArrowUpRight } from "lucide-react";
+import { Menu, X, ChevronDown, ArrowUpRight, Scale } from "lucide-react";
 import SummitCountdown from "./SummitCountdown";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
@@ -78,6 +78,14 @@ const navLinks = [
         href: "/pdfs/KCMC-Mediation-Rules-2077-Nepali-PDF.pdf",
         target: "_blank",
       },
+      {
+        label: "Nepal Law AI (Hello Wokil)",
+        sublabel: "NKP Najir, Acts & Niti AI",
+        badge: "Legal Research Companion",
+        href: "https://hellowokil.com/?utm_source=niac&utm_medium=navbar_rules&utm_campaign=hellowokil_partner",
+        target: "_blank",
+        partnerTool: true,
+      },
     ],
   },
   { label: "Contact", href: "/contact" },
@@ -132,6 +140,35 @@ function Dropdown({ link, active }) {
           {link.dropdown.map((item) =>
             item.submenu ? (
               <SubDropdown key={item.label} item={item} />
+            ) : item.partnerTool ? (
+              <div
+                key={item.label}
+                className="mt-1.5 pt-1.5 px-2 pb-1 border-t border-slate-100"
+              >
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="group flex items-start justify-between gap-3 rounded-md bg-[#081433] hover:bg-[#0D1F4D] px-3.5 py-2.5 border border-[#C9A961]/30 transition-colors"
+                >
+                  <div className="min-w-0">
+                    <span className="flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-[0.16em] text-[#F2D58B] mb-0.5">
+                      <Scale className="w-3 h-3 text-[#C9A961] shrink-0" />
+                      {item.badge}
+                    </span>
+                    <span className="block text-[12.5px] font-semibold text-white leading-snug">
+                      {item.label}
+                    </span>
+                    {item.sublabel && (
+                      <span className="block text-[11px] text-slate-300/80 mt-0.5">
+                        {item.sublabel}
+                      </span>
+                    )}
+                  </div>
+                  <ArrowUpRight className="w-3.5 h-3.5 text-[#F2D58B] shrink-0 mt-0.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                </a>
+              </div>
             ) : item.target === "_blank" ? (
               <a
                 key={item.label}
@@ -482,7 +519,31 @@ export default function NiacHeader() {
               )
             )}
 
-            <div className="pt-4 mt-2 flex flex-col sm:flex-row gap-3">
+            {/* Mobile Legal Research Companion (Hello Wokil) */}
+            <a
+              href="https://hellowokil.com/?utm_source=niac&utm_medium=mobile_drawer&utm_campaign=hellowokil_partner"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="mt-3 flex items-center justify-between gap-3 rounded-lg bg-[#081433] border border-[#C9A961]/35 px-4 py-3 text-white"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <span className="w-8 h-8 rounded-md bg-[#C9A961]/20 border border-[#C9A961]/45 flex items-center justify-center text-[#F2D58B] shrink-0">
+                  <Scale className="w-4 h-4" />
+                </span>
+                <div className="min-w-0">
+                  <span className="block text-[9.5px] font-bold uppercase tracking-[0.16em] text-[#F2D58B]">
+                    Legal Research Companion
+                  </span>
+                  <span className="block text-xs font-semibold text-white truncate">
+                    Nepal Law AI &middot; Hello Wokil
+                  </span>
+                </div>
+              </div>
+              <ArrowUpRight className="w-4 h-4 text-[#F2D58B] shrink-0" />
+            </a>
+
+            <div className="pt-3 mt-1 flex flex-col sm:flex-row gap-3">
               <Link
                 href={SUMMIT_PATH}
                 onClick={() => setOpen(false)}
@@ -656,6 +717,20 @@ function MobileDropdown({ link, active, onNavigate }) {
                 item={item}
                 onNavigate={onNavigate}
               />
+            ) : item.partnerTool ? (
+              <a
+                key={item.label}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={onNavigate}
+                className="mt-1 flex items-center justify-between gap-2 rounded bg-[#081433] px-3 py-2 text-white"
+              >
+                <span className="text-[11px] font-semibold text-[#F2D58B]">
+                  {item.label}
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#F2D58B] shrink-0" />
+              </a>
             ) : item.target === "_blank" ? (
               <a
                 key={item.label}
