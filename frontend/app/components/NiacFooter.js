@@ -305,7 +305,7 @@ export default function NiacFooter() {
               </span>
 
               <span className="text-[10px] font-medium uppercase tracking-[0.15em] text-slate-300/85">
-                Legal AI for Advocates
+                Legal Research AI
               </span>
 
               <span className="inline-flex items-center gap-1.5">

@@ -18,6 +18,7 @@ import {
   ShieldCheck,
   Award,
   CheckCircle2,
+  Search,
 } from "lucide-react";
 import { useServices } from "./hooks/usePracticeAreas";
 import { useBlogs } from "./hooks/useBlogs";
@@ -191,34 +192,56 @@ function PractitionerQuickBar() {
       href: "/appointments",
       external: false,
     },
+    {
+      icon: Search,
+      title: "Nepal Law AI Research",
+      desc: "NKP Najir & Acts · Hello Wokil",
+      href: "https://hellowokil.com/?utm_source=niac&utm_medium=quick_bar&utm_campaign=hellowokil_partner",
+      external: true,
+      featured: true,
+    },
   ];
 
   return (
     <section className="bg-[#0B1D48] border-y border-[#C9A961]/25">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-white/10">
           {actions.map((item) => {
             const Icon = item.icon;
             const inner = (
-              <div className="group flex items-center gap-4 py-6 px-3 sm:px-5 transition-colors hover:bg-white/[0.04]">
-                <div className="w-11 h-11 rounded-lg bg-[#C9A961]/15 border border-[#C9A961]/30 flex items-center justify-center text-[#E6C87A] shrink-0 group-hover:bg-[#C9A961] group-hover:text-[#081433] transition-colors">
+              <div
+                className={`group flex items-center gap-3.5 py-5 px-3 sm:px-4 transition-colors ${
+                  item.featured
+                    ? "bg-[#C9A961]/[0.08] hover:bg-[#C9A961]/[0.15]"
+                    : "hover:bg-white/[0.04]"
+                }`}
+              >
+                <div
+                  className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                    item.featured
+                      ? "bg-[#C9A961]/25 border border-[#C9A961]/60 text-[#F2D58B] group-hover:bg-[#C9A961] group-hover:text-[#081433]"
+                      : "bg-[#C9A961]/15 border border-[#C9A961]/30 text-[#E6C87A] group-hover:bg-[#C9A961] group-hover:text-[#081433]"
+                  }`}
+                >
                   <Icon className="w-5 h-5" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5 text-sm font-semibold text-white group-hover:text-[#F2D58B] transition-colors">
-                    <span>{item.title}</span>
+                  <div className="flex items-center gap-1 text-[13.5px] font-semibold text-white group-hover:text-[#F2D58B] transition-colors">
+                    <span className="truncate">{item.title}</span>
                     {item.external ? (
-                      <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
+                      <ArrowUpRight className="w-3.5 h-3.5 opacity-80 shrink-0 text-[#F2D58B]" />
                     ) : (
-                      <ChevronRight className="w-3.5 h-3.5 opacity-70 group-hover:translate-x-0.5 transition-transform" />
+                      <ChevronRight className="w-3.5 h-3.5 opacity-70 shrink-0 group-hover:translate-x-0.5 transition-transform" />
                     )}
                   </div>
-                  <p className="text-xs text-slate-300/75 truncate mt-0.5">
+                  <p className="text-[11.5px] text-slate-300/80 truncate mt-0.5">
                     {item.desc}
                   </p>
                 </div>
               </div>
             );
+
+            const spanClass = item.featured ? "block sm:col-span-2 lg:col-span-1" : "block";
 
             return item.external ? (
               <a
@@ -226,12 +249,12 @@ function PractitionerQuickBar() {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block"
+                className={spanClass}
               >
                 {inner}
               </a>
             ) : (
-              <Link key={item.title} href={item.href} className="block">
+              <Link key={item.title} href={item.href} className={spanClass}>
                 {inner}
               </Link>
             );
