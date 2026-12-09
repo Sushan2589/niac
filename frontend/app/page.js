@@ -194,7 +194,7 @@ function PractitionerQuickBar() {
     },
     {
       icon: Search,
-      title: "Nepal Law AI Research",
+      title: "Nepal Law AI",
       desc: "NKP Najir & Acts · Hello Wokil",
       href: "https://hellowokil.com/?utm_source=niac&utm_medium=quick_bar&utm_campaign=hellowokil_partner",
       external: true,
@@ -530,23 +530,12 @@ function WhyChooseUs() {
                       </span>
                     </div>
                     <h3 className="font-serif text-2xl text-[#0B1D48] font-bold mb-2.5">
-                      <Link
-                        href={feature.href}
-                        className="hover:text-[#9F8320] transition-colors"
-                      >
-                        {feature.title}
-                      </Link>
+                      {feature.title}
                     </h3>
-                    <p className="text-sm leading-relaxed text-slate-600 mb-5">
+                    <p className="text-sm leading-relaxed text-slate-600">
                       {feature.description}
                     </p>
                   </div>
-                  <Link
-                    href={feature.href}
-                    className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] uppercase text-[#9F8320] hover:text-[#0B1D48] transition-colors"
-                  >
-                    Learn more <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
                 </div>
               );
             })}

@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X, ChevronDown, ArrowUpRight, Scale } from "lucide-react";
+import { Menu, X, ChevronDown, ArrowUpRight, Scale, Calculator } from "lucide-react";
 import SummitCountdown from "./SummitCountdown";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api";
@@ -54,7 +54,6 @@ const navLinks = [
     ],
   },
   { label: "Blogs", href: "/blogs" },
-  { label: "Fee Calculator", href: "/fee-calculator" },
   {
     label: "Rules",
     href: "#",
@@ -337,7 +336,11 @@ export default function NiacHeader() {
       );
     }
     if (link.label === "Services") {
-      return pathname === "/services" || pathname.startsWith("/services/");
+      return (
+        pathname === "/services" ||
+        pathname.startsWith("/services/") ||
+        pathname === "/fee-calculator"
+      );
     }
     return pathname === link.href || pathname.startsWith(link.href + "/");
   };
@@ -643,6 +646,20 @@ function ServicesDropdown({ items, active }) {
               </Link>
             ))
           )}
+          <div className="mt-1 pt-1 border-t border-slate-100">
+            <Link
+              href="/fee-calculator"
+              onClick={() => setOpen(false)}
+              className={`flex items-center gap-2.5 px-5 py-2.5 text-[13px] transition-colors ${
+                pathname === "/fee-calculator"
+                  ? "text-[#0B1D48] bg-slate-50 font-semibold border-l-2 border-[#C9A961]"
+                  : "text-[#0B1D48] font-semibold hover:text-[#9F8320] hover:bg-slate-50"
+              }`}
+            >
+              <Calculator className="w-3.5 h-3.5 text-[#C9A961] shrink-0" />
+              <span>Fee Calculator</span>
+            </Link>
+          </div>
         </div>
       </div>
     </div>
@@ -691,6 +708,18 @@ function MobileServicesDropdown({ items, active, onNavigate }) {
               </Link>
             ))
           )}
+          <Link
+            href="/fee-calculator"
+            onClick={onNavigate}
+            className={`mt-1 pt-2 border-t border-slate-100 inline-flex items-center gap-2 py-2 text-xs font-semibold tracking-wider uppercase transition-colors ${
+              pathname === "/fee-calculator"
+                ? "text-[#9F8320]"
+                : "text-[#0B1D48] hover:text-[#9F8320]"
+            }`}
+          >
+            <Calculator className="w-3.5 h-3.5 text-[#C9A961] shrink-0" />
+            <span>Fee Calculator</span>
+          </Link>
         </div>
       </div>
     </div>
