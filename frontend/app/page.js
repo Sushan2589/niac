@@ -20,7 +20,6 @@ import {
   CheckCircle2,
   Search,
 } from "lucide-react";
-import { useServices } from "./hooks/usePracticeAreas";
 import { useBlogs } from "./hooks/useBlogs";
 import { useBulletins } from "./hooks/useBulletins";
 import SummitCountdown from "./components/SummitCountdown";
@@ -29,6 +28,7 @@ import ModelClausesSection from "./components/ModelClausesSection";
 import AddToCalendarButton from "./components/AddToCalendarButton";
 import CaseLifecycleSection from "./components/CaseLifecycleSection";
 import PanelShowcaseSection from "./components/PanelShowcaseSection";
+import ServicesSliderSection from "./components/ServicesSliderSection";
 import { HeroBackdrop, AnimatedCounter } from "./components/MotionPrimitives";
 import { getBlogFallbackImage, formatBlogDate } from "@/lib/media";
 
@@ -260,147 +260,6 @@ function PractitionerQuickBar() {
             );
           })}
         </div>
-      </div>
-    </section>
-  );
-}
-
-function ServicesSection() {
-  const { Services: apiServices, loading } = useServices();
-
-  const services = apiServices.map((s) => ({
-    title: s.name,
-    slug: s.slug,
-    excerpt: s.excerpt,
-    image: s.featured_image_url || "/images/lawbg.jpg",
-  }));
-
-  const isFourBento = services.length === 4;
-  const bentoSpans = [
-    "lg:col-span-7",
-    "lg:col-span-5",
-    "lg:col-span-5",
-    "lg:col-span-7",
-  ];
-
-  return (
-    <section className="py-20 sm:py-24 bg-white">
-      <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
-        {/* Editorial Left-Aligned Header + Action */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-14 reveal">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#9F8320] mb-3">
-              <span className="h-px w-6 bg-[#C9A961]" />
-              Dispute Resolution Practice
-            </div>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-[42px] text-[#0B1D48] font-bold leading-[1.15]">
-              Our Institutional Services
-            </h2>
-          </div>
-          <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-            <p className="text-slate-500 text-sm max-w-sm leading-relaxed">
-              Arbitration, mediation, hybrid procedures, and specialized ADR
-              training administered under NIAC Rules.
-            </p>
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#0B1D48] hover:text-[#9F8320] transition-colors shrink-0"
-            >
-              All Services <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-        </div>
-
-        {loading ? (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
-            {bentoSpans.map((spanClass, idx) => (
-              <div
-                key={idx}
-                className={`${spanClass} min-h-[320px] rounded-2xl bg-slate-100 border border-slate-200`}
-              />
-            ))}
-          </div>
-        ) : services.length > 0 ? (
-          <div
-            className={
-              isFourBento
-                ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 sm:gap-6"
-                : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
-            }
-          >
-            {services.map((service, i) => {
-              const isWide = isFourBento && (i === 0 || i === 3);
-              const numberLabel = String(i + 1).padStart(2, "0");
-              return (
-                <Link
-                  key={service.slug}
-                  href={`/services/${service.slug}`}
-                  className={`group block reveal relative rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-[0_22px_48px_rgba(8,20,51,0.18)] hover:border-[#C9A961]/70 transition-all duration-500 hover:-translate-y-1 bg-[#081433] ${
-                    isFourBento ? bentoSpans[i] : ""
-                  }`}
-                  style={{ transitionDelay: `${i * 75}ms` }}
-                >
-                  <div className="relative h-[320px] sm:h-[360px] overflow-hidden">
-                    <img
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                      src={service.image}
-                      alt={service.title}
-                      onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src = "/images/lawbg.jpg";
-                      }}
-                    />
-                    <div
-                      className="absolute inset-0 transition-opacity duration-300"
-                      style={{
-                        background:
-                          "linear-gradient(180deg, rgba(8,20,51,0.18) 0%, rgba(8,20,51,0.52) 45%, rgba(8,20,51,0.95) 100%)",
-                      }}
-                    />
-
-                    {/* Top Number & Arrow Corner */}
-                    <div className="absolute top-5 inset-x-6 flex items-center justify-between">
-                      <span className="inline-flex items-center gap-2 bg-[#081433]/85 border border-[#C9A961]/40 px-3 py-1 rounded-full text-[11px] font-bold tracking-[0.18em] text-[#F2D58B]">
-                        {numberLabel}
-                      </span>
-                      <span className="w-9 h-9 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white group-hover:bg-[#C9A961] group-hover:border-[#C9A961] group-hover:text-[#081433] transition-all duration-300">
-                        <ArrowUpRight className="w-4 h-4" />
-                      </span>
-                    </div>
-
-                    {/* Bottom Editorial Content */}
-                    <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 flex flex-col justify-end">
-                      <div className="h-[2px] w-8 bg-[#C9A961] mb-3 group-hover:w-16 transition-all duration-300" />
-                      <h3
-                        className={`font-serif font-bold text-white mb-2 leading-snug ${
-                          isWide ? "text-2xl sm:text-3xl" : "text-xl sm:text-2xl"
-                        }`}
-                      >
-                        {service.title}
-                      </h3>
-                      {service.excerpt && (
-                        <p
-                          className={`text-xs sm:text-sm text-slate-200/85 leading-relaxed mb-4 ${
-                            isWide ? "max-w-xl line-clamp-2" : "line-clamp-2"
-                          }`}
-                        >
-                          {service.excerpt}
-                        </p>
-                      )}
-                      <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-[#F2D58B] group-hover:gap-2.5 transition-all">
-                        Explore Practice <ArrowRight className="w-3.5 h-3.5" />
-                      </span>
-                    </div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        ) : (
-          <p className="text-center text-slate-500 text-sm py-16">
-            Our services are being updated. Please check back soon.
-          </p>
-        )}
       </div>
     </section>
   );
@@ -1047,7 +906,7 @@ export default function Home() {
     <>
       <HeroSection />
       <PractitionerQuickBar />
-      <ServicesSection />
+      <ServicesSliderSection />
       <WhyChooseUs />
       <CaseLifecycleSection />
       <PanelShowcaseSection />
