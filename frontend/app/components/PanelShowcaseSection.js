@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Globe2, Scale, Users } from "lucide-react";
+import { ArrowRight, Globe2, Scale, Users } from "lucide-react";
 import { useTeams } from "../hooks/useAttorneys";
 
 const ROSTER_TABS = [
@@ -84,11 +84,11 @@ function PortraitCard({ member, index }) {
   return (
     <Link
       href={`/team/${member.slug}`}
-      className="group relative flex flex-col rounded-xl overflow-hidden bg-[#0F204A] border border-white/12 hover:border-[#C9A961]/70 transition-all duration-400 hover:-translate-y-1 shadow-lg"
-      style={{ transitionDelay: `${index * 60}ms` }}
+      className="group flex flex-col rounded-xl overflow-hidden bg-[#0C1B40] border border-white/12 hover:border-[#C9A961]/75 transition-all duration-300 hover:-translate-y-1 shadow-lg"
+      style={{ transitionDelay: `${index * 55}ms` }}
     >
-      {/* Portrait Container */}
-      <div className="relative aspect-[4/5] bg-[#0B1A3D] overflow-hidden">
+      {/* Clean Unobstructed Portrait Frame (natural 5:4 headshot ratio) */}
+      <div className="relative aspect-[5/4] bg-[#0A1736] overflow-hidden">
         {showPhoto ? (
           <img
             src={member.photo_url}
@@ -99,49 +99,41 @@ function PortraitCard({ member, index }) {
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-[#112659] to-[#081433] p-6">
-            <div className="w-20 h-20 rounded-full border border-[#C9A961]/50 bg-[#081433] flex items-center justify-center mb-3">
-              <span className="font-serif text-2xl font-bold text-[#F2D58B] tracking-wider">
+            <div className="w-16 h-16 rounded-full border border-[#C9A961]/50 bg-[#081433] flex items-center justify-center mb-2.5">
+              <span className="font-serif text-xl font-bold text-[#F2D58B] tracking-wider">
                 {getInitials(member.full_name)}
               </span>
             </div>
-            <span className="text-[10px] uppercase tracking-[0.22em] text-[#C9A961]/75">
+            <span className="text-[10px] uppercase tracking-[0.2em] text-[#C9A961]/75">
               NIAC Panelist
             </span>
           </div>
         )}
 
-        {/* Editorial Vignette */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "linear-gradient(180deg, rgba(8,20,51,0.05) 35%, rgba(8,20,51,0.72) 72%, rgba(8,20,51,0.97) 100%)",
-          }}
-        />
-
-        {/* Top Specialization Tag */}
+        {/* Subtle Specialization Pill */}
         {firstSpec && (
-          <div className="absolute top-3.5 left-3.5 right-3.5 flex justify-between items-start gap-2">
-            <span className="inline-block max-w-[85%] truncate text-[10px] font-semibold uppercase tracking-[0.14em] bg-[#081433]/90 text-[#F2D58B] border border-[#C9A961]/35 px-2.5 py-1 rounded-full">
-              {firstSpec}
-            </span>
-          </div>
+          <span className="absolute top-3 left-3 max-w-[85%] truncate text-[10px] font-semibold uppercase tracking-[0.14em] bg-[#081433]/90 text-[#F2D58B] border border-[#C9A961]/40 px-2.5 py-1 rounded-full">
+            {firstSpec}
+          </span>
         )}
+      </div>
 
-        {/* Bottom Identity Overlay */}
-        <div className="absolute inset-x-0 bottom-0 p-5">
-          <div className="h-[2px] w-7 bg-[#C9A961] mb-2.5 group-hover:w-12 transition-all duration-300" />
-          <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#F2D58B] line-clamp-1 mb-1">
+      {/* Dedicated Identity Footer (zero text overlapping the portrait) */}
+      <div className="p-5 flex-1 flex flex-col justify-between border-t border-white/10">
+        <div>
+          <div className="h-[2px] w-7 bg-[#C9A961] mb-3 group-hover:w-12 transition-all duration-300" />
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#F2D58B] line-clamp-1 mb-1">
             {roleText}
           </p>
-          <h3 className="font-serif text-lg sm:text-xl font-bold text-white leading-snug line-clamp-2 mb-2.5">
+          <h3 className="font-serif text-lg sm:text-[19px] font-bold text-white leading-snug line-clamp-2 mb-4">
             {member.full_name}
           </h3>
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-300 group-hover:text-[#F2D58B] transition-colors">
-            View Dossier
-            <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </span>
         </div>
+
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-300 group-hover:text-[#F2D58B] transition-colors pt-3 border-t border-white/10">
+          <span>View Profile</span>
+          <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+        </span>
       </div>
     </Link>
   );
@@ -158,23 +150,39 @@ export default function PanelShowcaseSection() {
     const matched = teams.filter(activeTab.match);
     const pool = matched.length > 0 ? matched : teams;
 
-    // Prioritize profiles with photos, and for Leadership prioritize Patron/Executive Committee first
+    const isLeadership = (m) => {
+      const cat = (m.category || "").toLowerCase();
+      return (
+        cat.includes("patron") ||
+        cat.includes("executive") ||
+        cat.includes("founder")
+      );
+    };
+
     const scored = [...pool].sort((a, b) => {
+      // On International / National tabs, prefer dedicated panelists over repeating Executive Directors
+      if (activeTabId !== "leadership") {
+        const aNonLead = isLeadership(a) ? 1 : 0;
+        const bNonLead = isLeadership(b) ? 1 : 0;
+        const aPhoto = a.photo_url ? 0 : 1;
+        const bPhoto = b.photo_url ? 0 : 1;
+        if (aPhoto !== bPhoto) return aPhoto - bPhoto;
+        if (aNonLead !== bNonLead) return aNonLead - bNonLead;
+        return 0;
+      }
+
       const aPhoto = a.photo_url ? 1 : 0;
       const bPhoto = b.photo_url ? 1 : 0;
       if (aPhoto !== bPhoto) return bPhoto - aPhoto;
 
-      if (activeTabId === "leadership") {
-        const rank = (m) => {
-          const cat = (m.category || "").toLowerCase();
-          if (cat.includes("patron")) return 0;
-          if (cat.includes("executive")) return 1;
-          if (cat.includes("founder")) return 2;
-          return 3;
-        };
-        return rank(a) - rank(b);
-      }
-      return 0;
+      const rank = (m) => {
+        const cat = (m.category || "").toLowerCase();
+        if (cat.includes("patron")) return 0;
+        if (cat.includes("executive")) return 1;
+        if (cat.includes("founder")) return 2;
+        return 3;
+      };
+      return rank(a) - rank(b);
     });
 
     return scored.slice(0, 4);
@@ -192,9 +200,9 @@ export default function PanelShowcaseSection() {
       />
 
       <div className="relative z-10 max-w-[1280px] mx-auto px-5 sm:px-8">
-        {/* Top Editorial Header + Tabs */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 reveal">
-          <div className="max-w-2xl">
+        {/* Top Editorial Header + Single-Row Tabs */}
+        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 mb-12 reveal">
+          <div className="max-w-xl">
             <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#C9A961] mb-3">
               <span className="h-px w-6 bg-[#C9A961]" />
               Authority &amp; Credentials
@@ -209,11 +217,11 @@ export default function PanelShowcaseSection() {
             </p>
           </div>
 
-          {/* 3-Tab Switcher */}
+          {/* Crisp Single-Row 3-Tab Switcher */}
           <div
             role="tablist"
             aria-label="NIAC Panel Categories"
-            className="flex flex-wrap gap-2 bg-white/[0.05] p-1.5 rounded-xl border border-white/12 w-fit"
+            className="flex items-center gap-1.5 bg-white/[0.05] p-1.5 rounded-xl border border-white/12 overflow-x-auto max-w-full scrollbar-hide shrink-0 w-fit"
           >
             {ROSTER_TABS.map((tab) => {
               const Icon = tab.icon;
@@ -225,7 +233,7 @@ export default function PanelShowcaseSection() {
                   type="button"
                   aria-selected={isSelected}
                   onClick={() => setActiveTabId(tab.id)}
-                  className={`inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-lg text-xs font-semibold tracking-wide transition-all cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-lg text-[11.5px] sm:text-xs font-semibold tracking-wide whitespace-nowrap transition-all cursor-pointer shrink-0 ${
                     isSelected
                       ? "bg-[#C9A961] text-[#081433] font-bold shadow-sm"
                       : "text-slate-200 hover:text-white hover:bg-white/[0.06]"
@@ -240,13 +248,13 @@ export default function PanelShowcaseSection() {
           </div>
         </div>
 
-        {/* 4 Portrait Cards */}
+        {/* 4 Editorial Profile Cards */}
         {loading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[1, 2, 3, 4].map((n) => (
               <div
                 key={n}
-                className="aspect-[4/5] rounded-xl bg-white/[0.06] border border-white/10"
+                className="h-[370px] rounded-xl bg-white/[0.06] border border-white/10"
               />
             ))}
           </div>
