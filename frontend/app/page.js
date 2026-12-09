@@ -114,7 +114,7 @@ function HeroSection() {
           <div className="bg-[#081433]/82 border border-white/15 hover:border-[#C9A961]/55 hover:-translate-y-0.5 p-3 sm:p-4 rounded-xl text-white transition-all">
             <Calendar className="text-[#E6C87A] mb-1.5 sm:mb-2 w-5 h-5 sm:w-6 sm:h-6 mx-auto" />
             <h3 className="font-serif font-bold text-sm sm:text-base mb-0.5">
-              5–7 March 2027
+              5-7 March 2027
             </h3>
             <p className="text-[11px] sm:text-xs text-slate-300/80">
               Main Summit &amp; Workshops
@@ -288,7 +288,7 @@ function WhyChooseUs() {
       icon: Award,
       title: "Sector Expertise & Modern Rules",
       description:
-        "Decades of combined expertise across commercial, infrastructure, energy, investment, and civil mandates—delivering principled, enforceable outcomes under NIAC & APCAM Rules.",
+        "Decades of combined expertise across commercial, infrastructure, energy, investment, and civil mandates, delivering principled, enforceable outcomes under NIAC & APCAM Rules.",
       href: "/about",
     },
   ];
@@ -335,7 +335,7 @@ function WhyChooseUs() {
                 compromise whenever you can. As a peace-maker, the lawyer has a
                 superior opportunity of being a good man.&rdquo;
                 <footer className="not-italic text-[11px] font-bold uppercase tracking-[0.16em] text-[#F2D58B] mt-2">
-                  — Abraham Lincoln
+                  Abraham Lincoln
                 </footer>
               </blockquote>
             </div>
@@ -474,7 +474,7 @@ function SummitFeatureBanner() {
               <div className="max-w-2xl">
                 <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[#F2D58B] mb-3">
                   <span className="h-px w-6 bg-[#C9A961]" />
-                  5–7 March 2027 &middot; Kathmandu, Nepal
+                  5-7 March 2027 &middot; Kathmandu, Nepal
                 </div>
                 <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-white font-bold leading-tight mb-3">
                   Join 300+ Global Delegates from 30+ Countries in the Heart of
@@ -711,7 +711,7 @@ function ApcamSection() {
             <img
               className="w-[140px] sm:w-[160px] h-auto object-contain"
               src="/images/apcam-logo.png"
-              alt="APCAM — Asia Pacific Centre for Arbitration & Mediation"
+              alt="APCAM, Asia Pacific Centre for Arbitration & Mediation"
               onError={(e) => {
                 e.target.style.display = "none";
               }}

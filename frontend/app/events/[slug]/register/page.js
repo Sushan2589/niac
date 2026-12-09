@@ -289,7 +289,7 @@ function WorkflowSidebar() {
           {
             step: "2",
             icon: Banknote,
-            text: "Send USD wire to Sanima Bank — put your Registration ID in the memo field",
+            text: "Send USD wire to Sanima Bank and put your Registration ID in the memo field",
           },
           {
             step: "3",
@@ -333,7 +333,7 @@ function BankDetailsCard({ event }) {
         <span className="text-xs text-stone-400 uppercase tracking-wider">
           {label}
         </span>
-        <p className="text-sm font-semibold text-stone-800">{value || "—"}</p>
+        <p className="text-sm font-semibold text-stone-800">{value || "-"}</p>
       </div>
       {value && (
         <button
@@ -719,12 +719,12 @@ export default function EventRegistrationPage() {
                   <span className="text-xl leading-none mt-0.5">⚠</span>
                   <div>
                     <p className="text-red-800 font-bold text-sm">
-                      Action Required — Wire Transfer Not Yet Completed
+                      Action Required: Wire Transfer Not Yet Completed
                     </p>
                     <p className="text-red-700 text-xs mt-1.5 leading-relaxed">
                       Your registration is on hold until you send the wire
                       transfer and upload the payment receipt. A link to return
-                      to this page has been emailed to you — you can leave and
+                      to this page has been emailed to you, so you can leave and
                       come back anytime.
                     </p>
                   </div>
@@ -739,11 +739,11 @@ export default function EventRegistrationPage() {
                   Your Registration ID
                 </p>
                 <p className="font-mono text-3xl md:text-4xl font-bold tracking-wider">
-                  {bookingData?.registration_id || "—"}
+                  {bookingData?.registration_id || "-"}
                 </p>
               </div>
               <p className="text-xs text-stone-400 mt-3">
-                Save this ID — you will need it for your wire transfer.
+                Save this ID, as you will need it for your wire transfer.
               </p>
             </div>
 
@@ -790,7 +790,7 @@ export default function EventRegistrationPage() {
             {/* Next Steps */}
             <div className="bg-amber-50/80 border border-amber-200/60 rounded-xl p-6 mb-8">
               <h3 className="font-serif text-[#1e3a8a] font-semibold mb-4 text-lg">
-                Complete Your Registration – 3 Simple Steps
+                Complete Your Registration: 3 Simple Steps
               </h3>
               <div className="space-y-4">
                 <div className="flex items-start gap-3 bg-white rounded-lg p-4 border border-amber-100">
@@ -878,7 +878,7 @@ export default function EventRegistrationPage() {
                   ) : (
                     <p className="text-green-600 text-xs mt-1">
                       Your status is now <strong>Pending Verification</strong>.
-                      We&apos;ll confirm within 2–3 business days.
+                      We&apos;ll confirm within 2-3 business days.
                     </p>
                   )}
                 </div>
@@ -1003,7 +1003,7 @@ export default function EventRegistrationPage() {
               {event?.event_start_date && (
                 <span className="inline-flex items-center gap-2 bg-[#081433]/85 border border-white/20 px-4 py-2 rounded-full text-sm text-white/90">
                   <Calendar className="w-4 h-4 text-[#C9A961]" />
-                    March 5, 2027 — March 7, 2027
+                    March 5, 2027 to March 7, 2027
                 </span>
               )}
               <span className="inline-flex items-center gap-2 bg-[#081433]/85 border border-white/20 px-4 py-2 rounded-full text-sm text-white/90">
@@ -1020,7 +1020,7 @@ export default function EventRegistrationPage() {
   {/* International pricing group */}
 <div className="inline-flex flex-col">
   <span className="text-white/40 text-[10px] uppercase tracking-wide mb-1.5">
-    Conference Participation — International Registration Package
+    Conference Participation: International Registration Package
   </span>
   <div className="inline-flex items-center gap-1.5 mb-2 px-2.5 py-1 bg-emerald-500/20 border border-emerald-500/40 rounded-full w-fit">
     <span className="text-sm">🌐</span>
@@ -1058,7 +1058,7 @@ export default function EventRegistrationPage() {
   {/* Nepali pricing group - understated but not diminished */}
 <div className="inline-flex flex-col mt-5">
   <span className="text-white/40 text-[10px] uppercase tracking-wide mb-1.5">
-    Conference Participation — Nepal Registration Package
+    Conference Participation: Nepal Registration Package
   </span>
   <span className="text-white/70 text-xs font-semibold uppercase tracking-wide px-1 mb-1">
     Nepali
@@ -1428,7 +1428,7 @@ export default function EventRegistrationPage() {
                     <div className="border-t border-stone-100 pt-3">
                       <p className="text-xs text-stone-500 leading-relaxed">
                         <span className="font-medium text-stone-600">
-                          Nepali participants —
+                          Nepali participants:
                         </span>{" "}
                         please register by contacting our office directly.
                       </p>

@@ -217,7 +217,7 @@ function Hero() {
           <div className="bg-[#081433]/82 border border-white/15 hover:border-[#C9A961]/55 hover:-translate-y-0.5 p-3 sm:p-4 rounded-xl text-white transition-all">
             <Calendar className="text-[#E6C87A] mb-1.5 sm:mb-2 w-5 h-5 sm:w-6 sm:h-6 mx-auto" />
             <h3 className="font-serif font-bold text-sm sm:text-base mb-0.5">
-              5–7 March 2027
+              5-7 March 2027
             </h3>
             <p className="text-[11px] sm:text-xs text-slate-300/80">
               Main Summit &amp; Workshops
@@ -323,7 +323,7 @@ function Invitation() {
     {
       icon: Mountain,
       title: "A Sanctuary for Reflection and Harmony",
-      desc: "Nepal is a land where nature and spirituality walk hand-in-hand. As home to the majestic Himalayas—the 'Third Pole' that sustains our world's climate—our country provides a serene sanctuary for the thoughtful reflection required in dispute resolution. From the sacred echoes of Pashupatinath to the tranquil birthplace of Lord Buddha in Lumbini, Nepal offers a unique space for both inner peace and professional clarity. Let the UNESCO World Heritage sites of the Kathmandu Valley and the breathtaking vistas of Pokhara inspire the balance necessary for fair and just ADR.",
+      desc: "Nepal is a land where nature and spirituality walk hand-in-hand. As home to the majestic Himalayas, the 'Third Pole' that sustains our world's climate, our country provides a serene sanctuary for the thoughtful reflection required in dispute resolution. From the sacred echoes of Pashupatinath to the tranquil birthplace of Lord Buddha in Lumbini, Nepal offers a unique space for both inner peace and professional clarity. Let the UNESCO World Heritage sites of the Kathmandu Valley and the breathtaking vistas of Pokhara inspire the balance necessary for fair and just ADR.",
     },
     {
       icon: Users,
@@ -399,7 +399,7 @@ function About() {
           <div className="space-y-5">
             <p className="reveal text-slate-600 leading-relaxed text-base lg:text-lg">
               The summit will take place from{" "}
-              <strong className="text-[#0B1D48]">5–7 March 2027</strong> at{" "}
+              <strong className="text-[#0B1D48]">5-7 March 2027</strong> at{" "}
               <strong className="text-[#0B1D48]">
                 The Everest Hotel, Kathmandu, Nepal
               </strong>
@@ -571,7 +571,7 @@ function NepalGallery() {
     },
     {
       url: "/images/possibility3.jpg",
-      caption: "Lumbini — Birthplace of Buddha",
+      caption: "Lumbini: Birthplace of Buddha",
       credit: "Sacred Garden of Peace",
     },
     {
@@ -584,7 +584,7 @@ function NepalGallery() {
   return (
     <section className="section-auto py-16 sm:py-20 bg-white">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-8">
-        <SectionHeading subtitle="Nepal — a land of peace, natural beauty, and cultural richness, hosting the world for the Asia ADR Summit 2027.">
+        <SectionHeading subtitle="Nepal, a land of peace, natural beauty, and cultural richness, hosting the world for the Asia ADR Summit 2027.">
           Welcome to Nepal
         </SectionHeading>
 
@@ -655,7 +655,7 @@ function ExploreNepal() {
     },
     {
       title: "Multi-Day Post-Summit Adventures",
-      duration: "3–5 Days",
+      duration: "3-5 Days",
       cards: [
         {
           icon: Sailboat,
@@ -931,7 +931,7 @@ function WhyNiac() {
         <div className="mt-12 relative rounded-2xl overflow-hidden min-h-[260px] sm:min-h-[320px] flex items-center bg-[#081433]">
           <Image
             src="/images/lumbini.png"
-            alt="Lumbini — Peace & ADR Heritage"
+            alt="Lumbini: Peace & ADR Heritage"
             fill
             sizes="(max-width: 1200px) 100vw, 1200px"
             quality={75}
@@ -1218,7 +1218,7 @@ function Venue() {
             <div className="relative h-full min-h-[240px] sm:min-h-[340px] lg:min-h-[420px] rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-[#081433]">
               <Image
                 src="/images/hotel1.jpg"
-                alt="The Everest Hotel, Kathmandu — Official Summit Venue"
+                alt="The Everest Hotel, Kathmandu: Official Summit Venue"
                 fill
                 sizes="(max-width: 1024px) 100vw, 60vw"
                 quality={75}
@@ -1252,7 +1252,7 @@ function Venue() {
           <div className="lg:col-span-5 reveal flex flex-col justify-between bg-white rounded-2xl border border-slate-200/90 border-t-[3px] border-t-[#C9A961] p-6 sm:p-8 shadow-sm">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#9F8320] mb-2">
-                5–7 March 2027 &middot; Kathmandu
+                5-7 March 2027 &middot; Kathmandu
               </p>
               <h3 className="font-serif text-2xl sm:text-3xl text-[#0B1D48] font-bold mb-3">
                 The Everest Hotel, Kathmandu

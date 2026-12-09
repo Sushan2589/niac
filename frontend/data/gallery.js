@@ -53,7 +53,7 @@ export const GALLERY_PHOTOS = [
   {
     id: "past-2024-4",
     src: "/images/past-events-2024-4.jpeg",
-    title: "Nepal ADR Week 2024 — Main Assembly",
+    title: "Nepal ADR Week 2024: Main Assembly",
     caption: "Foundational conference advancing institutional ADR practices and the Kathmandu Declaration.",
     category: "Past Events 2024",
     year: "2024",
@@ -129,7 +129,7 @@ export const GALLERY_PHOTOS = [
   {
     id: "venue-everest",
     src: "/images/hotel1.jpg",
-    title: "The Everest Hotel, Kathmandu — Official Summit Venue",
+    title: "The Everest Hotel, Kathmandu: Official Summit Venue",
     caption: "Iconic 5-star landmark and The Grande Ballroom welcoming Asia ADR Summit 2027 delegates.",
     category: "Kathmandu Venue & Heritage",
     year: "2027",
@@ -137,7 +137,7 @@ export const GALLERY_PHOTOS = [
   {
     id: "heritage-1",
     src: "/images/possibility1.jpg",
-    title: "Himalayan Majesty — Nepal",
+    title: "Himalayan Majesty, Nepal",
     caption: "Where professional excellence meets the serenity of the Himalayan range.",
     category: "Kathmandu Venue & Heritage",
     year: "Nepal",
@@ -161,7 +161,7 @@ export const GALLERY_PHOTOS = [
   {
     id: "heritage-lumbini",
     src: "/images/lumbini.png",
-    title: "Lumbini — Birthplace of Lord Buddha",
+    title: "Lumbini: Birthplace of Lord Buddha",
     caption: "A timeless symbol of peace, harmony, and peaceful conflict resolution.",
     category: "Kathmandu Venue & Heritage",
     year: "Nepal",

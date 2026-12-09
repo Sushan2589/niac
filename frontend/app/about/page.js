@@ -162,8 +162,8 @@ export default function AboutPage() {
 
                   <p>
                     Nepal has also endorsed the Convention on the Recognition
-                    and Enforcement of Foreign Arbitral Awards &ndash; the New
-                    York Convention 1958. Nepal has enacted and amended some of
+                    and Enforcement of Foreign Arbitral Awards (the New
+                    York Convention 1958). Nepal has enacted and amended some of
                     its domestic laws with a view to promote and strengthen
                     Dispute Resolution practices in the country. For example,
                     Contract Act 2000, Arbitration Act 1999, Company Act 2006,
@@ -387,7 +387,7 @@ export default function AboutPage() {
               and inexpensively as possible.&rdquo;
             </blockquote>
             <cite className="text-xs font-semibold tracking-[0.08em] text-on-surface-variant not-italic block">
-              &mdash; Former US Chief Justice Warren E. Burger
+              Former US Chief Justice Warren E. Burger
             </cite>
           </div>
         </div>

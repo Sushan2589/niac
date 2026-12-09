@@ -50,7 +50,7 @@ export default function NIACNoticeModal() {
             </h3>
             <p className="text-sm font-semibold text-[#c17937] mt-1">
               <span className="line-through text-slate-400 mr-2">4-6 December 2026</span> 
-              NEW DATES: 5–7 MARCH 2027.
+              NEW DATES: 5-7 MARCH 2027.
             </p>
           </div>
 
@@ -69,7 +69,7 @@ export default function NIACNoticeModal() {
             <li className="flex items-start gap-2.5">
               <Calendar className="w-4 h-4 text-[#c17937] shrink-0 mt-0.5" />
               <div>
-                <strong className="text-slate-900 uppercase">MARK YOUR CALENDARS:</strong> To participate in the rescheduled event, <strong className="text-slate-900 uppercase">5–7 March 2027</strong>, in Kathmandu.
+                <strong className="text-slate-900 uppercase">MARK YOUR CALENDARS:</strong> To participate in the rescheduled event, <strong className="text-slate-900 uppercase">5-7 March 2027</strong>, in Kathmandu.
               </div>
             </li>
 

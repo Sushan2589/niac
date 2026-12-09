@@ -25,7 +25,7 @@ export async function generateMetadata({ params }) {
   const plainDescription = area.description?.replace(/<[^>]*>/g, '').substring(0, 160) || '';
 
   return {
-    title: `${area.name} – NIAC`,
+    title: `${area.name} | NIAC`,
     description: plainDescription || `${area.name} services at the Nepal International ADR Center.`,
     openGraph: {
       title: `${area.name} | NIAC`,

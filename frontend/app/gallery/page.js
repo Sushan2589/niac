@@ -56,7 +56,7 @@ export default function GalleryPage() {
         <div className="max-w-[1100px] mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
             <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#9F8320] mb-1">
-              5–7 March 2027 &middot; Kathmandu, Nepal
+              5-7 March 2027 &middot; Kathmandu, Nepal
             </p>
             <h2 className="font-serif text-2xl sm:text-3xl text-[#0B1D48] font-bold">
               Be Part of Asia ADR Summit &amp; Nepal ADR Week 2027

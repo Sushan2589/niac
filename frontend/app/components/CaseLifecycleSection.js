@@ -17,7 +17,7 @@ const LIFECYCLE_STEPS = [
     number: "01",
     shortTitle: "Notice & Filing",
     title: "Request for Arbitration or Mediation",
-    timeline: "Days 1 – 14",
+    timeline: "Days 1-14",
     icon: FileText,
     summary:
       "Proceedings commence when the Claimant files a Request with the NIAC Secretariat in Kathmandu (in person or electronically), accompanied by the governing contract clause and initial filing fee.",
@@ -35,10 +35,10 @@ const LIFECYCLE_STEPS = [
     number: "02",
     shortTitle: "Tribunal Constitution",
     title: "Appointment of Accredited Neutrals",
-    timeline: "Days 15 – 30",
+    timeline: "Days 15-30",
     icon: Users,
     summary:
-      "Parties nominate a Sole Arbitrator, Three-Member Tribunal, or Accredited KCMC Mediator from NIAC's national, international, and APCAM-aligned rosters—or authorize NIAC to appoint independently.",
+      "Parties nominate a Sole Arbitrator, Three-Member Tribunal, or Accredited KCMC Mediator from NIAC's national, international, and APCAM-aligned rosters, or authorize NIAC to appoint independently.",
     highlights: [
       "Strict independence and conflict-of-interest disclosure checks",
       "Access to jurists, senior advocates, engineers & sector specialists",

@@ -332,7 +332,7 @@ export default function FeeCalculatorPage() {
 
             <div className="mt-8 pt-8 border-t border-outline-variant opacity-60">
               <p className="text-sm leading-relaxed">
-                * Estimates are based on the NIAC fee schedule. Filing fees are
+                Note: Estimates are based on the NIAC fee schedule. Filing fees are
                 excluded. VAT is applied at 13% after administrative and
                 arbitrator fees, and totals are split equally between two
                 parties.

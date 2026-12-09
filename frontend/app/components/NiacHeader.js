@@ -195,7 +195,7 @@ function Dropdown({ link, active }) {
                 {item.featured ? (
                   <span className="flex flex-col gap-0.5">
                     <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#9F8320]">
-                      Flagship Event &middot; 5–7 Mar 2027
+                      Flagship Event &middot; 5-7 Mar 2027
                     </span>
                     <span>{item.label}</span>
                   </span>
@@ -364,7 +364,7 @@ export default function NiacHeader() {
                 </span>
                 <span className="hidden md:inline text-white/70">
                   {" "}
-                  &middot; 5–7 March 2027 &middot; Kathmandu
+                  &middot; 5-7 March 2027 &middot; Kathmandu
                 </span>
               </Link>
               <div className="hidden lg:flex items-center pl-2 border-l border-white/15 shrink-0">
@@ -451,7 +451,7 @@ export default function NiacHeader() {
               href="https://hellowokil.com/?utm_source=niac&utm_medium=navbar_pill&utm_campaign=hellowokil_partner"
               target="_blank"
               rel="noopener noreferrer"
-              title="Hello Wokil — Nepal Legal AI Research (NKP Najir, Acts & Niti AI)"
+              title="Hello Wokil: Nepal Legal AI Research (NKP Najir, Acts & Niti AI)"
               className="group inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-[#C9A961]/70 bg-[#FAF7EE] hover:bg-[#081433] hover:border-[#081433] text-[#0B1D48] hover:text-[#F2D58B] text-[11.5px] font-bold tracking-[0.04em] transition-all whitespace-nowrap"
             >
               <Scale className="w-3.5 h-3.5 text-[#9F8320] group-hover:text-[#F2D58B] shrink-0 transition-colors" />

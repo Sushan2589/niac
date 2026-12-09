@@ -101,7 +101,7 @@ export default function EventDetailPage() {
                     {new Date(event.event_start_date).toLocaleDateString("en-US", {
                       month: "long", day: "numeric", year: "numeric",
                     })}
-                    {event.event_end_date && ` — ${new Date(event.event_end_date).toLocaleDateString("en-US", {
+                    {event.event_end_date && ` to ${new Date(event.event_end_date).toLocaleDateString("en-US", {
                       month: "long", day: "numeric", year: "numeric",
                     })}`}
                   </span>
@@ -170,7 +170,7 @@ export default function EventDetailPage() {
                           weekday: "long", month: "long", day: "numeric", year: "numeric",
                         })}
                         {event.event_end_date && (
-                          <> — {new Date(event.event_end_date).toLocaleDateString("en-US", {
+                          <> to {new Date(event.event_end_date).toLocaleDateString("en-US", {
                             weekday: "long", month: "long", day: "numeric", year: "numeric",
                           })}</>
                         )}

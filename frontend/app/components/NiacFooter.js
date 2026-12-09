@@ -27,7 +27,7 @@ export default function NiacFooter() {
               </div>
             </Link>
             <p className="text-sm text-slate-300/80 leading-relaxed max-w-sm mb-6">
-              Nepal International ADR Center (NIAC) — an accessible, neutral, and
+              Nepal International ADR Center (NIAC) is an accessible, neutral, and
               credible institution advancing Arbitration, Mediation, and Alternative
               Dispute Resolution across Nepal and the Asia-Pacific region.
             </p>
@@ -187,7 +187,7 @@ export default function NiacFooter() {
               <div className="space-y-1.5 text-xs text-slate-300/85 mb-4">
                 <p className="flex items-center gap-2">
                   <Calendar className="w-3.5 h-3.5 text-[#E6C87A] shrink-0" />
-                  5–7 March 2027
+                  5-7 March 2027
                 </p>
                 <p className="flex items-center gap-2">
                   <MapPin className="w-3.5 h-3.5 text-[#E6C87A] shrink-0" />
@@ -223,7 +223,7 @@ export default function NiacFooter() {
       <div className="border-t border-white/10">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-5 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400">
           <p className="text-center sm:text-left">
-            &copy; {new Date().getFullYear()} NIAC &mdash; Nepal International ADR
+            &copy; {new Date().getFullYear()} NIAC, Nepal International ADR
             Center. All Rights Reserved.
           </p>
           <div className="flex items-center gap-5">
@@ -251,7 +251,7 @@ export default function NiacFooter() {
               href="https://zoteva.com/?utm_source=niac&utm_medium=footer&utm_campaign=agency_credit"
               target="_blank"
               rel="noopener noreferrer"
-              title="Zoteva — Digital Design & Software Engineering"
+              title="Zoteva: Digital Design & Software Engineering"
               className="btn-gold-sheen group relative inline-flex items-center justify-center gap-2.5 rounded-full bg-[#09173A] hover:bg-[#0D1F4D] border border-[#C9A961]/35 hover:border-[#F2D58B]/80 px-4 py-2 shadow-[0_6px_22px_rgba(0,0,0,0.35)] hover:-translate-y-0.5 transition-all duration-300"
             >
               {/* Geometric Z Monogram Crest */}
@@ -297,7 +297,7 @@ export default function NiacFooter() {
               href="https://hellowokil.com/?utm_source=niac&utm_medium=footer&utm_campaign=hellowokil_partner"
               target="_blank"
               rel="noopener noreferrer"
-              title="Hello Wokil — Nepal Legal AI Research & Court Drafting by Zoteva"
+              title="Hello Wokil: Nepal Legal AI Research & Court Drafting by Zoteva"
               className="btn-gold-sheen group relative inline-flex items-center justify-center gap-2.5 rounded-full bg-[#09173A] hover:bg-[#0D1F4D] border border-[#C9A961]/45 hover:border-[#F2D58B] px-4 py-2 shadow-[0_6px_22px_rgba(0,0,0,0.35)] hover:-translate-y-0.5 transition-all duration-300"
             >
               <span className="w-6 h-6 rounded-full bg-[#050D24] border border-[#C9A961]/60 flex items-center justify-center shrink-0 text-[#F2D58B] group-hover:border-[#F2D58B] transition-colors">

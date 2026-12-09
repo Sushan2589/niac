@@ -145,7 +145,7 @@ export default function AddToCalendarButton({
         >
           <div className="px-3.5 py-1.5 border-b border-slate-100">
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#9F8320]">
-              5–7 March 2027 &middot; Kathmandu
+              5-7 March 2027 &middot; Kathmandu
             </p>
           </div>
           <a

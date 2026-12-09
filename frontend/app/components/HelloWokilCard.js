@@ -107,7 +107,7 @@ export default function HelloWokilCard({
         </h3>
 
         <p className="text-xs sm:text-[13px] text-slate-300/90 leading-relaxed mb-4">
-          Verify Nepal Acts, Rules, and Supreme Court NKP precedents—or draft
+          Verify Nepal Acts, Rules, and Supreme Court NKP precedents, or draft
           court-ready pleadings in Nepali, English, or Romanized with Niti AI.
         </p>
 

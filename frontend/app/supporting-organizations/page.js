@@ -5,7 +5,7 @@ import { organizations } from "@/data/organizations";
 import PageHero from "../components/PageHero";
 
 export const metadata = {
-  title: "Supporting Organizations | Asia ADR Summit 2027 – NIAC",
+  title: "Supporting Organizations | Asia ADR Summit 2027 | NIAC",
   description:
     "International arbitration centers, bar associations, and ADR institutions supporting the Asia ADR Summit & 2nd Nepal ADR Week 2027 in Kathmandu.",
 };
