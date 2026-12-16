@@ -40,5 +40,6 @@ export const organizations = [
   {name: "ISTAC", logo:"/logos/istac-logo.png", url:"https://istac.org/"},
   {name: "IIAC", logo:"/logos/IIAC.png", url:"https://iiac.org/"},
   {name:"Sankalp", logo:"/logos/Sankalp.jpeg", url:"https://sankalp-aaobaatkare.org/"},
+  {name:"Gyanpunj", logo:"/logos/Gyanpung.png", url:""},
 
 ];

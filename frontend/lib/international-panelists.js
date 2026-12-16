@@ -254,4 +254,54 @@ export const internationalPanelists = [
   photo_url: '',
   cv_url: '/pdfs/panelists/CV_JPGO Ago 2026 (en) (1).pdf',
 },
+
+{
+  slug: 'ajit-kumar-mishra',
+  full_name: 'Ajit Kumar Mishra, FCIArb',
+  professional_background: 'FIDIC President’s List Adjudicator | Fellow, CIArb',
+  job_title: 'International Arbitrator | Adjudicator | Mediator',
+  phone: '+91 7897412000',
+  email: 'ajitmishra@ajitmishra.in',
+  short_bio: 'International construction and infrastructure dispute resolution specialist with over 28 years of experience combining engineering, project delivery, contract management, and ADR. Currently Director (Works), IRCON International Ltd., while accepting neutral appointments in an independent capacity.',
+  about: `International construction and infrastructure dispute resolution specialist with over 28 years of experience combining engineering, project delivery, contract management and ADR. Regularly acts as arbitrator, adjudicator, DAAB member, DAB Chair and mediator in domestic and international disputes involving construction, infrastructure, transport, EPC, energy and public procurement. Currently Director (Works), IRCON International Ltd., while accepting neutral appointments in an independent capacity.
+
+Current Neutral Appointments:
+• Standing Sole DAAB – 01 International FIDIC infrastructure contract.
+• Sole DAB Member – 03 international infrastructure contracts.
+• Chair – 01 International Dispute Adjudication Board.
+• Sole Arbitrator – 01 Domestic institutional arbitration.
+• Arbitrator – 01 Domestic ad hoc arbitration.
+
+Representative Experience:
+• Acted as Arbitrator, Sole Arbitrator, Adjudicator, DAAB Member, DAB Chair and Mediator.
+• Represented employers in over 50 high value construction disputes including DAB, arbitration and ICC proceedings.
+• Managed disputes exceeding USD 1.5 billion in aggregate value.
+• Successfully mediated an international construction dispute valued at approximately USD 19 million under ICC Mediation Rules.
+
+Empanelments:
+• Arbitrator: ACICA, DIAC, AIAC, THAC, BIAC, IIAC, ICA, HKIArb, CAIP, IITArb, DMRC, ICAA.
+• Adjudicator: FIDIC President’s List, UK Adjudicators, ICA.
+• Mediator: FIDIC, SIMC Specialist Mediator Panel, ICADR.
+
+Professional Recognition:
+• FIDIC President’s List Adjudicator
+• FIDIC Certified Adjudicator, Trainer & Mediator
+• Fellow, Chartered Institute of Arbitrators (FCIArb)
+• Delegate (India), ICC Commission on Arbitration and ADR
+• Vice Chairman, Society of Construction Law (India)
+
+Education:
+• LL.M. (International Dispute Resolution), Queen Mary University of London
+• Diploma in International Commercial Arbitration (CIArb)
+• Advanced Diploma in ADR (NALSAR)
+• MBA (International Business)
+• B.Tech. (Civil Engineering), IIT Kanpur
+
+Professional Employment:
+Director (Works), IRCON International Ltd. Earlier held senior leadership positions in DFCCIL leading World Bank- and JICA-funded railway infrastructure projects, FIDIC contract administration and dispute management. Overall 28 years of contract administration and project management.`,
+  specializations: 'Construction Arbitration, Infrastructure Disputes, FIDIC Contracts, EPC, Railways, Energy, Public Procurement, Delay & Disruption, Quantum, Dispute Boards, Mediation',
+  photo_url: '',
+  cv_url: 'AjitMishra.pdf',
+},
+
 ];
