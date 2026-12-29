@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -262,20 +262,35 @@ function SubDropdown({ item }) {
   );
 }
 
+const SUMMIT_BAR_KEY = "niac_summit_bar_dismissed";
+const subscribeNoop = () => () => {};
+const readSummitBarDismissed = () => {
+  try {
+    return sessionStorage.getItem(SUMMIT_BAR_KEY) === "1";
+  } catch {
+    return false;
+  }
+};
+
 export default function NiacHeader() {
   const [open, setOpen] = useState(false);
   const [services, setServices] = useState([]);
   const [scrolled, setScrolled] = useState(false);
-  const [showAnnouncement, setShowAnnouncement] = useState(true);
+  const [dismissed, setDismissed] = useState(false);
+  const storedDismissed = useSyncExternalStore(
+    subscribeNoop,
+    readSummitBarDismissed,
+    () => false,
+  );
+  const showAnnouncement = !dismissed && !storedDismissed;
   const pathname = usePathname();
+  const [lastPathname, setLastPathname] = useState(pathname);
 
-  useEffect(() => {
-    try {
-      if (sessionStorage.getItem("niac_summit_bar_dismissed") === "1") {
-        setShowAnnouncement(false);
-      }
-    } catch {}
-  }, []);
+  // Close the mobile menu whenever the route changes.
+  if (lastPathname !== pathname) {
+    setLastPathname(pathname);
+    setOpen(false);
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -283,10 +298,6 @@ export default function NiacHeader() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     if (open) {
@@ -307,9 +318,9 @@ export default function NiacHeader() {
   }, []);
 
   const dismissBar = () => {
-    setShowAnnouncement(false);
+    setDismissed(true);
     try {
-      sessionStorage.setItem("niac_summit_bar_dismissed", "1");
+      sessionStorage.setItem(SUMMIT_BAR_KEY, "1");
     } catch {}
   };
 
