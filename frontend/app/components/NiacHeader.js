@@ -349,10 +349,10 @@ export default function NiacHeader() {
     <header className="fixed top-0 left-0 right-0 z-50">
       {/* Dismissible Flagship Summit Announcement Bar */}
       {showAnnouncement && (
-        <div className="bg-gradient-to-r from-[#07122E] via-[#0F2454] to-[#07122E] text-white border-b border-[#C9A961]/30">
-          <div className="max-w-[1320px] mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2 sm:gap-4">
+        <div className="bg-gradient-to-r from-[#07122E] via-[#0F2454] to-[#07122E] text-white border-b border-[#C9A961]/35">
+          <div className="max-w-[1360px] mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2 sm:gap-4">
             <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
-              <span className="hidden xs:inline-flex sm:inline-flex items-center shrink-0 px-2 py-0.5 rounded bg-[#C9A961]/15 border border-[#C9A961]/45 text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] text-[#F2D58B]">
+              <span className="hidden sm:inline-flex items-center shrink-0 px-2 py-0.5 rounded bg-[#C9A961]/15 border border-[#C9A961]/45 text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] text-[#F2D58B]">
                 Summit 2027
               </span>
               <Link
@@ -372,12 +372,31 @@ export default function NiacHeader() {
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+              <a
+                href="https://raintree.inproacademy.com.np/"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Official Travel & Tour Partner: Raintree Tours and Travel Pvt. Ltd."
+                className="group inline-flex items-center gap-2 rounded-md bg-white hover:bg-[#FFFDF7] border border-[#C9A961]/80 px-2 sm:px-3 py-1 shadow-[0_2px_10px_rgba(0,0,0,0.22)] transition-all shrink-0"
+              >
+                <span className="hidden xl:inline text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#0B1D48]/80 border-r border-slate-200 pr-2 whitespace-nowrap">
+                  Travel Partner
+                </span>
+                <Image
+                  src="/logos/raintree.png"
+                  alt="Raintree Tours and Travel Pvt. Ltd."
+                  width={186}
+                  height={60}
+                  priority
+                  className="h-5 sm:h-7 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+                />
+              </a>
               <a
                 href={REGISTER_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center gap-1 px-3 py-1 rounded bg-gradient-to-r from-[#C9A961] to-[#B08E3E] hover:from-[#D8B970] hover:to-[#C09B45] text-[#07122E] text-[11px] font-bold uppercase tracking-wider transition-all"
+                className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded bg-gradient-to-r from-[#C9A961] to-[#B08E3E] hover:from-[#D8B970] hover:to-[#C09B45] text-[#07122E] text-[11px] font-bold uppercase tracking-wider transition-all"
               >
                 Register <ArrowUpRight className="w-3 h-3" />
               </a>

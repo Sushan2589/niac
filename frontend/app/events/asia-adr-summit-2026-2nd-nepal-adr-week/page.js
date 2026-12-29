@@ -771,102 +771,127 @@ function ExploreNepal() {
 /* ── Official Travel & Tour Partner ──────────────────────────────────────── */
 
 function TravelPartner() {
-  const contactItems = [
-    {
-      icon: MapPin,
-      label: "Address",
-      value: "Bhagawati Marg, Thamel, Kathmandu, Nepal",
-    },
-    {
-      icon: Globe,
-      label: "Website",
-      value: "www.touchkailash.com",
-      href: "https://www.touchkailash.com",
-    },
-    {
-      icon: School,
-      label: "Email",
-      value: "info@touchkailash.com",
-      href: "mailto:info@touchkailash.com",
-    },
-  ];
+  const sectionRef = useRef(null);
 
-  const phones = [
-    { label: "Office", number: "+977 1 4700357, 4700249" },
-    { label: "Obil", number: "+977 9802346606" },
-    { label: "Bashu", number: "+977 9851092632" },
-  ];
+  // Sections above use content-visibility: auto and html has scroll-behavior: smooth,
+  // so native hash navigation can stop short using intrinsic placeholder heights.
+  useEffect(() => {
+    let cancelled = false;
+    const cancel = () => {
+      cancelled = true;
+    };
+    const scrollToPartners = () => {
+      if (cancelled || window.location.hash !== "#travel-partners" || !sectionRef.current) {
+        return;
+      }
+      sectionRef.current.scrollIntoView({ behavior: "instant", block: "start" });
+    };
+
+    const onHashChange = () => {
+      cancelled = false;
+      scrollToPartners();
+    };
+    const userEvents = ["wheel", "touchstart", "pointerdown", "keydown"];
+    userEvents.forEach((ev) => window.addEventListener(ev, cancel, { passive: true }));
+    window.addEventListener("hashchange", onHashChange);
+
+    scrollToPartners();
+    const t1 = setTimeout(scrollToPartners, 150);
+    const t2 = setTimeout(scrollToPartners, 500);
+    const t3 = setTimeout(scrollToPartners, 1000);
+
+    const observer =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => scrollToPartners())
+        : null;
+    if (observer) observer.observe(document.body);
+    const stopObserver = setTimeout(() => {
+      observer?.disconnect();
+    }, 1800);
+
+    return () => {
+      cancelled = true;
+      clearTimeout(t1);
+      clearTimeout(t2);
+      clearTimeout(t3);
+      clearTimeout(stopObserver);
+      observer?.disconnect();
+      window.removeEventListener("hashchange", onHashChange);
+      userEvents.forEach((ev) => window.removeEventListener(ev, cancel));
+    };
+  }, []);
 
   return (
-    <section className="section-auto py-16 sm:py-20 bg-white relative overflow-hidden">
+    <section
+      ref={sectionRef}
+      id="travel-partners"
+      className="scroll-mt-32 py-16 sm:py-20 bg-white relative overflow-hidden"
+    >
       <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-8">
-        <SectionHeading subtitle="Your trusted partner for travel and tour arrangements during the Asia ADR Summit 2027 and Nepal ADR Week.">
-          Official Travel &amp; Tour Guide
+        <SectionHeading subtitle="Your official partner for travel and tour arrangements during the Asia ADR Summit 2027 and Nepal ADR Week.">
+          Official Travel &amp; Tour Partner
         </SectionHeading>
 
         <div className="mt-10 reveal">
-          <div className="bg-[#FAFBFD] p-6 sm:p-8 border border-slate-200/85 border-t-[3px] border-t-[#C9A961] shadow-sm rounded-2xl">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-              {/* Left: Logo + Name */}
-              <a
-                href="https://www.touchkailash.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="lg:col-span-4 flex items-center gap-3.5 hover:opacity-85 transition-opacity"
-              >
-                <div className="w-11 h-11 bg-[#0B1D48] rounded-xl flex items-center justify-center flex-shrink-0">
-                  <Mountain className="w-5 h-5 text-[#F2D58B]" />
-                </div>
-                <div>
-                  <h3 className="font-serif text-lg text-[#0B1D48] font-bold leading-tight">
-                    Touch Kailash
-                  </h3>
-                  <p className="text-[#9F8320] text-xs font-semibold tracking-wide">
-                    Official Travel Partner
-                  </p>
-                </div>
-              </a>
+          {/* Full-Width Spotlight Card: Raintree Tours and Travel Pvt. Ltd. */}
+          <div className="bg-gradient-to-br from-[#FAFBFD] via-white to-[#FAF6EA]/60 p-6 sm:p-9 lg:p-10 border border-slate-200/90 border-t-[4px] border-t-[#C9A961] shadow-[0_14px_40px_rgba(11,29,72,0.08)] rounded-2xl">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+              {/* Prominent Logo */}
+              <div className="lg:col-span-5 flex flex-col items-center lg:items-start">
+                <a
+                  href="https://raintree.inproacademy.com.np/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Visit Raintree Tours and Travel website"
+                  className="group w-full max-w-[380px] bg-white border border-[#C9A961]/45 hover:border-[#C9A961] rounded-2xl px-6 sm:px-8 py-5 sm:py-6 shadow-sm hover:shadow-md transition-all flex items-center justify-center"
+                >
+                  <Image
+                    src="/logos/raintree.png"
+                    alt="Raintree Tours and Travel Pvt. Ltd."
+                    width={340}
+                    height={110}
+                    className="h-14 sm:h-16 md:h-[74px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
+                </a>
+              </div>
 
-              {/* Middle: Description */}
-              <p className="lg:col-span-4 text-slate-600 text-sm leading-relaxed">
-                Airport transfers, accommodation support near The Everest Hotel,
-                and curated post-summit tour packages across Nepal.
-              </p>
+              {/* Details & Secretariat Coordination */}
+              <div className="lg:col-span-7 text-center lg:text-left">
+                <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#0B1D48] text-[#F2D58B] text-[10px] font-bold uppercase tracking-[0.16em] mb-3">
+                  Official Travel &amp; Tour Partner
+                </span>
+                <h3 className="font-serif text-2xl sm:text-3xl text-[#0B1D48] font-bold leading-tight mb-3">
+                  Raintree Tours and Travel Pvt. Ltd.
+                </h3>
+                <p className="text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-6">
+                  Dedicated flight bookings, airport transfers, accommodation
+                  coordination near The Everest Hotel, and curated Nepal tour
+                  packages for Asia ADR Summit 2027 delegates.
+                </p>
 
-              {/* Right: Contact info */}
-              <div className="lg:col-span-4 flex flex-col gap-2 text-xs">
-                {contactItems.map((item, i) => {
-                  const Icon = item.icon;
-                  return (
-                    <div key={i} className="flex items-center gap-2">
-                      <Icon className="w-4 h-4 text-[#9F8320] flex-shrink-0" />
-                      {item.href ? (
-                        <a
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-[#0B1D48] font-medium hover:text-[#9F8320] transition-colors break-all"
-                        >
-                          {item.value}
-                        </a>
-                      ) : (
-                        <span className="text-slate-600 font-medium">
-                          {item.value}
-                        </span>
-                      )}
-                    </div>
-                  );
-                })}
-                <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1">
-                  {phones.map((phone, i) => (
-                    <a
-                      key={i}
-                      href={`tel:${phone.number.replace(/\s/g, "")}`}
-                      className="text-[#0B1D48] font-semibold hover:text-[#9F8320] transition-colors"
-                    >
-                      {phone.number}
-                    </a>
-                  ))}
+                <div className="pt-5 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+                  <a
+                    href="https://raintree.inproacademy.com.np/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-[#C9A961] to-[#B08E3E] hover:from-[#D8B970] hover:to-[#C09B45] text-[#07122E] text-xs font-bold uppercase tracking-[0.14em] shadow-sm transition-all"
+                  >
+                    Visit Raintree Website
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href="mailto:secretariat@niac.org.np"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#0B1D48] hover:bg-[#132C6B] text-white text-xs font-bold uppercase tracking-[0.14em] shadow-sm transition-all"
+                  >
+                    secretariat@niac.org.np
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#F2D58B]" />
+                  </a>
+                  <Link
+                    href="/contact"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-[#C9A961]/70 bg-white hover:bg-[#FAF6EA] text-[#0B1D48] text-xs font-bold uppercase tracking-[0.14em] transition-all"
+                  >
+                    Contact Secretariat <ArrowRight className="w-4 h-4 text-[#9F8320]" />
+                  </Link>
                 </div>
               </div>
             </div>

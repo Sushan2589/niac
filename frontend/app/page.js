@@ -157,6 +157,32 @@ function HeroSection() {
             </p>
           </Link>
         </div>
+
+        {/* Sole Official Travel & Tour Partner Badge */}
+        <div className="hero-enter hero-enter-6 mt-5 sm:mt-6 flex justify-center">
+          <a
+            href="https://raintree.inproacademy.com.np/"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Visit Raintree Tours and Travel website"
+            className="group inline-flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 bg-[#081433]/85 hover:bg-[#0D1F4D]/95 border border-[#C9A961]/55 hover:border-[#F2D58B] rounded-xl px-4 sm:px-5 py-2 sm:py-2.5 shadow-[0_8px_28px_rgba(0,0,0,0.28)] transition-all"
+          >
+            <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#F2D58B] whitespace-nowrap">
+              Official Travel &amp; Tour Partner
+            </span>
+            <span className="hidden sm:inline-block h-6 w-px bg-white/20" />
+            <span className="inline-flex items-center bg-white rounded-md px-2.5 sm:px-3 py-1 shadow-sm">
+              <Image
+                src="/logos/raintree.png"
+                alt="Raintree Tours and Travel Pvt. Ltd."
+                width={186}
+                height={60}
+                priority
+                className="h-6 sm:h-7 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+              />
+            </span>
+          </a>
+        </div>
       </div>
     </section>
   );
@@ -515,6 +541,98 @@ function SummitFeatureBanner() {
               <AnimatedCounter end={30} suffix="+" label="Countries" />
               <AnimatedCounter end={3} suffix="" label="Conference Days" />
               <AnimatedCounter end={300} suffix="+" label="Global Delegates" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TravelPartnersSection() {
+  return (
+    <section
+      id="travel-partners"
+      className="section-auto scroll-mt-32 pb-16 sm:pb-20 pt-2 bg-white"
+    >
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-8">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 reveal">
+          <div>
+            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#9F8320] mb-2">
+              <span className="h-px w-6 bg-[#C9A961]" />
+              Summit 2027 · Travel &amp; Hospitality
+            </div>
+            <h2 className="font-serif text-2xl sm:text-3xl text-[#0B1D48] font-bold leading-tight">
+              Official Travel &amp; Tour Partner
+            </h2>
+          </div>
+          <Link
+            href={`${SUMMIT_PATH}#travel-partners`}
+            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.15em] text-[#0B1D48] hover:text-[#9F8320] transition-colors shrink-0"
+          >
+            Full Travel Guide <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+
+        {/* Full-Width Spotlight Card: Raintree Tours and Travel Pvt. Ltd. */}
+        <div className="reveal bg-gradient-to-br from-[#FAFBFD] via-white to-[#FAF6EA]/60 rounded-2xl border border-slate-200/90 border-t-[4px] border-t-[#C9A961] shadow-[0_14px_40px_rgba(11,29,72,0.08)] p-6 sm:p-9 lg:p-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-center">
+            {/* Prominent Logo Well */}
+            <div className="lg:col-span-5 flex flex-col items-center lg:items-start">
+              <a
+                href="https://raintree.inproacademy.com.np/"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Visit Raintree Tours and Travel website"
+                className="group w-full max-w-[380px] bg-white border border-[#C9A961]/45 hover:border-[#C9A961] rounded-2xl px-6 sm:px-8 py-5 sm:py-6 shadow-sm hover:shadow-md transition-all flex items-center justify-center"
+              >
+                <Image
+                  src="/logos/raintree.png"
+                  alt="Raintree Tours and Travel Pvt. Ltd."
+                  width={340}
+                  height={110}
+                  className="h-14 sm:h-16 md:h-[74px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                />
+              </a>
+            </div>
+
+            {/* Details */}
+            <div className="lg:col-span-7 text-center lg:text-left">
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#0B1D48] text-[#F2D58B] text-[10px] font-bold uppercase tracking-[0.16em] mb-3">
+                Official Travel &amp; Tour Partner
+              </span>
+              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1D48] mb-3 leading-tight">
+                Raintree Tours and Travel Pvt. Ltd.
+              </h3>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-6">
+                Your dedicated official partner for flight bookings, airport
+                transfers, accommodation coordination near The Everest Hotel,
+                and curated Nepal tour packages for Asia ADR Summit 2027
+                delegates.
+              </p>
+
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+                <Link
+                  href={`${SUMMIT_PATH}#travel-partners`}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#0B1D48] hover:bg-[#132C6B] text-white text-xs font-bold uppercase tracking-[0.14em] shadow-sm transition-all"
+                >
+                  View Travel Details <ArrowRight className="w-4 h-4 text-[#F2D58B]" />
+                </Link>
+                <a
+                  href="https://raintree.inproacademy.com.np/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-[#C9A961] to-[#B08E3E] hover:from-[#D8B970] hover:to-[#C09B45] text-[#07122E] text-xs font-bold uppercase tracking-[0.14em] shadow-sm transition-all"
+                >
+                  Visit Raintree Website <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="mailto:secretariat@niac.org.np"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-[#C9A961]/70 bg-white hover:bg-[#FAF6EA] text-[#0B1D48] text-xs font-bold uppercase tracking-[0.14em] transition-all"
+                >
+                  secretariat@niac.org.np <ArrowUpRight className="w-3.5 h-3.5 text-[#9F8320]" />
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -912,6 +1030,7 @@ export default function Home() {
       <PanelShowcaseSection />
       <ModelClausesSection />
       <SummitFeatureBanner />
+      <TravelPartnersSection />
       <PublicationsSection />
       <ApcamSection />
       <RequestCallback />
