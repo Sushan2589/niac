@@ -389,18 +389,19 @@ export default function NiacHeader() {
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Official Travel & Tour Partner: Raintree Tours and Travel Pvt. Ltd."
-                className="group inline-flex items-center gap-2 rounded-md bg-white hover:bg-[#FFFDF7] border border-[#C9A961]/80 px-2 sm:px-3 py-1 shadow-[0_2px_10px_rgba(0,0,0,0.22)] transition-all shrink-0"
+                className="group inline-flex items-center gap-2 rounded-md bg-white hover:bg-[#FFFDF7] border border-[#C9A961]/80 px-1 sm:px-2 shadow-[0_2px_10px_rgba(0,0,0,0.22)] transition-all shrink-0"
               >
                 <span className="hidden xl:inline text-[9.5px] font-bold uppercase tracking-[0.12em] text-[#0B1D48]/80 border-r border-slate-200 pr-2 whitespace-nowrap">
                   Travel Partner
                 </span>
                 <Image
                   src="/logos/raintree.png"
+                  unoptimized
                   alt="Raintree Tours and Travel Pvt. Ltd."
                   width={186}
                   height={60}
                   priority
-                  className="h-5 sm:h-7 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+                  className="h-7 w-24 sm:h-9 sm:w-36 object-fill transition-transform duration-200 group-hover:scale-[1.03]"
                 />
               </a>
               <a

@@ -171,14 +171,15 @@ function HeroSection() {
               Official Travel &amp; Tour Partner
             </span>
             <span className="hidden sm:inline-block h-6 w-px bg-white/20" />
-            <span className="inline-flex items-center bg-white rounded-md px-2.5 sm:px-3 py-1 shadow-sm">
+            <span className="inline-flex items-center bg-white rounded-md px-1 shadow-sm">
               <Image
                 src="/logos/raintree.png"
+                unoptimized
                 alt="Raintree Tours and Travel Pvt. Ltd."
                 width={186}
                 height={60}
                 priority
-                className="h-6 sm:h-7 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+                className="h-9 w-36 sm:h-10 sm:w-40 object-fill transition-transform duration-200 group-hover:scale-[1.03]"
               />
             </span>
           </a>
@@ -584,14 +585,15 @@ function TravelPartnersSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Visit Raintree Tours and Travel website"
-                className="group w-full max-w-[380px] bg-white border border-[#C9A961]/45 hover:border-[#C9A961] rounded-2xl px-6 sm:px-8 py-5 sm:py-6 shadow-sm hover:shadow-md transition-all flex items-center justify-center"
+                className="group w-full max-w-[380px] bg-white border border-[#C9A961]/45 hover:border-[#C9A961] rounded-2xl px-3 py-2 shadow-sm hover:shadow-md transition-all flex items-center justify-center"
               >
                 <Image
                   src="/logos/raintree.png"
+                  unoptimized
                   alt="Raintree Tours and Travel Pvt. Ltd."
                   width={340}
                   height={110}
-                  className="h-14 sm:h-16 md:h-[74px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                  className="w-full h-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
                 />
               </a>
             </div>
