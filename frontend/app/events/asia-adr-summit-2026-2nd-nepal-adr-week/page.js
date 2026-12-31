@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import SummitCountdown from "@/app/components/SummitCountdown";
+import DelegatePackages from "@/app/components/DelegatePackages";
 import AddToCalendarButton from "@/app/components/AddToCalendarButton";
 import { HeroBackdrop } from "@/app/components/MotionPrimitives";
 
@@ -290,6 +291,7 @@ function SummitQuickNav() {
     { label: "Theme", href: "#theme" },
     { label: "Key Topics", href: "#topics" },
     { label: "Official Venue", href: "#venue" },
+    { label: "Delegate Packages", href: "#packages" },
     { label: "Explore Nepal", href: "#explore-nepal" },
   ];
 
@@ -1436,6 +1438,7 @@ export default function EventsPage() {
       <Theme />
       <Topics />
       <Venue />
+      <DelegatePackages registerUrl={REGISTER_URL} />
       <NepalGallery />
       <ExploreNepal />
       <TravelPartner />
