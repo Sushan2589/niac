@@ -7,7 +7,7 @@ export const delegatePackage = {
       date: "5 March 2027",
       title: "Arrival & Welcome",
       items: [
-        "5-star hotel accommodation for 3 days",
+        "5-star hotel accommodation for 3 nights (check-out 8 March)",
         "Airport pickup and drop-off",
         "Daily hotel-to-venue shuttle",
         "Afternoon refreshments",
@@ -37,7 +37,7 @@ export const delegatePackage = {
   ],
   inclusions: [
     { icon: "hotel", label: "Luxury 5-star hotel accommodation" },
-    { icon: "night", label: "Three-night stay, single or shared occupancy" },
+    { icon: "night", label: "Three-night stay (5-8 March), single or shared occupancy" },
     { icon: "transport", label: "Ground transportation & shuttles" },
     { icon: "catering", label: "Full conference catering" },
   ],
