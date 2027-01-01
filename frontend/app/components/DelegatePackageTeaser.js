@@ -62,7 +62,7 @@ export default function DelegatePackageTeaser({ summitPath, registerUrl }) {
                   <span className="text-4xl sm:text-5xl">+ USD {guestPrice}</span>
                 </p>
                 <p className="mt-2 text-base text-white">
-                  to bring your spouse or a guest
+                  if your spouse or a guest is coming with you
                 </p>
               </div>
             </div>
