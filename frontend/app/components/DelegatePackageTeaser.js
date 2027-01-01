@@ -1,10 +1,15 @@
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowRight, ArrowUpRight, MapPin, Star } from "lucide-react";
 import { delegatePackage } from "@/data/delegate-package";
 
+const STAY_OPTIONS = [
+  { arrival: "5 March", nights: "3 nights", note: "Check-out 8 March" },
+  { arrival: "4 March", nights: "4 nights", note: "Same package price" },
+];
+
 export default function DelegatePackageTeaser({ summitPath, registerUrl }) {
-  const { price, guestPrice, earlyArrival, hotels, days } = delegatePackage;
+  const { price, guestPrice, hotels, days } = delegatePackage;
+  const mainHotel = hotels[0];
 
   return (
     <section
@@ -13,30 +18,53 @@ export default function DelegatePackageTeaser({ summitPath, registerUrl }) {
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8">
         <div className="reveal grid grid-cols-1 lg:grid-cols-12 rounded-2xl overflow-hidden bg-white border border-slate-200/90 shadow-[0_18px_50px_rgba(11,29,72,0.10)]">
-          {/* Hotel photo with price */}
-          <div className="relative lg:col-span-5 min-h-[300px] sm:min-h-[360px] bg-[#081433]">
-            <Image
-              src="/images/hotel1.jpg"
-              alt="The Everest Hotel, Kathmandu"
-              fill
-              sizes="(max-width: 1024px) 100vw, 42vw"
-              quality={75}
-              className="object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#081433] via-[#081433]/55 to-[#081433]/5" />
-            <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8 text-white">
+          {/* Hotel name with price */}
+          <div className="lg:col-span-5 flex flex-col justify-between gap-8 bg-[#081433] border-t-4 border-[#C9A961] p-6 sm:p-9 lg:p-10 text-white">
+            <div>
+              <div className="flex gap-1.5" aria-hidden="true">
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <Star key={n} className="w-6 h-6 fill-[#F2D58B] text-[#F2D58B]" />
+                ))}
+              </div>
+              <p className="mt-5 font-serif font-bold text-4xl sm:text-5xl leading-[1.1]">
+                {mainHotel.name}
+              </p>
+              <p className="mt-2 text-base text-white/85">
+                {mainHotel.role} of the summit, Kathmandu
+              </p>
+              <p className="mt-6 text-xl sm:text-2xl font-semibold leading-snug text-[#F2D58B]">
+                3-night stay at a 5-star deluxe hotel
+              </p>
+              <dl className="mt-4 rounded-xl border border-[#C9A961]/50 bg-white/[0.06] divide-y divide-white/15">
+                {STAY_OPTIONS.map((o) => (
+                  <div key={o.arrival} className="flex items-center justify-between gap-4 px-4 py-3.5">
+                    <dt className="text-base text-white">
+                      If you arrive on{" "}
+                      <strong className="font-bold whitespace-nowrap">{o.arrival}</strong>
+                    </dt>
+                    <dd className="text-right shrink-0">
+                      <span className="block text-lg sm:text-xl font-bold text-[#F2D58B]">{o.nights}</span>
+                      <span className="block text-sm text-white/85">{o.note}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <div className="pt-7 border-t border-white/25">
               <p className="font-serif font-bold text-[#F2D58B] leading-none">
                 <span className="text-5xl sm:text-6xl">USD {price}</span>
               </p>
               <p className="mt-2 text-base text-white">
                 per person, all-inclusive
               </p>
-              <p className="mt-4 pt-4 border-t border-white/25 text-sm sm:text-base text-white/90">
-                Bring your spouse or a guest for an additional{" "}
-                <strong className="font-semibold text-white">
-                  USD {guestPrice}
-                </strong>
-              </p>
+              <div className="mt-4 pt-4 border-t border-white/25">
+                <p className="font-serif font-bold text-[#F2D58B] leading-none">
+                  <span className="text-4xl sm:text-5xl">+ USD {guestPrice}</span>
+                </p>
+                <p className="mt-2 text-base text-white">
+                  to bring your spouse or a guest
+                </p>
+              </div>
             </div>
           </div>
 
@@ -78,18 +106,13 @@ export default function DelegatePackageTeaser({ summitPath, registerUrl }) {
                 );
               })}
             </ol>
-            <p className="mt-4 text-sm sm:text-base text-slate-700">
-              <strong className="text-[#0B1D48]">{earlyArrival.title}</strong>{" "}
-              {earlyArrival.text}
-            </p>
-
             <div className="mt-7 flex flex-col sm:flex-row gap-3">
               <Link
                 href={`${summitPath}#packages`}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#0B1D48] hover:bg-[#132C6B] text-white text-sm font-bold transition-colors"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-lg bg-gradient-to-r from-[#C9A961] to-[#D8B970] hover:from-[#D8B970] hover:to-[#F2D58B] text-[#07122E] text-base sm:text-lg font-bold shadow-[0_8px_24px_rgba(201,169,97,0.4)] transition-colors"
               >
                 See full package details
-                <ArrowRight className="w-4 h-4 text-[#F2D58B]" aria-hidden="true" />
+                <ArrowRight className="w-5 h-5" aria-hidden="true" />
               </Link>
               <a
                 href={registerUrl}

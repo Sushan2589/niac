@@ -78,7 +78,7 @@ const navLinks = [
         target: "_blank",
       },
       {
-        label: "Nepal Law AI (Hello Wokil)",
+        label: "Nepal Lawyer AI (Hello Wokil)",
         sublabel: "NKP Najir, Acts & Niti AI",
         badge: "Legal Research Companion",
         href: "https://hellowokil.com/?utm_source=niac&utm_medium=navbar_rules&utm_campaign=hellowokil_partner",
@@ -462,11 +462,11 @@ export default function NiacHeader() {
               href="https://hellowokil.com/?utm_source=niac&utm_medium=navbar_pill&utm_campaign=hellowokil_partner"
               target="_blank"
               rel="noopener noreferrer"
-              title="Hello Wokil: Nepal Legal AI Research (NKP Najir, Acts & Niti AI)"
+              title="Nepal Lawyer AI by Hello Wokil: Legal Research (NKP Najir, Acts & Niti AI)"
               className="group inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-[#C9A961]/70 bg-[#FAF7EE] hover:bg-[#081433] hover:border-[#081433] text-[#0B1D48] hover:text-[#F2D58B] text-[11.5px] font-bold tracking-[0.04em] transition-all whitespace-nowrap"
             >
               <Scale className="w-3.5 h-3.5 text-[#9F8320] group-hover:text-[#F2D58B] shrink-0 transition-colors" />
-              <span>Hello Wokil</span>
+              <span>Nepal Lawyer AI</span>
               <ArrowUpRight className="w-3 h-3 opacity-75 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
             <Link
@@ -561,7 +561,7 @@ export default function NiacHeader() {
                     Legal Research Companion
                   </span>
                   <span className="block text-xs font-semibold text-white truncate">
-                    Nepal Law AI &middot; Hello Wokil
+                    Nepal Lawyer AI &middot; Hello Wokil
                   </span>
                 </div>
               </div>

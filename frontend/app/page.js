@@ -11,14 +11,10 @@ import {
   MapPin,
   Users,
   Handshake,
-  Calculator,
-  BookOpen,
-  Scale,
   Clock,
   ShieldCheck,
   Award,
   CheckCircle2,
-  Search,
 } from "lucide-react";
 import { useBlogs } from "./hooks/useBlogs";
 import { useBulletins } from "./hooks/useBulletins";
@@ -157,136 +153,6 @@ function HeroSection() {
               Supporting Organizations
             </p>
           </Link>
-        </div>
-
-        {/* Sole Official Travel & Tour Partner Badge */}
-        <div className="hero-enter hero-enter-6 mt-5 sm:mt-6 flex justify-center">
-          <a
-            href="https://raintree.inproacademy.com.np/"
-            target="_blank"
-            rel="noopener noreferrer"
-            title="Visit Raintree Tours and Travel website"
-            className="group inline-flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 bg-[#081433]/85 hover:bg-[#0D1F4D]/95 border border-[#C9A961]/55 hover:border-[#F2D58B] rounded-xl px-4 sm:px-5 py-2 sm:py-2.5 shadow-[0_8px_28px_rgba(0,0,0,0.28)] transition-all"
-          >
-            <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-[#F2D58B] whitespace-nowrap">
-              Official Travel &amp; Tour Partner
-            </span>
-            <span className="hidden sm:inline-block h-6 w-px bg-white/20" />
-            <span className="inline-flex items-center bg-white rounded-md px-1 shadow-sm">
-              <Image
-                src="/logos/raintree.png"
-                unoptimized
-                alt="Raintree Tours and Travel Pvt. Ltd."
-                width={186}
-                height={60}
-                priority
-                className="h-9 w-36 sm:h-10 sm:w-40 object-fill transition-transform duration-200 group-hover:scale-[1.03]"
-              />
-            </span>
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function PractitionerQuickBar() {
-  const actions = [
-    {
-      icon: Calculator,
-      title: "Fee Calculator",
-      desc: "Estimate institutional & arbitrator fees",
-      href: "/fee-calculator",
-      external: false,
-    },
-    {
-      icon: Scale,
-      title: "Panel of Neutrals",
-      desc: "National, international & mediation rosters",
-      href: "/national-panelist",
-      external: false,
-    },
-    {
-      icon: BookOpen,
-      title: "Arbitration Rules",
-      desc: "NIAC Rules 2077 (English & Nepali)",
-      href: "/pdfs/NIAC-Arbitration-Rules-2077-English-PDF.pdf",
-      external: true,
-    },
-    {
-      icon: Calendar,
-      title: "Book Consultation",
-      desc: "Schedule with NIAC Secretariat",
-      href: "/appointments",
-      external: false,
-    },
-    {
-      icon: Search,
-      title: "Nepal Law AI",
-      desc: "NKP Najir & Acts · Hello Wokil",
-      href: "https://hellowokil.com/?utm_source=niac&utm_medium=quick_bar&utm_campaign=hellowokil_partner",
-      external: true,
-      featured: true,
-    },
-  ];
-
-  return (
-    <section className="bg-[#0B1D48] border-y border-[#C9A961]/25">
-      <div className="max-w-[1280px] mx-auto px-4 sm:px-8">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-white/10">
-          {actions.map((item) => {
-            const Icon = item.icon;
-            const inner = (
-              <div
-                className={`group flex items-center gap-3.5 py-5 px-3 sm:px-4 transition-colors ${
-                  item.featured
-                    ? "bg-[#C9A961]/[0.08] hover:bg-[#C9A961]/[0.15]"
-                    : "hover:bg-white/[0.04]"
-                }`}
-              >
-                <div
-                  className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
-                    item.featured
-                      ? "bg-[#C9A961]/25 border border-[#C9A961]/60 text-[#F2D58B] group-hover:bg-[#C9A961] group-hover:text-[#081433]"
-                      : "bg-[#C9A961]/15 border border-[#C9A961]/30 text-[#E6C87A] group-hover:bg-[#C9A961] group-hover:text-[#081433]"
-                  }`}
-                >
-                  <Icon className="w-5 h-5" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1 text-[13.5px] font-semibold text-white group-hover:text-[#F2D58B] transition-colors">
-                    <span className="truncate">{item.title}</span>
-                    {item.external ? (
-                      <ArrowUpRight className="w-3.5 h-3.5 opacity-80 shrink-0 text-[#F2D58B]" />
-                    ) : (
-                      <ChevronRight className="w-3.5 h-3.5 opacity-70 shrink-0 group-hover:translate-x-0.5 transition-transform" />
-                    )}
-                  </div>
-                  <p className="text-[11.5px] text-slate-300/80 truncate mt-0.5">
-                    {item.desc}
-                  </p>
-                </div>
-              </div>
-            );
-
-            const spanClass = item.featured ? "block sm:col-span-2 lg:col-span-1" : "block";
-
-            return item.external ? (
-              <a
-                key={item.title}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={spanClass}
-              >
-                {inner}
-              </a>
-            ) : (
-              <Link key={item.title} href={item.href} className={spanClass}>
-                {inner}
-              </Link>
-            );
-          })}
         </div>
       </div>
     </section>
@@ -1026,7 +892,6 @@ export default function Home() {
   return (
     <>
       <HeroSection />
-      <PractitionerQuickBar />
       <DelegatePackageTeaser
         summitPath={SUMMIT_PATH}
         registerUrl={REGISTER_URL}
