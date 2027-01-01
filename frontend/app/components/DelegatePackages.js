@@ -1,27 +1,46 @@
+"use client";
+
+import { useRef } from "react";
 import {
   ArrowUpRight,
   BedDouble,
   Bus,
+  Building2,
   Check,
-  Moon,
+  Mail,
+  Users,
   UtensilsCrossed,
 } from "lucide-react";
+import { useHashScroll } from "@/app/hooks/useHashScroll";
 import { delegatePackage } from "@/data/delegate-package";
 
 const INCLUSION_ICONS = {
   hotel: BedDouble,
-  night: Moon,
+  occupancy: Users,
   transport: Bus,
   catering: UtensilsCrossed,
 };
 
 export default function DelegatePackages({ registerUrl }) {
-  const { price, guestPrice, days, inclusions, note } = delegatePackage;
+  const {
+    price,
+    guestPrice,
+    intro,
+    earlyArrival,
+    hotels,
+    days,
+    inclusions,
+    booking,
+    note,
+  } = delegatePackage;
+  const sectionRef = useRef(null);
+  useHashScroll(sectionRef, "packages");
 
   return (
     <section
+      ref={sectionRef}
       id="packages"
-      className="scroll-mt-32 py-16 sm:py-24 bg-white relative overflow-hidden"
+      className="py-16 sm:py-24 bg-white relative overflow-hidden"
     >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-8">
         <div className="text-center mb-10 sm:mb-12">
@@ -29,7 +48,7 @@ export default function DelegatePackages({ registerUrl }) {
             Delegate Packages
           </h2>
           <p className="text-stone-500 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
-            All-inclusive hospitality for conference guests and delegates.
+            {intro}
           </p>
         </div>
 
@@ -59,6 +78,40 @@ export default function DelegatePackages({ registerUrl }) {
           </a>
         </div>
 
+        {/* Hotels */}
+        <div className="reveal mt-6 rounded-2xl bg-[#F6F7FA] border border-slate-200/80 p-6 sm:p-8">
+          <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#0B1D48] mb-5">
+            Stay at one of two designated hotels
+          </h3>
+          <ul className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {hotels.map((hotel) => (
+              <li
+                key={hotel.name}
+                className="flex items-start gap-4 bg-white rounded-xl border border-slate-200/90 p-5"
+              >
+                <span className="w-11 h-11 rounded-lg bg-[#0B1D48] text-[#F2D58B] flex items-center justify-center shrink-0">
+                  <Building2 className="w-5 h-5" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-sm font-semibold text-[#80691A]">
+                    {hotel.role}
+                  </p>
+                  <h4 className="text-lg font-bold text-[#0B1D48]">
+                    {hotel.name}
+                  </h4>
+                  <p className="mt-1 text-sm text-slate-600 leading-relaxed">
+                    {hotel.desc}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 text-base text-slate-700">
+            <strong className="text-[#0B1D48]">{earlyArrival.title}</strong>{" "}
+            {earlyArrival.text}
+          </p>
+        </div>
+
         {/* Day by day */}
         <div className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
           {days.map((d) => (
@@ -67,7 +120,7 @@ export default function DelegatePackages({ registerUrl }) {
               className="reveal bg-white rounded-2xl border border-slate-200/90 border-t-[3px] border-t-[#C9A961] p-6 sm:p-7 shadow-sm"
             >
               <p className="text-xs font-bold text-[#80691A]">
-                {d.day} &middot; {d.date}
+                {d.day} &middot; {d.weekday}, {d.date}
               </p>
               <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#0B1D48] mt-1.5 mb-5">
                 {d.title}
@@ -113,6 +166,25 @@ export default function DelegatePackages({ registerUrl }) {
           <p className="mt-6 pt-4 border-t border-slate-200 text-sm text-slate-600">
             {note}
           </p>
+        </div>
+
+        {/* Booking */}
+        <div className="reveal mt-6 rounded-2xl border border-[#C9A961]/60 bg-[#FFFDF7] p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="max-w-3xl">
+            <h3 className="font-serif text-xl font-bold text-[#0B1D48] mb-2">
+              {booking.title}
+            </h3>
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+              {booking.text}
+            </p>
+          </div>
+          <a
+            href={`mailto:${booking.email}?subject=Delegate%20Package%20booking`}
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-[#0B1D48] hover:bg-[#132C6B] text-white text-sm font-bold transition-colors shrink-0"
+          >
+            <Mail className="w-4 h-4 text-[#F2D58B]" aria-hidden="true" />
+            Ask how to book
+          </a>
         </div>
       </div>
     </section>

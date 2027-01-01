@@ -23,6 +23,7 @@ import {
 import { useBlogs } from "./hooks/useBlogs";
 import { useBulletins } from "./hooks/useBulletins";
 import SummitCountdown from "./components/SummitCountdown";
+import DelegatePackageTeaser from "./components/DelegatePackageTeaser";
 import PhotoGallery from "./components/PhotoGallery";
 import ModelClausesSection from "./components/ModelClausesSection";
 import AddToCalendarButton from "./components/AddToCalendarButton";
@@ -1026,6 +1027,10 @@ export default function Home() {
     <>
       <HeroSection />
       <PractitionerQuickBar />
+      <DelegatePackageTeaser
+        summitPath={SUMMIT_PATH}
+        registerUrl={REGISTER_URL}
+      />
       <ServicesSliderSection />
       <WhyChooseUs />
       <CaseLifecycleSection />

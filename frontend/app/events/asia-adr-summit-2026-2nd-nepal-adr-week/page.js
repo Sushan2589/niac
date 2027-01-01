@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import SummitCountdown from "@/app/components/SummitCountdown";
+import { useHashScroll } from "@/app/hooks/useHashScroll";
 import DelegatePackages from "@/app/components/DelegatePackages";
 import AddToCalendarButton from "@/app/components/AddToCalendarButton";
 import { HeroBackdrop } from "@/app/components/MotionPrimitives";
@@ -775,53 +776,7 @@ function ExploreNepal() {
 function TravelPartner() {
   const sectionRef = useRef(null);
 
-  // Sections above use content-visibility: auto and html has scroll-behavior: smooth,
-  // so native hash navigation can stop short using intrinsic placeholder heights.
-  useEffect(() => {
-    let cancelled = false;
-    const cancel = () => {
-      cancelled = true;
-    };
-    const scrollToPartners = () => {
-      if (cancelled || window.location.hash !== "#travel-partners" || !sectionRef.current) {
-        return;
-      }
-      sectionRef.current.scrollIntoView({ behavior: "instant", block: "start" });
-    };
-
-    const onHashChange = () => {
-      cancelled = false;
-      scrollToPartners();
-    };
-    const userEvents = ["wheel", "touchstart", "pointerdown", "keydown"];
-    userEvents.forEach((ev) => window.addEventListener(ev, cancel, { passive: true }));
-    window.addEventListener("hashchange", onHashChange);
-
-    scrollToPartners();
-    const t1 = setTimeout(scrollToPartners, 150);
-    const t2 = setTimeout(scrollToPartners, 500);
-    const t3 = setTimeout(scrollToPartners, 1000);
-
-    const observer =
-      typeof ResizeObserver !== "undefined"
-        ? new ResizeObserver(() => scrollToPartners())
-        : null;
-    if (observer) observer.observe(document.body);
-    const stopObserver = setTimeout(() => {
-      observer?.disconnect();
-    }, 1800);
-
-    return () => {
-      cancelled = true;
-      clearTimeout(t1);
-      clearTimeout(t2);
-      clearTimeout(t3);
-      clearTimeout(stopObserver);
-      observer?.disconnect();
-      window.removeEventListener("hashchange", onHashChange);
-      userEvents.forEach((ev) => window.removeEventListener(ev, cancel));
-    };
-  }, []);
+  useHashScroll(sectionRef, "travel-partners");
 
   return (
     <section
