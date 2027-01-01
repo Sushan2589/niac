@@ -74,13 +74,13 @@ export default function KCMCPage() {
       <section className="max-w-[1200px] mx-auto px-4 sm:px-8 py-14 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           <div className="md:col-span-7 fade-up opacity-0 translate-y-10 transition-all duration-700">
-            <h2 className="relative text-[#0B1D48] inline-block after:content-[''] mb-8 after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-1.5 after:bg-[#C9A961] after:rounded-full">
+            <h2 className="relative text-navy-800 inline-block after:content-[''] mb-8 after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-1.5 after:bg-gold-500 after:rounded-full">
               About KCMC
             </h2>
 <div className="
   text-[16px]
   leading-[1.65]
-  text-black
+  text-slate-700
   space-y-4
   font-normal
 ">

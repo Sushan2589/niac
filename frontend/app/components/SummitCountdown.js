@@ -37,7 +37,7 @@ export default function SummitCountdown({
   if (variant === "compact") {
     return (
       <span
-        className={`inline-flex items-center gap-1.5 font-mono text-[11px] sm:text-xs font-semibold tracking-wider text-[#F2D58B] tabular-nums ${className}`}
+        className={`inline-flex items-center gap-1.5 font-mono text-[11px] sm:text-xs font-semibold tracking-wider text-gold-300 tabular-nums ${className}`}
         aria-label="Countdown to Asia ADR Summit 2027"
         suppressHydrationWarning
       >
@@ -92,16 +92,16 @@ export default function SummitCountdown({
       className={`inline-flex flex-col items-center w-full sm:w-auto ${className}`}
       aria-label="Countdown to Asia ADR Summit and Nepal ADR Week 2027"
     >
-      <div className="flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold tracking-[0.22em] uppercase text-[#E6C87A] mb-2">
-        <span className="h-px w-5 sm:w-6 bg-[#C9A961]/60" />
+      <div className="flex items-center gap-2 text-[10px] sm:text-[11px] font-semibold tracking-[0.22em] uppercase text-gold-300 mb-2">
+        <span className="h-px w-5 sm:w-6 bg-gold-500/60" />
         <span>Summit Countdown &middot; Kathmandu</span>
-        <span className="h-px w-5 sm:w-6 bg-[#C9A961]/60" />
+        <span className="h-px w-5 sm:w-6 bg-gold-500/60" />
       </div>
       <div className="grid grid-cols-4 gap-2 sm:gap-3 w-full max-w-[360px] sm:max-w-none sm:w-auto">
         {units.map((u) => (
           <div
             key={u.label}
-            className="min-w-0 sm:min-w-[80px] px-2 py-2 sm:px-3.5 sm:py-2.5 rounded-lg bg-[#081433]/88 border border-[#C9A961]/40 shadow-md"
+            className="min-w-0 sm:min-w-[80px] px-2 py-2 sm:px-3.5 sm:py-2.5 rounded-lg bg-navy-900/88 border border-gold-500/40 shadow-md"
           >
             <div
               suppressHydrationWarning
@@ -109,7 +109,7 @@ export default function SummitCountdown({
             >
               {u.value}
             </div>
-            <div className="text-[9px] sm:text-[10px] font-semibold tracking-[0.14em] sm:tracking-[0.18em] uppercase text-[#E6C87A]/85 mt-1">
+            <div className="text-[9px] sm:text-[10px] font-semibold tracking-[0.14em] sm:tracking-[0.18em] uppercase text-gold-300/85 mt-1">
               {u.label}
             </div>
           </div>

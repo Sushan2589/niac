@@ -242,7 +242,7 @@ export default function FeeCalculatorPage() {
       <section className="max-w-[1200px] mx-auto px-4 sm:px-8 py-12 sm:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left: Inputs */}
-          <div className="lg:col-span-7 bg-white border border-slate-200 border-t-[3px] border-t-[#C9A961] p-6 sm:p-10 animate-fade-in-up animate-delay-100">
+          <div className="lg:col-span-7 bg-white border border-slate-200 border-t-[3px] border-t-gold-500 p-6 sm:p-10 animate-fade-in-up animate-delay-100">
             <form className="space-y-12" onSubmit={handleSubmit}>
               {/* Step 1: Contract Type */}
               <div>
@@ -260,7 +260,7 @@ export default function FeeCalculatorPage() {
                         onChange={() => setContractType(ct.value)}
                         className="hidden peer"
                       />
-                      <div className="px-6 py-3 border border-outline-variant peer-checked:bg-[#0F1B4B] peer-checked:text-white peer-checked:border-primary-container transition-all group-hover:border-primary">
+                      <div className="px-6 py-3 border border-outline-variant peer-checked:bg-navy-900 peer-checked:text-white peer-checked:border-primary-container transition-all group-hover:border-primary">
                         <span className="text-[11px] font-semibold tracking-[0.1em] uppercase">
                           {ct.label}
                         </span>
@@ -312,7 +312,7 @@ export default function FeeCalculatorPage() {
                         onChange={() => setArbitrators(opt.value)}
                         className="hidden peer"
                       />
-                      <div className="w-full py-4 text-center border border-outline-variant peer-checked:bg-[#0F1B4B] peer-checked:text-on-primary transition-all">
+                      <div className="w-full py-4 text-center border border-outline-variant peer-checked:bg-navy-900 peer-checked:text-on-primary transition-all">
                         <span className="text-[11px] font-semibold tracking-[0.1em] uppercase">
                           {opt.label}
                         </span>
@@ -342,7 +342,7 @@ export default function FeeCalculatorPage() {
 
           {/* Right: Results */}
           <div className="lg:col-span-5 space-y-8">
-            <div className="bg-[#081433] text-white p-6 sm:p-10 border-t-[3px] border-t-[#C9A961] animate-fade-in-up animate-delay-200">
+            <div className="bg-navy-900 text-white p-6 sm:p-10 border-t-[3px] border-t-gold-500 animate-fade-in-up animate-delay-200">
               <h3 className="text-[11px] font-semibold tracking-[0.1em] uppercase mb-8 opacity-70">
                 Total Estimate
               </h3>
@@ -425,7 +425,7 @@ export default function FeeCalculatorPage() {
       <section className="max-w-[1200px] mx-auto px-4 sm:px-8 pb-20 border-t border-slate-200 pt-14 sm:pt-16">
         <div className="grid md:grid-cols-2 gap-10 lg:gap-12 items-center animate-fade-in-up animate-delay-300">
           <div>
-            <h3 className="font-serif text-3xl sm:text-4xl text-[#0B1D48] mb-5">
+            <h3 className="font-serif text-3xl sm:text-4xl text-navy-800 mb-5">
               Official Rules &amp; Regulations
             </h3>
             <p className="text-base leading-relaxed text-slate-600 mb-8">
@@ -441,10 +441,10 @@ export default function FeeCalculatorPage() {
                 rel="noopener noreferrer"
                 className="flex items-center gap-4 group"
               >
-                <span className="p-3 bg-[#081433] text-[#C9A961]">
+                <span className="p-3 bg-navy-900 text-gold-500">
                   <FileText className="w-5 h-5" />
                 </span>
-                <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#0B1D48] border-b border-transparent group-hover:border-[#C9A961] transition-all">
+                <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-navy-800 border-b border-transparent group-hover:border-gold-500 transition-all">
                   Download NIAC Arbitration Rules (English PDF)
                 </span>
               </a>
@@ -454,10 +454,10 @@ export default function FeeCalculatorPage() {
                 rel="noopener noreferrer"
                 className="flex items-center gap-4 group"
               >
-                <span className="p-3 bg-[#081433] text-[#C9A961]">
+                <span className="p-3 bg-navy-900 text-gold-500">
                   <Wallet className="w-5 h-5" />
                 </span>
-                <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#0B1D48] border-b border-transparent group-hover:border-[#C9A961] transition-all">
+                <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-navy-800 border-b border-transparent group-hover:border-gold-500 transition-all">
                   Download NIAC Arbitration Rules (Nepali PDF)
                 </span>
               </a>

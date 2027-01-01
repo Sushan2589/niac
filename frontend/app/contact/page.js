@@ -21,13 +21,13 @@ export default function ContactPage() {
 
       {/* Contact Us */}
       <section className="max-w-[1200px] mx-auto px-4 sm:px-8 py-12 sm:py-16">
-        <h2 className="relative text-[#0B1D48] inline-block after:content-[''] mb-8 after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-1.5 after:bg-[#C9A961] after:rounded-full">
+        <h2 className="relative text-navy-800 inline-block after:content-[''] mb-8 after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-1.5 after:bg-gold-500 after:rounded-full">
           Kathmandu Secretariat
         </h2>
         {/* Tab: Kathmandu Office */}
         <div>
-          <div className="flex border-b border-slate-200 bg-[#F6F7FA] mb-8">
-            <span className="px-6 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-white border-b-2 border-[#C9A961] bg-[#081433]">
+          <div className="flex border-b border-slate-200 bg-mist mb-8">
+            <span className="px-6 py-3.5 text-[12px] font-bold uppercase tracking-[0.12em] text-white border-b-2 border-gold-500 bg-navy-900">
               Kathmandu Office
             </span>
           </div>
@@ -62,38 +62,38 @@ export default function ContactPage() {
             </div>
 
             {/* Contact Details */}
-            <div className="relative p-8 sm:p-10 text-white flex flex-col justify-center bg-[#081433] border-t-[3px] border-t-[#C9A961]">
+            <div className="relative p-8 sm:p-10 text-white flex flex-col justify-center bg-navy-900 border-t-[3px] border-t-gold-500">
               <div className="relative z-10">
                 <h4 className="font-serif font-semibold text-xl text-white mb-6">Contact Details</h4>
                 <ul className="space-y-5">
                   <li className="flex gap-3">
-                    <span className="mt-0.5 shrink-0 text-[#C9A961]">
+                    <span className="mt-0.5 shrink-0 text-gold-500">
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                     </span>
                     <span className="text-sm text-white/90 leading-relaxed">House no. 163, Pragati Marg, Hanumansthan, Anamnagar, Kathmandu-29</span>
                   </li>
                   <li className="flex gap-3">
-                    <span className="mt-0.5 shrink-0 text-[#C9A961]">
+                    <span className="mt-0.5 shrink-0 text-gold-500">
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
                     </span>
-                    <a href="tel:+977015705609" className="text-sm text-white/90 hover:text-[#F2D58B] transition-colors">+977 01 5705609</a>
+                    <a href="tel:+977015705609" className="text-sm text-white/90 hover:text-gold-300 transition-colors">+977 01 5705609</a>
                   </li>
                   <li className="flex gap-3">
-                    <span className="mt-0.5 shrink-0 text-[#C9A961]">
+                    <span className="mt-0.5 shrink-0 text-gold-500">
                       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
                     </span>
                     <div className="text-sm text-white/90">
-                      <a href="mailto:niacadrweek@gmail.com" className="hover:text-[#F2D58B] hover:underline block">niacadrweek@gmail.com</a>
-                      <a href="mailto:adrcenter@niac.asia" className="hover:text-[#F2D58B] hover:underline">adrcenter@niac.asia</a>
+                      <a href="mailto:niacadrweek@gmail.com" className="hover:text-gold-300 hover:underline block">niacadrweek@gmail.com</a>
+                      <a href="mailto:adrcenter@niac.asia" className="hover:text-gold-300 hover:underline">adrcenter@niac.asia</a>
                     </div>
                   </li>
                 </ul>
                 {/* Social */}
                 <div className="flex gap-3 mt-8 pt-6 border-t border-white/15">
-                  <a href="https://www.facebook.com/niac.asia" target="_blank" rel="noopener noreferrer" aria-label="NIAC on Facebook" className="w-8 h-8 flex items-center justify-center border border-white/30 rounded-full hover:bg-[#C9A961] hover:border-[#C9A961] hover:text-[#081433] transition-all">
+                  <a href="https://www.facebook.com/niac.asia" target="_blank" rel="noopener noreferrer" aria-label="NIAC on Facebook" className="w-8 h-8 flex items-center justify-center border border-white/30 rounded-full hover:bg-gold-500 hover:border-gold-500 hover:text-navy-900 transition-all">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
                   </a>
-                  <a href="https://www.linkedin.com/company/nepal-international-adr-center" target="_blank" rel="noopener noreferrer" aria-label="NIAC on LinkedIn" className="w-8 h-8 flex items-center justify-center border border-white/30 rounded-full hover:bg-[#C9A961] hover:border-[#C9A961] hover:text-[#081433] transition-all">
+                  <a href="https://www.linkedin.com/company/nepal-international-adr-center" target="_blank" rel="noopener noreferrer" aria-label="NIAC on LinkedIn" className="w-8 h-8 flex items-center justify-center border border-white/30 rounded-full hover:bg-gold-500 hover:border-gold-500 hover:text-navy-900 transition-all">
                     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
                   </a>
                 </div>
@@ -105,7 +105,7 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             {/* Feedback Form */}
             <div className="lg:col-span-8">
-              <h2 className="relative text-[#0B1D48] inline-block after:content-[''] mb-8 after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-1.5 after:bg-[#C9A961] after:rounded-full">
+              <h2 className="relative text-navy-800 inline-block after:content-[''] mb-8 after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-1.5 after:bg-gold-500 after:rounded-full">
                 Feedback Form
               </h2>
               <ContactForm />
@@ -113,10 +113,10 @@ export default function ContactPage() {
 
             {/* Your Contact */}
             <div className="lg:col-span-4">
-              <h4 className="font-serif font-semibold text-xl text-[#0B1D48] mb-6">Your Secretariat Contacts</h4>
+              <h4 className="font-serif font-semibold text-xl text-navy-800 mb-6">Your Secretariat Contacts</h4>
               <div className="space-y-6">
                 {staff.map((person) => (
-                  <div key={person.name} className="flex gap-4 p-4 border border-slate-200 bg-[#FAFBFD]">
+                  <div key={person.name} className="flex gap-4 p-4 border border-slate-200 bg-mist">
                     <div className="w-[88px] h-[88px] shrink-0 overflow-hidden bg-slate-100 border border-slate-200">
                       <img
                         src={person.image}
@@ -129,9 +129,9 @@ export default function ContactPage() {
                       />
                     </div>
                     <div className="min-w-0">
-                      <h5 className="font-semibold text-sm text-[#0B1D48]">{person.name}</h5>
-                      <p className="text-[11px] font-semibold tracking-[0.06em] uppercase text-[#9F8320] mb-2">{person.title}</p>
-                      <a href={`mailto:${person.email}`} className="text-[13px] text-slate-600 hover:text-[#0B1D48] hover:underline break-all">
+                      <h5 className="font-semibold text-sm text-navy-800">{person.name}</h5>
+                      <p className="text-[11px] font-semibold tracking-[0.06em] uppercase text-gold-700 mb-2">{person.title}</p>
+                      <a href={`mailto:${person.email}`} className="text-[13px] text-slate-600 hover:text-navy-800 hover:underline break-all">
                         {person.email}
                       </a>
                     </div>
@@ -144,7 +144,7 @@ export default function ContactPage() {
       </section>
 
       {/* Bottom CTA */}
-      <section className="bg-[#081433] border-t border-[#C9A961]/30">
+      <section className="bg-navy-900 border-t border-gold-500/30">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div>
             <p className="font-serif text-xl sm:text-2xl font-semibold text-white">
@@ -156,7 +156,7 @@ export default function ContactPage() {
           </div>
           <Link
             href="/appointments"
-            className="inline-flex items-center gap-2 bg-[#C9A961] text-[#081433] px-7 py-3.5 text-[12px] font-bold tracking-[0.12em] uppercase hover:bg-[#F2D58B] transition-colors shrink-0"
+            className="inline-flex items-center gap-2 bg-gold-500 text-navy-900 px-7 py-3.5 text-[12px] font-bold tracking-[0.12em] uppercase hover:bg-gold-300 transition-colors shrink-0"
           >
             Book Consultation
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14"/><path d="M12 5l7 7-7 7"/></svg>
@@ -231,7 +231,7 @@ function ContactForm() {
             onChange={handleChange}
             required
             placeholder="First name *"
-            className="w-full border border-gray-300 px-4 py-3 text-sm text-[#555] placeholder:text-[#999] focus:outline-none focus:border-primary transition-colors"
+            className="w-full border border-slate-300 px-4 py-3 text-sm text-slate-700 placeholder:text-slate-500 focus:outline-none focus:border-primary transition-colors"
           />
           <input
             name="email"
@@ -240,7 +240,7 @@ function ContactForm() {
             onChange={handleChange}
             required
             placeholder="E-mail *"
-            className="w-full border border-gray-300 px-4 py-3 text-sm text-[#555] placeholder:text-[#999] focus:outline-none focus:border-primary transition-colors"
+            className="w-full border border-slate-300 px-4 py-3 text-sm text-slate-700 placeholder:text-slate-500 focus:outline-none focus:border-primary transition-colors"
           />
           <input
             name="phone"
@@ -249,7 +249,7 @@ function ContactForm() {
             onChange={handleChange}
             required
             placeholder="Phone *"
-            className="w-full border border-gray-300 px-4 py-3 text-sm text-[#555] placeholder:text-[#999] focus:outline-none focus:border-primary transition-colors"
+            className="w-full border border-slate-300 px-4 py-3 text-sm text-slate-700 placeholder:text-slate-500 focus:outline-none focus:border-primary transition-colors"
           />
         </div>
         <div className="space-y-5">
@@ -260,7 +260,7 @@ function ContactForm() {
             required
             placeholder="Your Message *"
             rows="6"
-            className="w-full border border-gray-300 px-4 py-3 text-sm text-[#555] placeholder:text-[#999] focus:outline-none focus:border-primary transition-colors resize-none"
+            className="w-full border border-slate-300 px-4 py-3 text-sm text-slate-700 placeholder:text-slate-500 focus:outline-none focus:border-primary transition-colors resize-none"
           />
           <button
             type="submit"

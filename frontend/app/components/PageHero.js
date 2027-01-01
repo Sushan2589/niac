@@ -17,7 +17,7 @@ export default function PageHero({
   const isCentered = align === "center";
 
   return (
-    <section className="relative overflow-hidden bg-[#081433] pt-32 sm:pt-36 pb-12 sm:pb-16 border-b border-[#C9A961]/25">
+    <section className="relative overflow-hidden bg-navy-900 pt-32 sm:pt-36 pb-12 sm:pb-16 border-b border-gold-500/25">
       {/* Subtle architectural gradient wash (pure CSS, zero blur filters) */}
       <div
         className="pointer-events-none absolute inset-0"
@@ -26,7 +26,7 @@ export default function PageHero({
             "radial-gradient(ellipse 70% 80% at 88% 0%, rgba(201,169,97,0.14), transparent 65%), linear-gradient(180deg, rgba(11,29,72,0.5) 0%, rgba(8,20,51,1) 100%)",
         }}
       />
-      <div className="pointer-events-none absolute top-0 right-0 h-[3px] w-1/3 bg-[#C9A961]" />
+      <div className="pointer-events-none absolute top-0 right-0 h-[3px] w-1/3 bg-gold-500" />
 
       <div
         className={`relative z-10 max-w-[1200px] mx-auto px-4 sm:px-8 ${
@@ -50,12 +50,12 @@ export default function PageHero({
                   {crumb.href && !isLast ? (
                     <Link
                       href={crumb.href}
-                      className="text-white/75 hover:text-[#F2D58B] transition-colors"
+                      className="text-white/75 hover:text-gold-300 transition-colors"
                     >
                       {crumb.label}
                     </Link>
                   ) : (
-                    <span className="text-[#F2D58B] truncate max-w-[260px] sm:max-w-[420px]">
+                    <span className="text-gold-300 truncate max-w-[260px] sm:max-w-[420px]">
                       {crumb.label}
                     </span>
                   )}
@@ -67,13 +67,13 @@ export default function PageHero({
 
         {eyebrow && (
           <div
-            className={`inline-flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.22em] uppercase text-[#C9A961] mb-3 ${
+            className={`inline-flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.22em] uppercase text-gold-300 mb-3 ${
               isCentered ? "justify-center" : ""
             }`}
           >
-            <span className="h-px w-6 bg-[#C9A961]" />
+            <span className="h-px w-6 bg-gold-500" />
             <span>{eyebrow}</span>
-            {isCentered && <span className="h-px w-6 bg-[#C9A961]" />}
+            {isCentered && <span className="h-px w-6 bg-gold-500" />}
           </div>
         )}
 

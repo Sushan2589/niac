@@ -101,19 +101,19 @@ export default function PhotoGallery({
   const activePhoto = lightboxIndex !== null ? filtered[lightboxIndex] : null;
 
   return (
-    <section className="section-auto py-16 sm:py-24 bg-[#F6F7FA] border-t border-slate-200/70">
+    <section className="section-auto py-16 sm:py-24 bg-mist border-t border-slate-200/70">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         {showHeader && (
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
             <div>
-              <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[#9F8320] mb-2.5">
-                <span className="h-px w-6 bg-[#C9A961]" />
+              <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-gold-700 mb-2.5">
+                <span className="h-px w-6 bg-gold-500" />
                 Archives &amp; Moments
               </div>
-              <h2 className="font-serif text-3xl sm:text-4xl md:text-[42px] text-[#0B1D48] font-bold leading-tight">
+              <h2 className="font-serif text-3xl sm:text-4xl md:text-[42px] text-navy-800 font-bold leading-tight">
                 NIAC Photo Gallery
               </h2>
-              <p className="text-slate-500 text-sm sm:text-base mt-2 max-w-2xl">
+              <p className="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
                 Highlights from Nepal ADR Week, regional institutional
                 gatherings, and the Kathmandu venue welcoming delegates in 2027.
               </p>
@@ -122,7 +122,7 @@ export default function PhotoGallery({
             {showViewAllLink && (
               <Link
                 href="/gallery"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-[#0B1D48]/20 bg-white hover:bg-[#0B1D48] hover:text-white text-[#0B1D48] text-xs font-bold uppercase tracking-[0.14em] transition-all shrink-0 self-start md:self-auto"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md border border-navy-800/20 bg-white hover:bg-navy-800 hover:text-white text-navy-800 text-xs font-bold uppercase tracking-[0.14em] transition-all shrink-0 self-start md:self-auto"
               >
                 <Images className="w-4 h-4" />
                 Full Gallery ({photos.length})
@@ -150,16 +150,16 @@ export default function PhotoGallery({
                 }}
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs font-semibold tracking-wide whitespace-nowrap transition-all border ${
                   isActive
-                    ? "bg-[#0B1D48] text-white border-[#0B1D48] shadow-sm"
-                    : "bg-white text-slate-600 border-slate-200 hover:border-[#C9A961] hover:text-[#0B1D48]"
+                    ? "bg-navy-800 text-white border-navy-800 shadow-sm"
+                    : "bg-white text-slate-600 border-slate-200 hover:border-gold-500 hover:text-navy-800"
                 }`}
               >
                 <span>{cat}</span>
                 <span
                   className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${
                     isActive
-                      ? "bg-[#C9A961]/25 text-[#F2D58B]"
-                      : "bg-slate-100 text-slate-500"
+                      ? "bg-gold-500/25 text-gold-300"
+                      : "bg-slate-100 text-slate-600"
                   }`}
                 >
                   {count}
@@ -178,7 +178,7 @@ export default function PhotoGallery({
                 key={photo.id}
                 type="button"
                 onClick={() => setLightboxIndex(index)}
-                className={`group relative overflow-hidden rounded-xl bg-[#081433] border border-slate-200/80 shadow-sm hover:shadow-[0_18px_40px_rgba(8,20,51,0.16)] hover:border-[#C9A961]/60 transition-all duration-300 text-left focus:outline-none ${
+                className={`group relative overflow-hidden rounded-xl bg-navy-900 border border-slate-200/80 shadow-sm hover:shadow-[0_18px_40px_rgba(8,20,51,0.16)] hover:border-gold-500/60 transition-all duration-300 text-left focus:outline-none ${
                   isHeroTile
                     ? "sm:col-span-2 sm:row-span-2 aspect-[16/11] sm:aspect-auto sm:min-h-[380px]"
                     : "aspect-[4/3]"
@@ -207,10 +207,10 @@ export default function PhotoGallery({
 
                 {/* Top Category Tag & Zoom Indicator */}
                 <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-                  <span className="px-2.5 py-1 rounded bg-[#081433]/90 border border-white/15 text-[10px] font-semibold uppercase tracking-wider text-[#F2D58B]">
+                  <span className="px-2.5 py-1 rounded bg-navy-900/90 border border-white/15 text-[10px] font-semibold uppercase tracking-wider text-gold-300">
                     {photo.category}
                   </span>
-                  <span className="w-8 h-8 rounded-full bg-[#081433]/85 border border-white/20 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity">
+                  <span className="w-8 h-8 rounded-full bg-navy-900/85 border border-white/20 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-opacity">
                     <Maximize2 className="w-3.5 h-3.5" />
                   </span>
                 </div>
@@ -234,7 +234,7 @@ export default function PhotoGallery({
           <div className="text-center mt-10">
             <Link
               href="/gallery"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-[#0B1D48] hover:bg-[#132C6B] text-white text-xs font-bold uppercase tracking-[0.15em] shadow-sm transition-all"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-md bg-navy-800 hover:bg-navy-700 text-white text-xs font-bold uppercase tracking-[0.15em] shadow-sm transition-all"
             >
               Browse All {filtered.length} Photos in Gallery
               <ArrowRight className="w-4 h-4" />
@@ -246,7 +246,7 @@ export default function PhotoGallery({
       {/* Full-Screen Lightbox */}
       {activePhoto && (
         <div
-          className="fixed inset-0 z-[100] bg-[#050C20]/96 flex flex-col justify-between p-4 sm:p-6"
+          className="fixed inset-0 z-[100] bg-navy-950/96 flex flex-col justify-between p-4 sm:p-6"
           onClick={closeLightbox}
           role="dialog"
           aria-modal="true"
@@ -258,7 +258,7 @@ export default function PhotoGallery({
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center gap-3">
-              <span className="text-xs font-bold uppercase tracking-[0.18em] text-[#F2D58B]">
+              <span className="text-xs font-bold uppercase tracking-[0.18em] text-gold-300">
                 {activePhoto.category}
               </span>
               <span className="text-xs text-slate-400">
@@ -284,7 +284,7 @@ export default function PhotoGallery({
               type="button"
               onClick={showPrev}
               aria-label="Previous photo"
-              className="absolute left-0 sm:left-2 z-10 w-11 h-11 rounded-full bg-[#081433]/80 border border-white/20 hover:bg-[#C9A961] hover:border-[#C9A961] text-white flex items-center justify-center transition-colors"
+              className="absolute left-0 sm:left-2 z-10 w-11 h-11 rounded-full bg-navy-900/80 border border-white/20 hover:bg-gold-500 hover:border-gold-500 text-white hover:text-navy-900 flex items-center justify-center transition-colors"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -299,7 +299,7 @@ export default function PhotoGallery({
               type="button"
               onClick={showNext}
               aria-label="Next photo"
-              className="absolute right-0 sm:right-2 z-10 w-11 h-11 rounded-full bg-[#081433]/80 border border-white/20 hover:bg-[#C9A961] hover:border-[#C9A961] text-white flex items-center justify-center transition-colors"
+              className="absolute right-0 sm:right-2 z-10 w-11 h-11 rounded-full bg-navy-900/80 border border-white/20 hover:bg-gold-500 hover:border-gold-500 text-white hover:text-navy-900 flex items-center justify-center transition-colors"
             >
               <ChevronRight className="w-5 h-5" />
             </button>

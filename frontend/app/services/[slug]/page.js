@@ -119,7 +119,7 @@ export default async function ServiceDetail({ params }) {
               </div>
             )}
 
-            <h2 className="relative text-[#0B1D48] inline-block after:content-[''] mb-8 after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-1.5 after:bg-[#C9A961] after:rounded-full">
+            <h2 className="relative text-navy-800 inline-block after:content-[''] mb-8 after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-1.5 after:bg-gold-500 after:rounded-full">
               {area.name}
             </h2>
             <div className="service-content text-slate-700 leading-relaxed space-y-4">
@@ -140,16 +140,16 @@ export default async function ServiceDetail({ params }) {
                   href="/pdfs/NIAC-Arbitration-Rules-2077-English-PDF.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-4 w-full bg-[#081433] text-white px-6 py-5 text-[12px] font-semibold tracking-[0.08em] uppercase hover:bg-[#0B1D48] transition-all border-t-2 border-t-[#C9A961]"
+                  className="flex items-center gap-4 w-full bg-navy-900 text-white px-6 py-5 text-[12px] font-semibold tracking-[0.08em] uppercase hover:bg-navy-800 transition-all border-t-2 border-t-gold-500"
                 >
-                  <FileText className="w-5 h-5 text-[#C9A961] shrink-0" />
+                  <FileText className="w-5 h-5 text-gold-500 shrink-0" />
                   <span>NIAC Arbitration Rules (PDF)</span>
                 </a>
               </div>
 
               {/* How can we help you? */}
-              <div className="bg-[#FAFBFD] border border-slate-200 border-t-2 border-t-[#C9A961] p-7">
-                <h3 className="font-serif text-lg font-semibold text-[#0B1D48] mb-3">
+              <div className="bg-mist border border-slate-200 border-t-2 border-t-gold-500 p-7">
+                <h3 className="font-serif text-lg font-semibold text-navy-800 mb-3">
                   How can we help you?
                 </h3>
                 <p className="text-sm text-slate-600 leading-relaxed mb-6">
@@ -157,9 +157,9 @@ export default async function ServiceDetail({ params }) {
                 </p>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 bg-[#081433] text-white px-5 py-3 text-[11px] font-semibold tracking-[0.12em] uppercase hover:bg-[#0B1D48] transition-all"
+                  className="inline-flex items-center gap-2 bg-navy-900 text-white px-5 py-3 text-[11px] font-semibold tracking-[0.12em] uppercase hover:bg-navy-800 transition-all"
                 >
-                  <Phone className="w-4 h-4 text-[#C9A961]" />
+                  <Phone className="w-4 h-4 text-gold-500" />
                   Contact Secretariat
                 </Link>
               </div>
@@ -172,7 +172,7 @@ export default async function ServiceDetail({ params }) {
       </section>
 
       {/* Bottom CTA */}
-      <section className="bg-[#081433] border-t border-[#C9A961]/30">
+      <section className="bg-navy-900 border-t border-gold-500/30">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-8 py-10">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
             <div>
@@ -185,7 +185,7 @@ export default async function ServiceDetail({ params }) {
             </div>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 bg-[#C9A961] text-[#081433] px-7 py-3.5 text-[12px] font-bold tracking-[0.12em] uppercase hover:bg-[#F2D58B] transition-all shrink-0"
+              className="inline-flex items-center gap-2 bg-gold-500 text-navy-900 px-7 py-3.5 text-[12px] font-bold tracking-[0.12em] uppercase hover:bg-gold-300 transition-all shrink-0"
             >
               Contact Secretariat <ChevronRight className="w-4 h-4" />
             </Link>

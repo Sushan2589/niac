@@ -30,7 +30,7 @@ function EventCard({ event, index }) {
 
   return (
     <article
-      className="reveal group bg-white border border-stone-200 rounded-xl overflow-hidden hover:shadow-lg hover:shadow-[#9F8320]/5 transition-all duration-500 hover:-translate-y-1"
+      className="reveal group bg-white border border-slate-200 rounded-xl overflow-hidden hover:shadow-lg hover:shadow-gold-500/5 transition-all duration-500 hover:-translate-y-1"
       style={{ transitionDelay: `${index * 100}ms` }}
     >
       <Link href={`/events/${event.slug}`} className="block">
@@ -50,7 +50,7 @@ function EventCard({ event, index }) {
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
           <div className="absolute top-4 left-4">
-            <span className="inline-block text-xs tracking-wider uppercase bg-[#9F8320]/90 text-white px-3 py-1.5 rounded-full font-medium">
+            <span className="inline-block text-xs tracking-wider uppercase bg-navy-800 text-white px-3 py-1.5 rounded-full font-medium">
               {isUpcoming ? "Upcoming" : "Past"}
             </span>
           </div>
@@ -59,26 +59,26 @@ function EventCard({ event, index }) {
 
       <div className="p-6">
         {formattedDate && (
-          <div className="flex items-center gap-1.5 text-xs text-stone-400 mb-3">
+          <div className="flex items-center gap-1.5 text-xs text-slate-500 mb-3">
             <Calendar className="w-3.5 h-3.5" />
             <span>{formattedDate}</span>
           </div>
         )}
 
         <Link href={`/events/${event.slug}`}>
-          <h3 className="font-serif text-lg text-[#1e3a8a] font-semibold mb-2 leading-snug group-hover:text-[#9F8320] transition-colors">
+          <h3 className="font-serif text-lg text-navy-800 font-semibold mb-2 leading-snug group-hover:text-gold-700 transition-colors">
             {event.title}
           </h3>
         </Link>
 
         {event.ticket_price ? (
           <div className="flex items-center gap-3 mt-3 mb-4">
-            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-stone-700">
-              <Ticket className="w-4 h-4 text-[#9F8320]" />
+            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-slate-700">
+              <Ticket className="w-4 h-4 text-gold-700" />
               ${event.ticket_price.toLocaleString()}
             </span>
             {event.early_bird_price && (
-              <span className="text-xs text-stone-400 line-through">
+              <span className="text-xs text-slate-500 line-through">
                 ${event.early_bird_price.toLocaleString()}
               </span>
             )}
@@ -90,7 +90,7 @@ function EventCard({ event, index }) {
         <div className="flex items-center gap-3 pt-4">
           <Link
             href={`/events/${event.slug}`}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#9F8320] hover:underline underline-offset-4 transition-all"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold-700 hover:underline underline-offset-4 transition-all"
           >
             View Details
             <ChevronRight className="w-3.5 h-3.5" />
@@ -100,7 +100,7 @@ function EventCard({ event, index }) {
               href="https://register.niac.org.np/"
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-auto inline-flex items-center gap-1.5 text-sm font-semibold bg-[#9F8320]/10 hover:bg-[#9F8320]/20 text-[#9F8320] px-4 py-2 rounded-lg transition-all"
+              className="ml-auto inline-flex items-center gap-1.5 text-sm font-semibold bg-gold-500/10 hover:bg-gold-500/20 text-gold-700 px-4 py-2 rounded-lg transition-all"
             >
               Register
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -108,7 +108,7 @@ function EventCard({ event, index }) {
           ) : (
             <Link
               href={`/events/${event.slug}/register`}
-              className="ml-auto inline-flex items-center gap-1.5 text-sm font-semibold bg-[#9F8320]/10 hover:bg-[#9F8320]/20 text-[#9F8320] px-4 py-2 rounded-lg transition-all"
+              className="ml-auto inline-flex items-center gap-1.5 text-sm font-semibold bg-gold-500/10 hover:bg-gold-500/20 text-gold-700 px-4 py-2 rounded-lg transition-all"
             >
               Register
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -154,11 +154,11 @@ export default function EventsPage() {
         <div className="max-w-[1200px] mx-auto px-4 sm:px-8">
           {loading ? (
             <div className="flex items-center justify-center py-32">
-              <Loader2 className="w-8 h-8 text-[#9F8320] animate-spin" />
+              <Loader2 className="w-8 h-8 text-gold-700 animate-spin" />
             </div>
           ) : events.length === 0 ? (
             <div className="text-center py-32">
-              <p className="text-stone-400 text-lg">No events found.</p>
+              <p className="text-slate-500 text-lg">No events found.</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

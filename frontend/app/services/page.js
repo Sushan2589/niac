@@ -47,8 +47,8 @@ export default async function ServicesPage() {
       <section className="max-w-[1200px] mx-auto px-4 sm:px-8 py-14 sm:py-20">
         {services.length === 0 ? (
           <div className="text-center py-16 border border-slate-200 bg-slate-50/60">
-            <Scale className="w-10 h-10 text-[#C9A961] mx-auto mb-3" />
-            <h2 className="font-serif text-2xl text-[#0B1D48] mb-2">
+            <Scale className="w-10 h-10 text-gold-500 mx-auto mb-3" />
+            <h2 className="font-serif text-2xl text-navy-800 mb-2">
               Services Updating
             </h2>
             <p className="text-slate-600 text-sm max-w-md mx-auto">
@@ -56,7 +56,7 @@ export default async function ServicesPage() {
             </p>
             <Link
               href="/contact"
-              className="mt-6 inline-flex items-center gap-2 bg-[#081433] text-white px-6 py-3 text-xs font-semibold uppercase tracking-wider hover:bg-[#0B1D48] transition-colors"
+              className="mt-6 inline-flex items-center gap-2 bg-navy-900 text-white px-6 py-3 text-xs font-semibold uppercase tracking-wider hover:bg-navy-800 transition-colors"
             >
               Contact Secretariat <ArrowRight className="w-4 h-4" />
             </Link>
@@ -75,10 +75,10 @@ export default async function ServicesPage() {
                 <Link
                   key={service.id || service.slug}
                   href={`/services/${service.slug}`}
-                  className="group flex flex-col justify-between bg-white border border-slate-200 border-t-2 border-t-[#C9A961] p-6 sm:p-7 hover:shadow-lg hover:border-[#0B1D48]/30 transition-all"
+                  className="group flex flex-col justify-between bg-white border border-slate-200 border-t-2 border-t-gold-500 p-6 sm:p-7 hover:shadow-lg hover:border-navy-800/30 transition-all"
                 >
                   <div>
-                    <h2 className="font-serif text-xl sm:text-2xl font-semibold text-[#0B1D48] group-hover:text-[#9F8320] transition-colors mb-3">
+                    <h2 className="font-serif text-xl sm:text-2xl font-semibold text-navy-800 group-hover:text-gold-700 transition-colors mb-3">
                       {service.name}
                     </h2>
                     {excerpt && (
@@ -88,7 +88,7 @@ export default async function ServicesPage() {
                       </p>
                     )}
                   </div>
-                  <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#9F8320]">
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-gold-700">
                     Explore Service
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                   </span>

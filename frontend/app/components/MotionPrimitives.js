@@ -47,7 +47,7 @@ export function ScrollProgressBar() {
     >
       <div
         ref={barRef}
-        className="h-full w-full origin-left bg-gradient-to-r from-[#C9A961] via-[#F2D58B] to-[#B08A2E]"
+        className="h-full w-full origin-left bg-gradient-to-r from-gold-500 via-gold-300 to-gold-500"
         style={{ transform: "scaleX(0)" }}
       />
     </div>
@@ -211,7 +211,7 @@ export function AnimatedCounter({
 
   return (
     <div ref={ref} className="text-center">
-      <div className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-[#F2D58B] tracking-tight tabular-nums leading-none">
+      <div className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-gold-300 tracking-tight tabular-nums leading-none">
         {display}
         {suffix}
       </div>

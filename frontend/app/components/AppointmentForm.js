@@ -210,14 +210,14 @@ export default function AppointmentForm() {
   };
 
   return (
-    <main className="bg-amber-50">
+    <main className="bg-mist">
       {/* Hero Section - Compact */}
-      <section className="bg-amber-50 relative overflow-hidden py-12 md:py-16">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-amber-100 rounded-full mix-blend-multiply filter blur-3xl opacity-10 -mr-48 -mt-48"></div>
+      <section className="bg-mist relative overflow-hidden py-12 md:py-16">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-gold-50 rounded-full mix-blend-multiply filter blur-3xl opacity-10 -mr-48 -mt-48"></div>
         
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-          <span className="text-xs font-semibold text-amber-700 tracking-widest uppercase">Schedule Your Consultation</span>
-          <h1 className="text-4xl md:text-5xl font-serif font-bold text-slate-900 mt-3 mb-4">
+          <span className="text-xs font-semibold text-gold-700 tracking-widest uppercase">Schedule Your Consultation</span>
+          <h1 className="text-4xl md:text-5xl font-serif font-bold text-navy-800 mt-3 mb-4">
             Book an Appointment
           </h1>
           <p className="text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
@@ -251,8 +251,8 @@ export default function AppointmentForm() {
             {/* Personal Information Section */}
             <div>
               <div className="mb-6">
-                <h2 className="text-xl font-serif font-bold text-slate-900 mb-2">Your Information</h2>
-                <div className="w-12 h-1 bg-gradient-to-r from-amber-700 to-amber-500 rounded"></div>
+                <h2 className="text-xl font-serif font-bold text-navy-800 mb-2">Your Information</h2>
+                <div className="w-12 h-1 bg-gradient-to-r from-gold-500 to-gold-300 rounded"></div>
               </div>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -266,7 +266,7 @@ export default function AppointmentForm() {
                     onChange={handleInputChange}
                     placeholder="John Doe"
                     required
-                    className="px-4 py-3 border border-slate-200 rounded-lg text-slate-900 font-inherit transition-all bg-slate-50 focus:outline-none focus:border-amber-600 focus:bg-white focus:ring-2 focus:ring-amber-600/30 placeholder:text-slate-400"
+                    className="px-4 py-3 border border-slate-200 rounded-lg text-navy-800 font-inherit transition-all bg-slate-50 focus:outline-none focus:border-gold-500 focus:bg-white focus:ring-2 focus:ring-gold-500/30 placeholder:text-slate-400"
                   />
                 </div>
 
@@ -280,7 +280,7 @@ export default function AppointmentForm() {
                     onChange={handleInputChange}
                     placeholder="john@example.com"
                     required
-                    className="px-4 py-3 border border-slate-200 rounded-lg text-slate-900 font-inherit transition-all bg-slate-50 focus:outline-none focus:border-amber-600 focus:bg-white focus:ring-2 focus:ring-amber-600/30 placeholder:text-slate-400"
+                    className="px-4 py-3 border border-slate-200 rounded-lg text-navy-800 font-inherit transition-all bg-slate-50 focus:outline-none focus:border-gold-500 focus:bg-white focus:ring-2 focus:ring-gold-500/30 placeholder:text-slate-400"
                   />
                 </div>
               </div>
@@ -295,7 +295,7 @@ export default function AppointmentForm() {
                   onChange={handleInputChange}
                   placeholder="+977 123-4567"
                   required
-                  className="px-4 py-3 border border-slate-200 rounded-lg text-slate-900 font-inherit transition-all bg-slate-50 focus:outline-none focus:border-amber-600 focus:bg-white focus:ring-2 focus:ring-amber-600/30 placeholder:text-slate-400"
+                  className="px-4 py-3 border border-slate-200 rounded-lg text-navy-800 font-inherit transition-all bg-slate-50 focus:outline-none focus:border-gold-500 focus:bg-white focus:ring-2 focus:ring-gold-500/30 placeholder:text-slate-400"
                 />
               </div>
             </div>
@@ -303,8 +303,8 @@ export default function AppointmentForm() {
             {/* Appointment Details Section */}
             <div>
               <div className="mb-6">
-                <h2 className="text-xl font-serif font-bold text-slate-900 mb-2">Appointment Details</h2>
-                <div className="w-12 h-1 bg-gradient-to-r from-amber-700 to-amber-500 rounded"></div>
+                <h2 className="text-xl font-serif font-bold text-navy-800 mb-2">Appointment Details</h2>
+                <div className="w-12 h-1 bg-gradient-to-r from-gold-500 to-gold-300 rounded"></div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -315,7 +315,7 @@ export default function AppointmentForm() {
                     name="service"
                     value={formData.service}
                     onChange={handleInputChange}
-                    className="px-4 py-3 border border-slate-200 rounded-lg text-slate-900 font-inherit transition-all bg-slate-50 focus:outline-none focus:border-amber-600 focus:bg-white focus:ring-2 focus:ring-amber-600/30"
+                    className="px-4 py-3 border border-slate-200 rounded-lg text-navy-800 font-inherit transition-all bg-slate-50 focus:outline-none focus:border-gold-500 focus:bg-white focus:ring-2 focus:ring-gold-500/30"
                   >
                     <option value="">Select a service</option>
                     {Services.map((area) => (
@@ -333,7 +333,7 @@ export default function AppointmentForm() {
                     name="duration_minutes"
                     value={formData.duration_minutes}
                     onChange={handleInputChange}
-                    className="px-4 py-3 border border-slate-200 rounded-lg text-slate-900 font-inherit transition-all bg-slate-50 focus:outline-none focus:border-amber-600 focus:bg-white focus:ring-2 focus:ring-amber-600/30"
+                    className="px-4 py-3 border border-slate-200 rounded-lg text-navy-800 font-inherit transition-all bg-slate-50 focus:outline-none focus:border-gold-500 focus:bg-white focus:ring-2 focus:ring-gold-500/30"
                   >
                     <option value={30}>30 minutes</option>
                     <option value={60}>1 hour</option>
@@ -349,7 +349,7 @@ export default function AppointmentForm() {
                 <div className="flex flex-col">
                   <label htmlFor="appointment_date" className="text-sm font-semibold text-slate-700 mb-3 uppercase tracking-wide">Preferred Date *</label>
                   {loading && !availableDates.length ? (
-                    <div className="px-4 py-3 bg-amber-50 border border-amber-200 rounded-lg text-amber-800 text-sm font-medium animate-pulse">Loading available dates...</div>
+                    <div className="px-4 py-3 bg-gold-50 border border-gold-500/40 rounded-lg text-gold-700 text-sm font-medium animate-pulse">Loading available dates...</div>
                   ) : (
                     <select
                       id="appointment_date"
@@ -357,7 +357,7 @@ export default function AppointmentForm() {
                       value={formData.appointment_date}
                       onChange={(e) => handleDateChange(e.target.value)}
                       required
-                      className="px-4 py-3 border border-slate-200 rounded-lg text-slate-900 font-inherit transition-all bg-slate-50 focus:outline-none focus:border-amber-600 focus:bg-white focus:ring-2 focus:ring-amber-600/30"
+                      className="px-4 py-3 border border-slate-200 rounded-lg text-navy-800 font-inherit transition-all bg-slate-50 focus:outline-none focus:border-gold-500 focus:bg-white focus:ring-2 focus:ring-gold-500/30"
                     >
                       <option value="">Select a date</option>
                       {availableDates.map((date) => (
@@ -387,7 +387,7 @@ export default function AppointmentForm() {
                   {!formData.appointment_date ? (
                     <div className="px-4 py-3 bg-slate-100 border border-slate-200 rounded-lg text-slate-600 text-sm font-medium">Select a date first</div>
                   ) : loading ? (
-                    <div className="px-4 py-3 bg-amber-50 border border-amber-200 rounded-lg text-amber-800 text-sm font-medium animate-pulse">Loading available times...</div>
+                    <div className="px-4 py-3 bg-gold-50 border border-gold-500/40 rounded-lg text-gold-700 text-sm font-medium animate-pulse">Loading available times...</div>
                   ) : availableSlots.length > 0 ? (
                     <select
                       id="appointment_time"
@@ -395,7 +395,7 @@ export default function AppointmentForm() {
                       value={formData.appointment_time}
                       onChange={handleInputChange}
                       required
-                      className="px-4 py-3 border border-slate-200 rounded-lg text-slate-900 font-inherit transition-all bg-slate-50 focus:outline-none focus:border-amber-600 focus:bg-white focus:ring-2 focus:ring-amber-600/30"
+                      className="px-4 py-3 border border-slate-200 rounded-lg text-navy-800 font-inherit transition-all bg-slate-50 focus:outline-none focus:border-gold-500 focus:bg-white focus:ring-2 focus:ring-gold-500/30"
                     >
                       <option value="">Select a time</option>
                       {availableSlots.map((slot) => (
@@ -420,8 +420,8 @@ export default function AppointmentForm() {
             {/* Additional Notes Section */}
             <div>
               <div className="mb-6">
-                <h2 className="text-xl font-serif font-bold text-slate-900 mb-2">Additional Information</h2>
-                <div className="w-12 h-1 bg-gradient-to-r from-amber-700 to-amber-500 rounded"></div>
+                <h2 className="text-xl font-serif font-bold text-navy-800 mb-2">Additional Information</h2>
+                <div className="w-12 h-1 bg-gradient-to-r from-gold-500 to-gold-300 rounded"></div>
               </div>
 
               <div className="flex flex-col">
@@ -433,7 +433,7 @@ export default function AppointmentForm() {
                   onChange={handleInputChange}
                   placeholder="Tell us about your legal matter, your concerns, and any specific details that would be helpful for your consultation..."
                   rows={4}
-                  className="px-4 py-3 border border-slate-200 rounded-lg text-slate-900 font-inherit transition-all bg-slate-50 focus:outline-none focus:border-amber-600 focus:bg-white focus:ring-2 focus:ring-amber-600/30 placeholder:text-slate-400 resize-none"
+                  className="px-4 py-3 border border-slate-200 rounded-lg text-navy-800 font-inherit transition-all bg-slate-50 focus:outline-none focus:border-gold-500 focus:bg-white focus:ring-2 focus:ring-gold-500/30 placeholder:text-slate-400 resize-none"
                 />
               </div>
             </div>
@@ -443,11 +443,11 @@ export default function AppointmentForm() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full px-8 py-4 bg-gradient-to-r from-amber-700 to-amber-800 hover:from-amber-800 hover:to-amber-900 text-white font-semibold rounded-lg transition-all duration-300 uppercase tracking-wide disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-amber-700/20 hover:not-disabled:shadow-xl hover:not-disabled:shadow-amber-700/30"
+                className="w-full px-8 py-4 bg-gold-500 hover:bg-gold-300 text-navy-900 font-semibold rounded-lg transition-all duration-300 uppercase tracking-wide disabled:opacity-50 disabled:cursor-not-allowed shadow-lg shadow-gold-700/20 hover:not-disabled:shadow-xl hover:not-disabled:shadow-gold-700/30"
               >
                 {loading ? (
                   <span className="flex items-center justify-center gap-2">
-                    <span className="inline-block w-4 h-4 border-2 border-amber-200 border-t-white rounded-full animate-spin"></span>
+                    <span className="inline-block w-4 h-4 border-2 border-navy-900/30 border-t-navy-900 rounded-full animate-spin"></span>
                     Booking...
                   </span>
                 ) : (
@@ -481,19 +481,19 @@ export default function AppointmentForm() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-12 md:py-16 bg-gradient-to-r from-amber-700 to-amber-800 relative overflow-hidden">
+      <section className="py-12 md:py-16 bg-navy-900 relative overflow-hidden">
         <div className="absolute inset-0 opacity-5" style={{backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 1px)', backgroundSize: '50px 50px'}}></div>
         
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <h2 className="text-2xl md:text-3xl font-serif font-bold text-white mb-3">
             Questions Before Booking?
           </h2>
-          <p className="text-base text-amber-50 mb-8 leading-relaxed max-w-2xl mx-auto">
+          <p className="text-base text-slate-300 mb-8 leading-relaxed max-w-2xl mx-auto">
             Feel free to reach out to us directly. Our team is ready to answer any questions you may have.
           </p>
           <a
             href="/"
-            className="inline-block bg-white hover:bg-amber-50 text-amber-700 font-semibold py-3 px-8 rounded-lg transition-all hover:shadow-lg"
+            className="inline-block bg-gold-500 hover:bg-gold-300 text-navy-900 font-semibold py-3 px-8 rounded-lg transition-all hover:shadow-lg"
           >
             Return Home
           </a>

@@ -50,10 +50,10 @@ export default async function InternationalPanelistPage() {
       <section className="max-w-[1200px] mx-auto px-4 sm:px-8 py-14 sm:py-20">
         <div className="mb-10">
           <div className="flex flex-col md:flex-row md:items-end justify-between border-b border-slate-200 pb-4">
-            <h2 className="font-serif text-2xl sm:text-[32px] leading-[1.3] font-medium text-[#0B1D48]">
+            <h2 className="font-serif text-2xl sm:text-[32px] leading-[1.3] font-medium text-navy-800">
               International Panel of Arbitrators
             </h2>
-            <div className="w-24 h-0.5 bg-[#C9A961] hidden md:block" />
+            <div className="w-24 h-0.5 bg-gold-500 hidden md:block" />
           </div>
         </div>
         <div className="border border-slate-200 rounded-sm overflow-hidden">
@@ -63,7 +63,7 @@ export default async function InternationalPanelistPage() {
 
       {/* CTA */}
       <section className="max-w-[1200px] mx-auto px-4 sm:px-8 pb-20">
-        <div className="bg-[#081433] border-t-[3px] border-t-[#C9A961] text-white px-6 sm:px-10 py-10 sm:py-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div className="bg-navy-900 border-t-[3px] border-t-gold-500 text-white px-6 sm:px-10 py-10 sm:py-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
           <div>
             <h2 className="font-serif text-2xl sm:text-[28px] mb-2">Global Dispute Resolution</h2>
             <p className="text-sm text-white/75 max-w-xl">
@@ -73,13 +73,13 @@ export default async function InternationalPanelistPage() {
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto">
             <Link
               href="/contact"
-              className="inline-flex items-center justify-center border border-white/35 text-xs font-semibold tracking-[0.16em] uppercase px-7 py-3.5 hover:bg-white hover:text-[#081433] transition-all"
+              className="inline-flex items-center justify-center border border-white/35 text-xs font-semibold tracking-[0.16em] uppercase px-7 py-3.5 hover:bg-white hover:text-navy-900 transition-all"
             >
               Contact Secretariat
             </Link>
             <Link
               href="/services/arbitration"
-              className="inline-flex items-center justify-center bg-[#C9A961] text-xs font-bold tracking-[0.16em] uppercase px-7 py-3.5 text-[#081433] hover:bg-[#F2D58B] transition-all"
+              className="inline-flex items-center justify-center bg-gold-500 text-xs font-bold tracking-[0.16em] uppercase px-7 py-3.5 text-navy-900 hover:bg-gold-300 transition-all"
             >
               Arbitration Services
             </Link>

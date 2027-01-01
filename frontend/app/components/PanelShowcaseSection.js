@@ -84,11 +84,11 @@ function PortraitCard({ member, index }) {
   return (
     <Link
       href={`/team/${member.slug}`}
-      className="group flex flex-col rounded-xl overflow-hidden bg-[#0C1B40] border border-white/12 hover:border-[#C9A961]/75 transition-all duration-300 hover:-translate-y-1 shadow-lg"
+      className="group flex flex-col rounded-xl overflow-hidden bg-navy-800 border border-white/12 hover:border-gold-500/75 transition-all duration-300 hover:-translate-y-1 shadow-lg"
       style={{ transitionDelay: `${index * 55}ms` }}
     >
       {/* Clean Unobstructed Portrait Frame (natural 5:4 headshot ratio) */}
-      <div className="relative aspect-[5/4] bg-[#0A1736] overflow-hidden">
+      <div className="relative aspect-[5/4] bg-navy-900 overflow-hidden">
         {showPhoto ? (
           <img
             src={member.photo_url}
@@ -98,13 +98,13 @@ function PortraitCard({ member, index }) {
             className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
           />
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-[#112659] to-[#081433] p-6">
-            <div className="w-16 h-16 rounded-full border border-[#C9A961]/50 bg-[#081433] flex items-center justify-center mb-2.5">
-              <span className="font-serif text-xl font-bold text-[#F2D58B] tracking-wider">
+          <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-navy-800 to-navy-900 p-6">
+            <div className="w-16 h-16 rounded-full border border-gold-500/50 bg-navy-900 flex items-center justify-center mb-2.5">
+              <span className="font-serif text-xl font-bold text-gold-300 tracking-wider">
                 {getInitials(member.full_name)}
               </span>
             </div>
-            <span className="text-[10px] uppercase tracking-[0.2em] text-[#C9A961]/75">
+            <span className="text-[10px] uppercase tracking-[0.2em] text-gold-500/75">
               NIAC Panelist
             </span>
           </div>
@@ -112,7 +112,7 @@ function PortraitCard({ member, index }) {
 
         {/* Subtle Specialization Pill */}
         {firstSpec && (
-          <span className="absolute top-3 left-3 max-w-[85%] truncate text-[10px] font-semibold uppercase tracking-[0.14em] bg-[#081433]/90 text-[#F2D58B] border border-[#C9A961]/40 px-2.5 py-1 rounded-full">
+          <span className="absolute top-3 left-3 max-w-[85%] truncate text-[10px] font-semibold uppercase tracking-[0.14em] bg-navy-900/90 text-gold-300 border border-gold-500/40 px-2.5 py-1 rounded-full">
             {firstSpec}
           </span>
         )}
@@ -121,8 +121,8 @@ function PortraitCard({ member, index }) {
       {/* Dedicated Identity Footer (zero text overlapping the portrait) */}
       <div className="p-5 flex-1 flex flex-col justify-between border-t border-white/10">
         <div>
-          <div className="h-[2px] w-7 bg-[#C9A961] mb-3 group-hover:w-12 transition-all duration-300" />
-          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#F2D58B] line-clamp-1 mb-1">
+          <div className="h-[2px] w-7 bg-gold-500 mb-3 group-hover:w-12 transition-all duration-300" />
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-300 line-clamp-1 mb-1">
             {roleText}
           </p>
           <h3 className="font-serif text-lg sm:text-[19px] font-bold text-white leading-snug line-clamp-2 mb-4">
@@ -130,7 +130,7 @@ function PortraitCard({ member, index }) {
           </h3>
         </div>
 
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-300 group-hover:text-[#F2D58B] transition-colors pt-3 border-t border-white/10">
+        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-300 group-hover:text-gold-300 transition-colors pt-3 border-t border-white/10">
           <span>View Profile</span>
           <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
         </span>
@@ -189,13 +189,13 @@ export default function PanelShowcaseSection() {
   }, [teams, activeTab, activeTabId]);
 
   return (
-    <section className="section-auto relative py-20 sm:py-24 bg-[#081433] text-white overflow-hidden">
+    <section className="section-auto relative py-20 sm:py-24 bg-navy-900 text-white overflow-hidden">
       {/* Subtle architectural gold glow (CSS only, zero blur filter) */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 65% 55% at 85% 15%, rgba(201,169,97,0.14), transparent 65%), radial-gradient(ellipse 50% 45% at 10% 90%, rgba(30,58,138,0.28), transparent 65%)",
+            "radial-gradient(ellipse 65% 55% at 85% 15%, rgba(201,169,97,0.14), transparent 65%), radial-gradient(ellipse 50% 45% at 10% 90%, rgba(19,44,107,0.28), transparent 65%)",
         }}
       />
 
@@ -203,8 +203,8 @@ export default function PanelShowcaseSection() {
         {/* Top Editorial Header + Single-Row Tabs */}
         <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 mb-12 reveal">
           <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#C9A961] mb-3">
-              <span className="h-px w-6 bg-[#C9A961]" />
+            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-gold-300 mb-3">
+              <span className="h-px w-6 bg-gold-500" />
               Authority &amp; Credentials
             </div>
             <h2 className="font-serif text-3xl sm:text-4xl md:text-[42px] text-white font-bold leading-[1.15] mb-3">
@@ -235,7 +235,7 @@ export default function PanelShowcaseSection() {
                   onClick={() => setActiveTabId(tab.id)}
                   className={`inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2.5 rounded-lg text-[11.5px] sm:text-xs font-semibold tracking-wide whitespace-nowrap transition-all cursor-pointer shrink-0 ${
                     isSelected
-                      ? "bg-[#C9A961] text-[#081433] font-bold shadow-sm"
+                      ? "bg-gold-500 text-navy-900 font-bold shadow-sm"
                       : "text-slate-200 hover:text-white hover:bg-white/[0.06]"
                   }`}
                 >
@@ -281,25 +281,25 @@ export default function PanelShowcaseSection() {
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-300">
             <Link
               href="/team"
-              className="hover:text-[#F2D58B] transition-colors font-medium"
+              className="hover:text-gold-300 transition-colors font-medium"
             >
               Leadership &amp; Team &rarr;
             </Link>
             <Link
               href="/national-panelist"
-              className="hover:text-[#F2D58B] transition-colors font-medium"
+              className="hover:text-gold-300 transition-colors font-medium"
             >
               National Panelists &rarr;
             </Link>
             <Link
               href="/international-panelist"
-              className="hover:text-[#F2D58B] transition-colors font-medium"
+              className="hover:text-gold-300 transition-colors font-medium"
             >
               International Panelists &rarr;
             </Link>
             <Link
               href="/mediation-panelist"
-              className="hover:text-[#F2D58B] transition-colors font-medium"
+              className="hover:text-gold-300 transition-colors font-medium"
             >
               Mediation Panelists &rarr;
             </Link>
@@ -307,7 +307,7 @@ export default function PanelShowcaseSection() {
 
           <Link
             href={activeTab.viewAllHref}
-            className="inline-flex items-center gap-2 bg-[#C9A961] hover:bg-[#F2D58B] text-[#081433] px-6 py-3 rounded-lg text-xs font-bold uppercase tracking-[0.14em] transition-colors shrink-0"
+            className="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-300 text-navy-900 px-6 py-3 rounded-lg text-xs font-bold uppercase tracking-[0.14em] transition-colors shrink-0"
           >
             {activeTab.viewAllLabel}
             <ArrowRight className="w-4 h-4" />

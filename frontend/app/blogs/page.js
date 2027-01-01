@@ -83,7 +83,7 @@ function Pagination({ currentPage, totalPages }) {
           href={page === 1 ? "/blogs" : `/blogs?page=${page}`}
           className={`w-10 h-10 flex items-center justify-center text-sm font-medium transition-all duration-300 ${
             page === currentPage
-              ? "bg-tertiary-container text-white border border-tertiary-container"
+              ? "bg-tertiary-container text-navy-900 border border-tertiary-container"
               : "text-on-surface-variant border border-outline-variant hover:border-tertiary-container hover:text-tertiary"
           }`}
         >
@@ -172,7 +172,7 @@ export default async function BlogsPage({ searchParams }) {
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                       />
                       {blog.category && (
-                        <span className="absolute top-4 right-4 bg-tertiary-container text-white px-3 py-1 text-[10px] font-semibold tracking-[0.1em] uppercase">
+                        <span className="absolute top-4 right-4 bg-tertiary-container text-navy-900 px-3 py-1 text-[10px] font-semibold tracking-[0.1em] uppercase">
                           {blog.category}
                         </span>
                       )}

@@ -80,11 +80,11 @@ export default function ServicesSliderSection() {
         {/* Compact Editorial Header + Slider Controls */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-10 reveal">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#9F8320] mb-2.5">
-              <span className="h-px w-6 bg-[#C9A961]" />
+            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-gold-700 mb-2.5">
+              <span className="h-px w-6 bg-gold-500" />
               Dispute Resolution Practice
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-[42px] text-[#0B1D48] font-bold leading-[1.14]">
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-[42px] text-navy-800 font-bold leading-[1.14]">
               Our Institutional Services
             </h2>
           </div>
@@ -92,7 +92,7 @@ export default function ServicesSliderSection() {
           <div className="flex flex-wrap items-center justify-between lg:justify-end gap-4">
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#0B1D48] hover:text-[#9F8320] transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-navy-800 hover:text-gold-700 transition-colors"
             >
               All Services <ArrowRight className="w-4 h-4" />
             </Link>
@@ -108,7 +108,7 @@ export default function ServicesSliderSection() {
                   type="button"
                   onClick={() => stepSlide(-1)}
                   aria-label="Previous service"
-                  className="w-9 h-9 rounded-full border border-slate-300 hover:border-[#0B1D48] hover:bg-[#081433] hover:text-[#F2D58B] text-[#0B1D48] flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-9 h-9 rounded-full border border-slate-300 hover:border-navy-800 hover:bg-navy-900 hover:text-gold-300 text-navy-800 flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4" />
                 </button>
@@ -116,7 +116,7 @@ export default function ServicesSliderSection() {
                   type="button"
                   onClick={() => stepSlide(1)}
                   aria-label="Next service"
-                  className="w-9 h-9 rounded-full border border-slate-300 hover:border-[#0B1D48] hover:bg-[#081433] hover:text-[#F2D58B] text-[#0B1D48] flex items-center justify-center transition-colors cursor-pointer"
+                  className="w-9 h-9 rounded-full border border-slate-300 hover:border-navy-800 hover:bg-navy-900 hover:text-gold-300 text-navy-800 flex items-center justify-center transition-colors cursor-pointer"
                 >
                   <ArrowRight className="w-4 h-4" />
                 </button>
@@ -146,10 +146,10 @@ export default function ServicesSliderSection() {
                     href={`/services/${service.slug}`}
                     onMouseEnter={() => setActiveIndex(i)}
                     onFocus={() => setActiveIndex(i)}
-                    className={`group relative rounded-2xl overflow-hidden bg-[#081433] border transition-[flex-grow,border-color,box-shadow] duration-500 ease-out min-w-0 ${
+                    className={`group relative rounded-2xl overflow-hidden bg-navy-900 border transition-[flex-grow,border-color,box-shadow] duration-500 ease-out min-w-0 ${
                       isActive
-                        ? "flex-[2.45] border-[#C9A961]/80 shadow-[0_24px_54px_rgba(8,20,51,0.22)]"
-                        : "flex-[1] border-slate-200/80 shadow-sm hover:border-[#C9A961]/60"
+                        ? "flex-[2.45] border-gold-500/80 shadow-[0_24px_54px_rgba(8,20,51,0.22)]"
+                        : "flex-[1] border-slate-200/80 shadow-sm hover:border-gold-500/60"
                     }`}
                   >
                     {/* Background Photo */}
@@ -180,8 +180,8 @@ export default function ServicesSliderSection() {
                       <span
                         className={`inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold tracking-[0.18em] border transition-colors duration-300 ${
                           isActive
-                            ? "bg-[#C9A961] text-[#081433] border-[#C9A961]"
-                            : "bg-[#081433]/85 text-[#F2D58B] border-[#C9A961]/40"
+                            ? "bg-gold-500 text-navy-900 border-gold-500"
+                            : "bg-navy-900/85 text-gold-300 border-gold-500/40"
                         }`}
                       >
                         {num}
@@ -189,7 +189,7 @@ export default function ServicesSliderSection() {
                       <span
                         className={`w-9 h-9 rounded-full flex items-center justify-center border transition-all duration-300 ${
                           isActive
-                            ? "bg-[#C9A961] border-[#C9A961] text-[#081433] rotate-0"
+                            ? "bg-gold-500 border-gold-500 text-navy-900 rotate-0"
                             : "bg-white/10 border-white/20 text-white"
                         }`}
                       >
@@ -200,7 +200,7 @@ export default function ServicesSliderSection() {
                     {/* Bottom Content (Expands smoothly on active/hover) */}
                     <div className="absolute inset-x-0 bottom-0 p-6 xl:p-7 z-10 flex flex-col justify-end">
                       <div
-                        className={`h-[2px] bg-[#C9A961] mb-3 transition-all duration-500 ${
+                        className={`h-[2px] bg-gold-500 mb-3 transition-all duration-500 ${
                           isActive ? "w-14" : "w-7"
                         }`}
                       />
@@ -225,14 +225,14 @@ export default function ServicesSliderSection() {
                         <p className="text-sm text-slate-200/90 leading-relaxed max-w-lg line-clamp-3 mb-5">
                           {service.excerpt}
                         </p>
-                        <span className="inline-flex items-center gap-2 bg-[#C9A961] text-[#081433] px-4 py-2 rounded-md text-[11px] font-bold uppercase tracking-[0.15em]">
+                        <span className="inline-flex items-center gap-2 bg-gold-500 text-navy-900 px-4 py-2 rounded-md text-[11px] font-bold uppercase tracking-[0.15em]">
                           Explore Practice
                           <ArrowRight className="w-3.5 h-3.5" />
                         </span>
                       </div>
 
                       {!isActive && (
-                        <span className="inline-flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#F2D58B]/85 mt-1">
+                        <span className="inline-flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-[0.16em] text-gold-300/85 mt-1">
                           Explore <ArrowRight className="w-3 h-3" />
                         </span>
                       )}
@@ -255,7 +255,7 @@ export default function ServicesSliderSection() {
                       key={service.slug}
                       href={`/services/${service.slug}`}
                       onClick={() => setActiveIndex(i)}
-                      className="group relative shrink-0 w-[82vw] sm:w-[340px] h-[360px] snap-start rounded-2xl overflow-hidden bg-[#081433] border border-slate-200/80 shadow-md"
+                      className="group relative shrink-0 w-[82vw] sm:w-[340px] h-[360px] snap-start rounded-2xl overflow-hidden bg-navy-900 border border-slate-200/80 shadow-md"
                     >
                       <img
                         src={service.image}
@@ -274,7 +274,7 @@ export default function ServicesSliderSection() {
                         }}
                       />
                       <div className="absolute top-4 inset-x-4 flex items-center justify-between z-10">
-                        <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#081433]/85 border border-[#C9A961]/45 text-[10px] font-bold tracking-[0.18em] text-[#F2D58B]">
+                        <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-navy-900/85 border border-gold-500/45 text-[10px] font-bold tracking-[0.18em] text-gold-300">
                           {num}
                         </span>
                         <span className="w-8 h-8 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white">
@@ -282,14 +282,14 @@ export default function ServicesSliderSection() {
                         </span>
                       </div>
                       <div className="absolute inset-x-0 bottom-0 p-5 z-10">
-                        <div className="h-[2px] w-10 bg-[#C9A961] mb-2.5" />
+                        <div className="h-[2px] w-10 bg-gold-500 mb-2.5" />
                         <h3 className="font-serif text-xl font-bold text-white mb-2 leading-snug">
                           {service.title}
                         </h3>
                         <p className="text-xs text-slate-200/85 leading-relaxed line-clamp-2 mb-4">
                           {service.excerpt}
                         </p>
-                        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-[#F2D58B]">
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-gold-300">
                           Explore Practice <ArrowRight className="w-3.5 h-3.5" />
                         </span>
                       </div>
@@ -309,7 +309,7 @@ export default function ServicesSliderSection() {
                       onClick={() => stepSlide(idx - safeActive)}
                       className={`h-1.5 rounded-full transition-all ${
                         idx === safeActive
-                          ? "w-7 bg-[#0B1D48]"
+                          ? "w-7 bg-navy-800"
                           : "w-2 bg-slate-300"
                       }`}
                     />

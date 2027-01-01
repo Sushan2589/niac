@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
+import { delegatePackage } from "@/data/delegate-package";
 import {
   ArrowLeft,
   Calendar,
@@ -233,12 +234,12 @@ const STEPS = [
 
 function WorkflowStepper() {
   return (
-    <div className="bg-white border border-stone-200 rounded-xl p-6 md:p-8">
+    <div className="bg-white border border-slate-200 rounded-xl p-6 md:p-8">
       <div className="flex items-center gap-2 mb-6">
-        <div className="w-8 h-8 bg-[#1e3a8a]/10 rounded-lg flex items-center justify-center">
-          <FileText className="w-4 h-4 text-[#1e3a8a]" />
+        <div className="w-8 h-8 bg-navy-800/10 rounded-lg flex items-center justify-center">
+          <FileText className="w-4 h-4 text-navy-800" />
         </div>
-        <h3 className="font-serif text-lg text-[#1e3a8a] font-semibold">
+        <h3 className="font-serif text-lg text-navy-800 font-semibold">
           How It Works
         </h3>
       </div>
@@ -249,20 +250,20 @@ function WorkflowStepper() {
             className="relative flex sm:flex-col items-start sm:items-center gap-3 sm:gap-2"
           >
             <div className="flex items-center gap-3 sm:flex-col sm:items-center">
-              <div className="w-9 h-9 bg-[#9F8320] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">
+              <div className="w-9 h-9 bg-navy-800 text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">
                 {step.num}
               </div>
               <div className="sm:text-center">
-                <p className="text-sm font-semibold text-stone-800">
+                <p className="text-sm font-semibold text-slate-800">
                   {step.label}
                 </p>
-                <p className="text-xs text-stone-400 hidden sm:block">
+                <p className="text-xs text-slate-500 hidden sm:block">
                   {step.desc}
                 </p>
               </div>
             </div>
             {i < STEPS.length - 1 && (
-              <div className="hidden sm:block absolute top-4 -right-2.5 text-stone-300">
+              <div className="hidden sm:block absolute top-4 -right-2.5 text-slate-300">
                 <ChevronRight className="w-4 h-4" />
               </div>
             )}
@@ -275,8 +276,8 @@ function WorkflowStepper() {
 
 function WorkflowSidebar() {
   return (
-    <div className="bg-[#1e3a8a]/5 border border-[#1e3a8a]/15 rounded-xl p-6">
-      <h3 className="font-serif text-[#1e3a8a] font-semibold mb-4 text-base">
+    <div className="bg-navy-800/5 border border-navy-800/15 rounded-xl p-6">
+      <h3 className="font-serif text-navy-800 font-semibold mb-4 text-base">
         Payment Workflow
       </h3>
       <div className="space-y-4">
@@ -305,10 +306,10 @@ function WorkflowSidebar() {
           const Icon = item.icon;
           return (
             <div key={i} className="flex items-start gap-3">
-              <div className="w-6 h-6 bg-[#9F8320] text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">
+              <div className="w-6 h-6 bg-navy-800 text-white rounded-full flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">
                 {item.step}
               </div>
-              <p className="text-stone-600 text-xs leading-relaxed">
+              <p className="text-slate-600 text-xs leading-relaxed">
                 {item.text}
               </p>
             </div>
@@ -328,23 +329,23 @@ function BankDetailsCard({ event }) {
   };
 
   const field = (label, value) => (
-    <div className="flex items-center justify-between py-2 border-b border-stone-100 last:border-0">
+    <div className="flex items-center justify-between py-2 border-b border-slate-100 last:border-0">
       <div>
-        <span className="text-xs text-stone-400 uppercase tracking-wider">
+        <span className="text-xs text-slate-500 uppercase tracking-wider">
           {label}
         </span>
-        <p className="text-sm font-semibold text-stone-800">{value || "-"}</p>
+        <p className="text-sm font-semibold text-slate-800">{value || "-"}</p>
       </div>
       {value && (
         <button
           onClick={() => copyToClipboard(value, label)}
-          className="flex-shrink-0 w-7 h-7 hover:bg-stone-100 rounded flex items-center justify-center transition-colors"
+          className="flex-shrink-0 w-7 h-7 hover:bg-slate-100 rounded flex items-center justify-center transition-colors"
           title="Copy"
         >
           {copiedField === label ? (
             <CheckCircle className="w-3.5 h-3.5 text-green-600" />
           ) : (
-            <Copy className="w-3.5 h-3.5 text-stone-400" />
+            <Copy className="w-3.5 h-3.5 text-slate-500" />
           )}
         </button>
       )}
@@ -353,8 +354,8 @@ function BankDetailsCard({ event }) {
 
   return (
     <div>
-      <div className="bg-white border-2 border-[#9F8320]/30 rounded-xl overflow-hidden">
-        <div className="bg-[#9F8320] px-5 py-3">
+      <div className="bg-white border-2 border-gold-500/30 rounded-xl overflow-hidden">
+        <div className="bg-navy-800 px-5 py-3">
           <div className="flex items-center gap-2">
             <Banknote className="w-4 h-4 text-white" />
             <p className="text-white font-semibold text-sm">
@@ -683,8 +684,8 @@ export default function EventRegistrationPage() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-white">
         <div className="flex flex-col items-center gap-4">
-          <Loader2 className="w-8 h-8 text-[#9F8320] animate-spin" />
-          <p className="text-stone-500 text-sm font-medium">
+          <Loader2 className="w-8 h-8 text-gold-700 animate-spin" />
+          <p className="text-slate-500 text-sm font-medium">
             Loading registration....
           </p>
         </div>
@@ -704,12 +705,12 @@ export default function EventRegistrationPage() {
               <div className="w-20 h-20 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-4">
                 <CheckCircle className="w-10 h-10 text-green-600" />
               </div>
-              <h1 className="font-serif text-3xl md:text-4xl text-[#1e3a8a] font-bold mb-2">
+              <h1 className="font-serif text-3xl md:text-4xl text-navy-800 font-bold mb-2">
                 Registration Received, Payment Pending!
               </h1>
-              <p className="text-stone-500 text-sm">
+              <p className="text-slate-500 text-sm">
                 Thank you for registering for{" "}
-                <strong className="text-stone-700">{event?.title}</strong>
+                <strong className="text-slate-700">{event?.title}</strong>
               </p>
             </div>
 
@@ -734,7 +735,7 @@ export default function EventRegistrationPage() {
 
             {/* Registration ID Badge */}
             <div className="text-center mb-8">
-              <div className="inline-block bg-gradient-to-r from-[#9F8320] to-[#c9a961] text-white px-8 py-4 rounded-xl shadow-lg shadow-[#9F8320]/30">
+              <div className="inline-block bg-navy-900 text-white px-8 py-4 rounded-xl shadow-lg">
                 <p className="text-xs tracking-[0.2em] uppercase opacity-80 mb-1">
                   Your Registration ID
                 </p>
@@ -742,21 +743,21 @@ export default function EventRegistrationPage() {
                   {bookingData?.registration_id || "-"}
                 </p>
               </div>
-              <p className="text-xs text-stone-400 mt-3">
+              <p className="text-xs text-slate-500 mt-3">
                 Save this ID, as you will need it for your wire transfer.
               </p>
             </div>
 
             {/* Pricing Summary on Success */}
             {bookingData?.total_amount_display && (
-              <div className="bg-[#1e3a8a]/5 border border-[#1e3a8a]/15 rounded-xl p-5 mb-8">
-                <h4 className="font-semibold text-[#1e3a8a] text-sm mb-3">
+              <div className="bg-navy-800/5 border border-navy-800/15 rounded-xl p-5 mb-8">
+                <h4 className="font-semibold text-navy-800 text-sm mb-3">
                   Registration Fee Summary
                 </h4>
                 <div className="space-y-2 text-sm">
-                  <div className="flex justify-between text-stone-600">
+                  <div className="flex justify-between text-slate-600">
                     <span>Participant Type</span>
-                    <span className="font-medium text-stone-800">
+                    <span className="font-medium text-slate-800">
                       {bookingData.participant_type === "nepali_institutional"
                         ? "Institutional Fee"
                         : bookingData.participant_type === "nepali_individual"
@@ -769,17 +770,17 @@ export default function EventRegistrationPage() {
                               : "Standard"}
                     </span>
                   </div>
-                  <div className="flex justify-between text-stone-600">
+                  <div className="flex justify-between text-slate-600">
                     <span>Number of Participants</span>
-                    <span className="font-medium text-stone-800">
+                    <span className="font-medium text-slate-800">
                       {bookingData.spaces}
                     </span>
                   </div>
-                  <div className="border-t border-stone-200 pt-2 flex justify-between">
-                    <span className="font-semibold text-stone-800">
+                  <div className="border-t border-slate-200 pt-2 flex justify-between">
+                    <span className="font-semibold text-slate-800">
                       Total Amount
                     </span>
-                    <span className="font-bold text-lg text-[#1e3a8a]">
+                    <span className="font-bold text-lg text-navy-800">
                       {bookingData.total_amount_display}
                     </span>
                   </div>
@@ -788,56 +789,56 @@ export default function EventRegistrationPage() {
             )}
 
             {/* Next Steps */}
-            <div className="bg-amber-50/80 border border-amber-200/60 rounded-xl p-6 mb-8">
-              <h3 className="font-serif text-[#1e3a8a] font-semibold mb-4 text-lg">
+            <div className="bg-gold-50/80 border border-gold-500/40 rounded-xl p-6 mb-8">
+              <h3 className="font-serif text-navy-800 font-semibold mb-4 text-lg">
                 Complete Your Registration: 3 Simple Steps
               </h3>
               <div className="space-y-4">
-                <div className="flex items-start gap-3 bg-white rounded-lg p-4 border border-amber-100">
-                  <div className="w-8 h-8 bg-[#9F8320] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">
+                <div className="flex items-start gap-3 bg-white rounded-lg p-4 border border-gold-50">
+                  <div className="w-8 h-8 bg-navy-800 text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">
                     1
                   </div>
                   <div>
-                    <p className="font-semibold text-stone-800 text-sm">
+                    <p className="font-semibold text-slate-800 text-sm">
                       Send Wire Transfer to Sanima Bank
                     </p>
-                    <p className="text-stone-500 text-xs mt-1">
+                    <p className="text-slate-500 text-xs mt-1">
                       Instruct your bank to wire{" "}
                       <strong>
                         {bookingData?.total_amount_display ||
                           "the ticket amount"}
                       </strong>
                       . You <strong className="text-red-600">MUST</strong> put{" "}
-                      <span className="font-mono font-bold text-[#1e3a8a] bg-[#1e3a8a]/10 px-1.5 py-0.5 rounded">
+                      <span className="font-mono font-bold text-navy-800 bg-navy-800/10 px-1.5 py-0.5 rounded">
                         {bookingData?.registration_id}
                       </span>{" "}
                       in the wire memo/remarks field.
                     </p>
                   </div>
                 </div>
-                <div className="flex items-start gap-3 bg-white rounded-lg p-4 border border-amber-100">
-                  <div className="w-8 h-8 bg-[#9F8320] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">
+                <div className="flex items-start gap-3 bg-white rounded-lg p-4 border border-gold-50">
+                  <div className="w-8 h-8 bg-navy-800 text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">
                     2
                   </div>
                   <div>
-                    <p className="font-semibold text-stone-800 text-sm">
+                    <p className="font-semibold text-slate-800 text-sm">
                       Upload Your MT103 / Wire Receipt
                     </p>
-                    <p className="text-stone-500 text-xs mt-1">
+                    <p className="text-slate-500 text-xs mt-1">
                       Upload your payment receipt below. Your status will change
                       to <strong>`Pending Verification`</strong>.
                     </p>
                   </div>
                 </div>
-                <div className="flex items-start gap-3 bg-white rounded-lg p-4 border border-amber-100">
-                  <div className="w-8 h-8 bg-[#9F8320] text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">
+                <div className="flex items-start gap-3 bg-white rounded-lg p-4 border border-gold-50">
+                  <div className="w-8 h-8 bg-navy-800 text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">
                     3
                   </div>
                   <div>
-                    <p className="font-semibold text-stone-800 text-sm">
+                    <p className="font-semibold text-slate-800 text-sm">
                       We Match & Confirm
                     </p>
-                    <p className="text-stone-500 text-xs mt-1">
+                    <p className="text-slate-500 text-xs mt-1">
                       Our team checks your transfer against our Sanima Bank
                       statement and flips your status to{" "}
                       <strong>`Confirmed`</strong>. You&apos;ll get a
@@ -852,14 +853,14 @@ export default function EventRegistrationPage() {
             <BankDetailsCard event={event} />
 
             {/* Proof Upload */}
-            <div className="bg-white border border-stone-200 rounded-xl p-6 mt-8">
+            <div className="bg-white border border-slate-200 rounded-xl p-6 mt-8">
               <div className="flex items-center gap-2 mb-4">
-                <Upload className="w-5 h-5 text-[#9F8320]" />
-                <h3 className="font-serif text-lg text-[#1e3a8a] font-semibold">
+                <Upload className="w-5 h-5 text-gold-700" />
+                <h3 className="font-serif text-lg text-navy-800 font-semibold">
                   Upload Wire Transfer Receipt
                 </h3>
               </div>
-              <p className="text-stone-500 text-sm mb-4">
+              <p className="text-slate-500 text-sm mb-4">
                 After sending your wire, upload the MT103 or bank receipt here.
                 We&apos;ll verify and confirm your registration.
               </p>
@@ -883,28 +884,28 @@ export default function EventRegistrationPage() {
                   )}
                 </div>
               ) : pendingFile ? (
-                <div className="bg-amber-50 border border-amber-200 rounded-lg p-5 text-center">
-                  <p className="text-amber-800 font-semibold text-sm mb-2">
+                <div className="bg-gold-50 border border-gold-500/40 rounded-lg p-5 text-center">
+                  <p className="text-gold-700 font-semibold text-sm mb-2">
                     Once uploaded, the receipt cannot be changed.
                   </p>
-                  <p className="text-amber-600 text-xs mb-4">
+                  <p className="text-gold-700 text-xs mb-4">
                     Are you sure you want to upload this receipt?
                   </p>
-                  <p className="text-xs text-amber-500 mb-4 truncate max-w-full">
+                  <p className="text-xs text-gold-700 mb-4 truncate max-w-full">
                     Selected file: <strong>{pendingFile.name}</strong>
                   </p>
                   <div className="flex justify-center gap-3">
                     <button
                       onClick={cancelUpload}
                       disabled={proofUploading}
-                      className="px-5 py-2.5 border border-stone-300 text-stone-700 rounded-lg text-sm font-semibold hover:bg-stone-100 transition-colors"
+                      className="px-5 py-2.5 border border-slate-300 text-slate-700 rounded-lg text-sm font-semibold hover:bg-slate-100 transition-colors"
                     >
                       Cancel
                     </button>
                     <button
                       onClick={confirmUpload}
                       disabled={proofUploading}
-                      className="px-5 py-2.5 bg-[#9F8320] hover:bg-[#9F8320]/90 disabled:bg-stone-400 text-white rounded-lg text-sm font-semibold transition-colors flex items-center gap-2"
+                      className="px-5 py-2.5 bg-gold-500 hover:bg-gold-300 disabled:bg-slate-400 text-navy-900 rounded-lg text-sm font-semibold transition-colors flex items-center gap-2"
                     >
                       {proofUploading ? (
                         <>
@@ -924,12 +925,12 @@ export default function EventRegistrationPage() {
                       {proofError}
                     </div>
                   )}
-                  <label className="flex flex-col items-center justify-center w-full border-2 border-dashed border-stone-300 hover:border-[#9F8320]/50 rounded-lg p-8 cursor-pointer transition-colors bg-stone-50/50 hover:bg-stone-50">
-                    <Upload className="w-8 h-8 text-stone-400 mb-2" />
-                    <p className="text-sm font-semibold text-stone-600">
+                  <label className="flex flex-col items-center justify-center w-full border-2 border-dashed border-slate-300 hover:border-gold-500/50 rounded-lg p-8 cursor-pointer transition-colors bg-slate-50/50 hover:bg-slate-50">
+                    <Upload className="w-8 h-8 text-slate-500 mb-2" />
+                    <p className="text-sm font-semibold text-slate-600">
                       Click to upload your receipt
                     </p>
-                    <p className="text-xs text-stone-400 mt-1">
+                    <p className="text-xs text-slate-500 mt-1">
                       PDF, PNG, or JPG accepted
                     </p>
                     <input
@@ -948,14 +949,14 @@ export default function EventRegistrationPage() {
             <div className="flex flex-wrap justify-center gap-4 mt-8">
               <Link
                 href={`/events/${slug}`}
-                className="inline-flex items-center gap-2 bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold px-8 py-4 text-sm tracking-wider uppercase transition-all duration-500 rounded-lg"
+                className="inline-flex items-center gap-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-8 py-4 text-sm tracking-wider uppercase transition-all duration-500 rounded-lg"
               >
                 Back to Event
                 <ChevronRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/events"
-                className="inline-flex items-center gap-2 bg-[#9F8320] hover:bg-[#9F8320]/90 text-white font-semibold px-8 py-4 text-sm tracking-wider uppercase transition-all duration-500 rounded-lg"
+                className="inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-300 text-navy-900 font-semibold px-8 py-4 text-sm tracking-wider uppercase transition-all duration-500 rounded-lg"
               >
                 All Events
                 <ExternalLink className="w-4 h-4" />
@@ -972,7 +973,7 @@ export default function EventRegistrationPage() {
   return (
     <>
       {/* Hero Banner */}
-      <section className="relative pt-32 pb-16 md:pt-36 md:pb-20 bg-[#081433] overflow-hidden">
+      <section className="relative pt-32 pb-16 md:pt-36 md:pb-20 bg-navy-900 overflow-hidden">
         <div
           className="absolute inset-0 opacity-[0.15]"
           style={{
@@ -981,19 +982,19 @@ export default function EventRegistrationPage() {
             backgroundPosition: "center",
           }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#081433]/75 via-[#081433]/65 to-[#081433]" />
-        <div className="absolute top-0 right-0 w-1/3 h-[3px] bg-[#C9A961] z-10" />
+        <div className="absolute inset-0 bg-gradient-to-b from-navy-900/75 via-navy-900/65 to-navy-900" />
+        <div className="absolute top-0 right-0 w-1/3 h-[3px] bg-gold-500 z-10" />
         <div className="relative z-10 max-w-[1200px] mx-auto px-4 sm:px-8">
           <Link
             href={`/events/${slug}`}
-            className="inline-flex items-center gap-2 text-white/70 hover:text-[#F2D58B] text-sm transition-colors mb-6"
+            className="inline-flex items-center gap-2 text-white/70 hover:text-gold-300 text-sm transition-colors mb-6"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Event
           </Link>
           <div className="max-w-3xl">
-            <div className="flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-[#C9A961] font-medium mb-4">
-              <span className="h-px w-8 bg-[#C9A961]" />
+            <div className="flex items-center gap-2 text-xs tracking-[0.2em] uppercase text-gold-300 font-medium mb-4">
+              <span className="h-px w-8 bg-gold-500" />
               Event Registration
             </div>
             <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl text-white font-bold leading-tight mb-4">
@@ -1001,13 +1002,13 @@ export default function EventRegistrationPage() {
             </h1>
             <div className="flex flex-wrap items-center gap-3 mt-6">
               {event?.event_start_date && (
-                <span className="inline-flex items-center gap-2 bg-[#081433]/85 border border-white/20 px-4 py-2 rounded-full text-sm text-white/90">
-                  <Calendar className="w-4 h-4 text-[#C9A961]" />
+                <span className="inline-flex items-center gap-2 bg-navy-900/85 border border-white/20 px-4 py-2 rounded-full text-sm text-white/90">
+                  <Calendar className="w-4 h-4 text-gold-500" />
                     March 5, 2027 to March 7, 2027
                 </span>
               )}
-              <span className="inline-flex items-center gap-2 bg-[#081433]/85 border border-white/20 px-4 py-2 rounded-full text-sm text-white/90">
-                <MapPin className="w-4 h-4 text-[#C9A961]" />
+              <span className="inline-flex items-center gap-2 bg-navy-900/85 border border-white/20 px-4 py-2 rounded-full text-sm text-white/90">
+                <MapPin className="w-4 h-4 text-gold-500" />
                 The Everest Hotel, Kathmandu
               </span>
             </div>
@@ -1028,16 +1029,16 @@ export default function EventRegistrationPage() {
       International
     </span>
   </div>
-  <div className="inline-flex flex-wrap items-stretch bg-[#9F8320]/15 border border-[#9F8320]/30 rounded-xl overflow-hidden w-70">
-    <div className="px-5 py-3 border-r border-[#9F8320]/20">
+  <div className="inline-flex flex-wrap items-stretch bg-gold-500/15 border border-gold-500/30 rounded-xl overflow-hidden w-70">
+    <div className="px-5 py-3 border-r border-gold-500/20">
       <span className="text-white/60 text-xs tracking-wider uppercase">
         Special Offer
       </span>
-      <p className="text-[#9F8320] font-semibold text-base">
+      <p className="text-gold-300 font-semibold text-base">
         USD {event.foreign_early_bird_usd?.toLocaleString() || "150"}
       </p>
       <span className="text-white text-[10px] block">until Nov 31, 2026</span>
-      <span className="text-amber-600 text-[9px] block italic">
+      <span className="text-gold-300 text-[9px] block italic">
         excluding bank fee
       </span>
     </div>
@@ -1048,7 +1049,7 @@ export default function EventRegistrationPage() {
       <p className="text-white font-semibold text-base">
         USD {event.foreign_standard_usd?.toLocaleString() || "200"}
       </p>
-      <span className="text-amber-600 text-[9px] block italic">
+      <span className="text-gold-300 text-[9px] block italic">
         excluding bank fee
       </span>
     </div>
@@ -1108,7 +1109,7 @@ export default function EventRegistrationPage() {
       </section>
 
       {/* Workflow Stepper */}
-      <section className="py-8 bg-stone-50 border-b border-stone-200">
+      <section className="py-8 bg-slate-50 border-b border-slate-200">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-8">
           <WorkflowStepper />
         </div>
@@ -1121,7 +1122,7 @@ export default function EventRegistrationPage() {
             {/* Sidebar Info */}
             <div className="lg:col-span-2 space-y-8">
               <div className="reveal">
-                <h2 className="font-serif text-2xl text-[#1e3a8a] font-semibold mb-4">
+                <h2 className="font-serif text-2xl text-navy-800 font-semibold mb-4">
                   Why Register?
                 </h2>
                 <ul className="space-y-4">
@@ -1143,10 +1144,10 @@ export default function EventRegistrationPage() {
                     return (
                       <li
                         key={i}
-                        className="flex items-start gap-3 text-stone-600 text-sm"
+                        className="flex items-start gap-3 text-slate-600 text-sm"
                       >
-                        <div className="w-8 h-8 bg-[#9F8320]/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
-                          <Icon className="w-4 h-4 text-[#9F8320]" />
+                        <div className="w-8 h-8 bg-gold-500/10 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                          <Icon className="w-4 h-4 text-gold-700" />
                         </div>
                         {item.text}
                       </li>
@@ -1161,46 +1162,46 @@ export default function EventRegistrationPage() {
               </div>
 
               {/* Registration Fees */}
-              <div className="reveal bg-white border border-stone-200 rounded-xl p-5">
-                <h3 className="font-serif text-[#1e3a8a] font-semibold mb-3 text-base">
+              <div className="reveal bg-white border border-slate-200 rounded-xl p-5">
+                <h3 className="font-serif text-navy-800 font-semibold mb-3 text-base">
                   Registration Fees
                 </h3>
                 <div className="space-y-3 text-sm">
-                  <div className="flex items-center justify-between pb-2 border-b border-stone-100">
-                    <span className="text-stone-600">Early Bird</span>
-                    <span className="font-bold text-stone-800">
+                  <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                    <span className="text-slate-600">Early Bird</span>
+                    <span className="font-bold text-slate-800">
                       USD{" "}
                       {event?.foreign_early_bird_usd?.toLocaleString() || "150"}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between pb-2 border-b border-stone-100">
-                    <span className="text-stone-600">Standard</span>
-                    <span className="font-bold text-stone-800">
+                  <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                    <span className="text-slate-600">Standard</span>
+                    <span className="font-bold text-slate-800">
                       USD{" "}
                       {event?.foreign_standard_usd?.toLocaleString() || "200"}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between pb-2 border-b border-stone-100">
-                    <span className="text-stone-600">Institutional Fee</span>
-                    <span className="font-bold text-stone-800">
+                  <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                    <span className="text-slate-600">Institutional Fee</span>
+                    <span className="font-bold text-slate-800">
                       NPR{" "}
                       {event?.institutional_price_npr?.toLocaleString() ||
                         "100,000"}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between pb-2 border-b border-stone-100">
-                    <span className="text-stone-600">Individual Fee</span>
-                    <span className="font-bold text-stone-800">
+                  <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                    <span className="text-slate-600">Individual Fee</span>
+                    <span className="font-bold text-slate-800">
                       NPR{" "}
                       {event?.individual_price_npr?.toLocaleString() ||
                         "45,000"}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between pb-2 border-b border-stone-100">
-                    <span className="text-stone-600">
+                  <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+                    <span className="text-slate-600">
                       Scholars, Students & Researchers
                     </span>
-                    <span className="font-bold text-stone-800">
+                    <span className="font-bold text-slate-800">
                       NPR{" "}
                       {event?.nepali_price_npr?.toLocaleString() || "25,000"}
                     </span>
@@ -1210,89 +1211,78 @@ export default function EventRegistrationPage() {
 
               {/* Payment Info / Bank Details */}
               <div className="reveal">
-                <h3 className="font-serif text-[#1e3a8a] font-semibold mb-3 text-base">
+                <h3 className="font-serif text-navy-800 font-semibold mb-3 text-base">
                   Payment Instructions
                 </h3>
                 <BankDetailsCard event={event} />
               </div>
 
-              <div className="reveal bg-stone-50 border border-stone-200 rounded-xl p-6">
-                <h3 className="font-serif text-[#1e3a8a] font-semibold mb-3">
+              <div className="reveal bg-slate-50 border border-slate-200 rounded-xl p-6">
+                <h3 className="font-serif text-navy-800 font-semibold mb-3">
                   Need Help?
                 </h3>
-                <p className="text-stone-500 text-sm leading-relaxed mb-4">
+                <p className="text-slate-500 text-sm leading-relaxed mb-4">
                   For inquiries about registration, sponsorship, or the event
                   program, please contact us.
                 </p>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 text-[#9F8320] text-sm font-semibold hover:underline underline-offset-4"
+                  className="inline-flex items-center gap-2 text-gold-700 text-sm font-semibold hover:underline underline-offset-4"
                 >
                   Contact Us
                   <ChevronRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
 
-              <div className="reveal bg-stone-50 border border-stone-200 rounded-xl p-6">
-                <h3 className="font-serif text-[#1e3a8a] font-semibold mb-3">
+              <div className="reveal bg-slate-50 border border-slate-200 rounded-xl p-6">
+                <h3 className="font-serif text-navy-800 font-semibold mb-3">
                   Hotel Accommodation
                 </h3>
-                <p className="text-stone-500 text-sm leading-relaxed mb-4">
+                <p className="text-slate-500 text-sm leading-relaxed mb-4">
                   We recommend the following hotels for your stay during the
                   event:
                 </p>
-                <div className="space-y-4">
-                  <div>
-                    <p className="font-semibold text-sm text-stone-800 mb-2">
-                      Hotel View Bhrikuti
-                    </p>
-                    <div className="rounded-lg overflow-hidden">
-                      <iframe
-                        src="https://maps.google.com/maps?q=Hotel%20View%20Bhrikuti%20Kathmandu&output=embed"
-                        width="100%"
-                        height="160"
-                        style={{ border: 0 }}
-                        allowFullScreen
-                        loading="lazy"
-                        title="Hotel View Bhrikuti location"
-                      />
+                <div className="space-y-5">
+                  {delegatePackage.hotels.map((hotel) => (
+                    <div key={hotel.name}>
+                      <p className="font-semibold text-sm text-navy-800">
+                        {hotel.name}
+                      </p>
+                      <p className="text-xs font-semibold text-gold-700 mb-2">
+                        {hotel.role}
+                      </p>
+                      <div className="rounded-lg overflow-hidden">
+                        <iframe
+                          src={`https://maps.google.com/maps?q=${encodeURIComponent(`${hotel.name} Kathmandu`)}&output=embed`}
+                          width="100%"
+                          height="160"
+                          style={{ border: 0 }}
+                          allowFullScreen
+                          loading="lazy"
+                          title={`${hotel.name} location`}
+                        />
+                      </div>
                     </div>
-                  </div>
-                  <div>
-                    <p className="font-semibold text-sm text-stone-800 mb-2">
-                      Best Western Plus Hotel
-                    </p>
-                    <div className="rounded-lg overflow-hidden">
-                      <iframe
-                        src="https://maps.google.com/maps?q=Best%20Western%20Plus%20Hotel%20Kathmandu&output=embed"
-                        width="100%"
-                        height="160"
-                        style={{ border: 0 }}
-                        allowFullScreen
-                        loading="lazy"
-                        title="Best Western Plus Hotel location"
-                      />
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
             </div>
 
             {/* Form */}
             <div className="lg:col-span-3">
-              <div className="reveal bg-white border-t-4 border-[#9F8320] shadow-sm rounded-xl p-8 md:p-10">
-                <div className="flex items-center justify-between mb-8 pb-6 border-b border-stone-100">
+              <div className="reveal bg-white border-t-4 border-gold-500 shadow-sm rounded-xl p-8 md:p-10">
+                <div className="flex items-center justify-between mb-8 pb-6 border-b border-slate-100">
                   <div>
-                    <h2 className="font-serif text-2xl text-[#1e3a8a] font-semibold">
+                    <h2 className="font-serif text-2xl text-navy-800 font-semibold">
                       Registration Form
                     </h2>
-                    <p className="text-stone-400 text-sm mt-1">
+                    <p className="text-slate-500 text-sm mt-1">
                       Fill in your details to secure your place
                     </p>
                   </div>
-                  <div className="hidden sm:flex items-center gap-2 bg-stone-50 px-4 py-2 rounded-lg">
-                    <Users className="w-4 h-4 text-[#9F8320]" />
-                    <span className="text-sm font-semibold text-stone-700">
+                  <div className="hidden sm:flex items-center gap-2 bg-slate-50 px-4 py-2 rounded-lg">
+                    <Users className="w-4 h-4 text-gold-700" />
+                    <span className="text-sm font-semibold text-slate-700">
                       {form.spaces || 1}
                     </span>
                   </div>
@@ -1307,7 +1297,7 @@ export default function EventRegistrationPage() {
                 <form onSubmit={handleSubmit} className="space-y-6">
                   {/* Spaces */}
                   <div>
-                    <label className="block text-sm font-semibold text-stone-800 mb-2">
+                    <label className="block text-sm font-semibold text-slate-800 mb-2">
                       Number of Spaces <span className="text-red-400">*</span>
                     </label>
                     <div className="flex items-center gap-4">
@@ -1319,11 +1309,11 @@ export default function EventRegistrationPage() {
                             spaces: Math.max(1, p.spaces - 1),
                           }))
                         }
-                        className="w-10 h-10 border border-stone-300 rounded-lg flex items-center justify-center text-stone-600 hover:border-[#9F8320] hover:text-[#9F8320] transition-all"
+                        className="w-10 h-10 border border-slate-300 rounded-lg flex items-center justify-center text-slate-600 hover:border-gold-500 hover:text-gold-700 transition-all"
                       >
                         −
                       </button>
-                      <span className="w-12 text-center font-semibold text-lg text-stone-800">
+                      <span className="w-12 text-center font-semibold text-lg text-slate-800">
                         {form.spaces}
                       </span>
                       <button
@@ -1334,7 +1324,7 @@ export default function EventRegistrationPage() {
                             spaces: Math.min(20, p.spaces + 1),
                           }))
                         }
-                        className="w-10 h-10 border border-stone-300 rounded-lg flex items-center justify-center text-stone-600 hover:border-[#9F8320] hover:text-[#9F8320] transition-all"
+                        className="w-10 h-10 border border-slate-300 rounded-lg flex items-center justify-center text-slate-600 hover:border-gold-500 hover:text-gold-700 transition-all"
                       >
                         +
                       </button>
@@ -1344,12 +1334,12 @@ export default function EventRegistrationPage() {
                   {/* Participant Type */}
                   {/* Participant Type */}
                   <div>
-                    <label className="block text-sm font-semibold text-stone-800 mb-3">
+                    <label className="block text-sm font-semibold text-slate-800 mb-3">
                       Participant Type <span className="text-red-400">*</span>
                     </label>
 
                     {/* International Participants */}
-                    <p className="text-xs font-semibold text-stone-500 uppercase tracking-wider mb-2">
+                    <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
                       International Participants
                     </p>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
@@ -1387,20 +1377,20 @@ export default function EventRegistrationPage() {
                           }
                           className={`relative text-left p-4 rounded-xl border-2 transition-all ${
                             opt.disabled
-                              ? "border-stone-200 bg-stone-50 opacity-50 cursor-not-allowed"
+                              ? "border-slate-200 bg-slate-50 opacity-50 cursor-not-allowed"
                               : form.participant_type === opt.value
-                                ? "border-[#9F8320] bg-[#9F8320]/5 shadow-sm"
-                                : "border-stone-200 bg-white hover:border-stone-300"
+                                ? "border-gold-500 bg-gold-500/5 shadow-sm"
+                                : "border-slate-200 bg-white hover:border-slate-300"
                           }`}
                         >
-                          <p className="text-sm font-semibold text-stone-800">
+                          <p className="text-sm font-semibold text-slate-800">
                             {opt.label}
                           </p>
-                          <p className="text-lg font-bold text-[#1e3a8a] mt-1">
+                          <p className="text-lg font-bold text-navy-800 mt-1">
                             {opt.price}
                           </p>
                           {opt.subtitle && (
-                            <p className="text-xs text-[#9F8320] font-medium mt-0.5">
+                            <p className="text-xs text-gold-700 font-medium mt-0.5">
                               {opt.subtitle}
                             </p>
                           )}
@@ -1416,7 +1406,7 @@ export default function EventRegistrationPage() {
                           )}
                           {form.participant_type === opt.value &&
                             !opt.disabled && (
-                              <div className="absolute top-2 right-2 w-5 h-5 bg-[#9F8320] rounded-full flex items-center justify-center">
+                              <div className="absolute top-2 right-2 w-5 h-5 bg-navy-800 rounded-full flex items-center justify-center">
                                 <CheckCircle className="w-3 h-3 text-white" />
                               </div>
                             )}
@@ -1425,9 +1415,9 @@ export default function EventRegistrationPage() {
                     </div>
 
                     {/* Nepali Participants — subtle note, no self-serve selection */}
-                    <div className="border-t border-stone-100 pt-3">
-                      <p className="text-xs text-stone-500 leading-relaxed">
-                        <span className="font-medium text-stone-600">
+                    <div className="border-t border-slate-100 pt-3">
+                      <p className="text-xs text-slate-500 leading-relaxed">
+                        <span className="font-medium text-slate-600">
                           Nepali participants:
                         </span>{" "}
                         please register by contacting our office directly.
@@ -1435,14 +1425,14 @@ export default function EventRegistrationPage() {
                       <div className="flex flex-wrap gap-2 mt-2">
                         {/* <a
                           href="tel:+9779860656010"
-                          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9F8320] border border-[#9F8320]/30 rounded-lg px-3 py-1.5 hover:bg-[#9F8320]/5 transition-colors"
+                          className="inline-flex items-center gap-1.5 text-xs font-medium text-gold-700 border border-gold-500/30 rounded-lg px-3 py-1.5 hover:bg-gold-500/5 transition-colors"
                         >
                           <Phone className="w-3 h-3" />
                           +977 9860656010
                         </a> */}
                         <a
                           href="mailto:secretariat@niac.org.np"
-                          className="inline-flex items-center gap-1.5 text-xs font-medium text-[#9F8320] border border-[#9F8320]/30 rounded-lg px-3 py-1.5 hover:bg-[#9F8320]/5 transition-colors"
+                          className="inline-flex items-center gap-1.5 text-xs font-medium text-gold-700 border border-gold-500/30 rounded-lg px-3 py-1.5 hover:bg-gold-500/5 transition-colors"
                         >
                           <Mail className="w-3 h-3" />
                           secretariat@niac.org.np
@@ -1453,7 +1443,7 @@ export default function EventRegistrationPage() {
 
                   {/* Name */}
                   <div>
-                    <label className="block text-sm font-semibold text-stone-800 mb-2">
+                    <label className="block text-sm font-semibold text-slate-800 mb-2">
                       Full Name <span className="text-red-400">*</span>
                     </label>
                     <input
@@ -1463,14 +1453,14 @@ export default function EventRegistrationPage() {
                       onChange={handleChange}
                       required
                       placeholder="Dr. John Doe"
-                      className="w-full px-4 py-3.5 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#9F8320]/40 focus:border-[#9F8320] bg-white text-stone-900 placeholder-stone-400 text-sm transition-all"
+                      className="w-full px-4 py-3.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gold-500/40 focus:border-gold-500 bg-white text-slate-900 placeholder-slate-400 text-sm transition-all"
                     />
                   </div>
 
                   {/* Email + Phone */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-sm font-semibold text-stone-800 mb-2">
+                      <label className="block text-sm font-semibold text-slate-800 mb-2">
                         Email <span className="text-red-400">*</span>
                       </label>
                       <input
@@ -1480,11 +1470,11 @@ export default function EventRegistrationPage() {
                         onChange={handleChange}
                         required
                         placeholder="john@example.com"
-                        className="w-full px-4 py-3.5 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#9F8320]/40 focus:border-[#9F8320] bg-white text-stone-900 placeholder-stone-400 text-sm transition-all"
+                        className="w-full px-4 py-3.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gold-500/40 focus:border-gold-500 bg-white text-slate-900 placeholder-slate-400 text-sm transition-all"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-stone-800 mb-2">
+                      <label className="block text-sm font-semibold text-slate-800 mb-2">
                         Phone <span className="text-red-400">*</span>
                       </label>
                       <input
@@ -1494,14 +1484,14 @@ export default function EventRegistrationPage() {
                         onChange={handleChange}
                         required
                         placeholder="+977 1234567890"
-                        className="w-full px-4 py-3.5 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#9F8320]/40 focus:border-[#9F8320] bg-white text-stone-900 placeholder-stone-400 text-sm transition-all"
+                        className="w-full px-4 py-3.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gold-500/40 focus:border-gold-500 bg-white text-slate-900 placeholder-slate-400 text-sm transition-all"
                       />
                     </div>
                   </div>
 
                   {/* Company */}
                   <div>
-                    <label className="block text-sm font-semibold text-stone-800 mb-2">
+                    <label className="block text-sm font-semibold text-slate-800 mb-2">
                       Company / Organization
                     </label>
                     <input
@@ -1510,13 +1500,13 @@ export default function EventRegistrationPage() {
                       value={form.company}
                       onChange={handleChange}
                       placeholder="Law Firm, Institution, etc."
-                      className="w-full px-4 py-3.5 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#9F8320]/40 focus:border-[#9F8320] bg-white text-stone-900 placeholder-stone-400 text-sm transition-all"
+                      className="w-full px-4 py-3.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gold-500/40 focus:border-gold-500 bg-white text-slate-900 placeholder-slate-400 text-sm transition-all"
                     />
                   </div>
 
                   {/* Address */}
                   <div>
-                    <label className="block text-sm font-semibold text-stone-800 mb-2">
+                    <label className="block text-sm font-semibold text-slate-800 mb-2">
                       Address <span className="text-red-400">*</span>
                     </label>
                     <input
@@ -1526,14 +1516,14 @@ export default function EventRegistrationPage() {
                       onChange={handleChange}
                       required
                       placeholder="Street address, P.O. Box"
-                      className="w-full px-4 py-3.5 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#9F8320]/40 focus:border-[#9F8320] bg-white text-stone-900 placeholder-stone-400 text-sm transition-all"
+                      className="w-full px-4 py-3.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gold-500/40 focus:border-gold-500 bg-white text-slate-900 placeholder-slate-400 text-sm transition-all"
                     />
                   </div>
 
                   {/* City + State + ZIP */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
                     <div>
-                      <label className="block text-sm font-semibold text-stone-800 mb-2">
+                      <label className="block text-sm font-semibold text-slate-800 mb-2">
                         City <span className="text-red-400">*</span>
                       </label>
                       <input
@@ -1543,11 +1533,11 @@ export default function EventRegistrationPage() {
                         onChange={handleChange}
                         required
                         placeholder="Kathmandu"
-                        className="w-full px-4 py-3.5 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#9F8320]/40 focus:border-[#9F8320] bg-white text-stone-900 placeholder-stone-400 text-sm transition-all"
+                        className="w-full px-4 py-3.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gold-500/40 focus:border-gold-500 bg-white text-slate-900 placeholder-slate-400 text-sm transition-all"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-stone-800 mb-2">
+                      <label className="block text-sm font-semibold text-slate-800 mb-2">
                         State / Province <span className="text-red-400">*</span>
                       </label>
                       <input
@@ -1557,11 +1547,11 @@ export default function EventRegistrationPage() {
                         onChange={handleChange}
                         required
                         placeholder="Bagmati"
-                        className="w-full px-4 py-3.5 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#9F8320]/40 focus:border-[#9F8320] bg-white text-stone-900 placeholder-stone-400 text-sm transition-all"
+                        className="w-full px-4 py-3.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gold-500/40 focus:border-gold-500 bg-white text-slate-900 placeholder-slate-400 text-sm transition-all"
                       />
                     </div>
                     <div>
-                      <label className="block text-sm font-semibold text-stone-800 mb-2">
+                      <label className="block text-sm font-semibold text-slate-800 mb-2">
                         ZIP Code <span className="text-red-400">*</span>
                       </label>
                       <input
@@ -1571,14 +1561,14 @@ export default function EventRegistrationPage() {
                         onChange={handleChange}
                         required
                         placeholder="44600"
-                        className="w-full px-4 py-3.5 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#9F8320]/40 focus:border-[#9F8320] bg-white text-stone-900 placeholder-stone-400 text-sm transition-all"
+                        className="w-full px-4 py-3.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gold-500/40 focus:border-gold-500 bg-white text-slate-900 placeholder-slate-400 text-sm transition-all"
                       />
                     </div>
                   </div>
 
                   {/* Country */}
                   <div>
-                    <label className="block text-sm font-semibold text-stone-800 mb-2">
+                    <label className="block text-sm font-semibold text-slate-800 mb-2">
                       Country <span className="text-red-400">*</span>
                     </label>
                     <select
@@ -1586,7 +1576,7 @@ export default function EventRegistrationPage() {
                       value={form.country}
                       onChange={handleChange}
                       required
-                      className="w-full px-4 py-3.5 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#9F8320]/40 focus:border-[#9F8320] bg-white text-stone-900 text-sm transition-all appearance-none"
+                      className="w-full px-4 py-3.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gold-500/40 focus:border-gold-500 bg-white text-slate-900 text-sm transition-all appearance-none"
                       style={{
                         backgroundImage:
                           "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2375777d' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E\")",
@@ -1605,7 +1595,7 @@ export default function EventRegistrationPage() {
 
                   {/* Comment */}
                   <div>
-                    <label className="block text-sm font-semibold text-stone-800 mb-2">
+                    <label className="block text-sm font-semibold text-slate-800 mb-2">
                       Special Requests / Comments
                     </label>
                     <textarea
@@ -1614,20 +1604,20 @@ export default function EventRegistrationPage() {
                       onChange={handleChange}
                       rows="4"
                       placeholder="Dietary requirements, accessibility needs, or any questions..."
-                      className="w-full px-4 py-3.5 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#9F8320]/40 focus:border-[#9F8320] bg-white text-stone-900 placeholder-stone-400 text-sm transition-all resize-none"
+                      className="w-full px-4 py-3.5 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gold-500/40 focus:border-gold-500 bg-white text-slate-900 placeholder-slate-400 text-sm transition-all resize-none"
                     />
                   </div>
 
                   {/* Pricing Summary */}
                   {pricing && (
-                    <div className="bg-[#1e3a8a]/5 border border-[#1e3a8a]/15 rounded-xl p-5">
-                      <h4 className="font-semibold text-[#1e3a8a] text-sm mb-3">
+                    <div className="bg-navy-800/5 border border-navy-800/15 rounded-xl p-5">
+                      <h4 className="font-semibold text-navy-800 text-sm mb-3">
                         Registration Fee Summary
                       </h4>
                       <div className="space-y-2 text-sm">
-                        <div className="flex justify-between text-stone-600">
+                        <div className="flex justify-between text-slate-600">
                           <span>Participant Type</span>
-                          <span className="font-medium text-stone-800">
+                          <span className="font-medium text-slate-800">
                             {form.participant_type === "nepali_institutional"
                               ? "Institutional Fee"
                               : form.participant_type === "nepali_individual"
@@ -1640,23 +1630,23 @@ export default function EventRegistrationPage() {
                                     : "Standard"}
                           </span>
                         </div>
-                        <div className="flex justify-between text-stone-600">
+                        <div className="flex justify-between text-slate-600">
                           <span>Unit Price</span>
-                          <span className="font-medium text-stone-800">
+                          <span className="font-medium text-slate-800">
                             {pricing.unit}
                           </span>
                         </div>
-                        <div className="flex justify-between text-stone-600">
+                        <div className="flex justify-between text-slate-600">
                           <span>Number of Participants</span>
-                          <span className="font-medium text-stone-800">
+                          <span className="font-medium text-slate-800">
                             {form.spaces}
                           </span>
                         </div>
-                        <div className="border-t border-stone-200 pt-2 flex justify-between">
-                          <span className="font-semibold text-stone-800">
+                        <div className="border-t border-slate-200 pt-2 flex justify-between">
+                          <span className="font-semibold text-slate-800">
                             Total Amount
                           </span>
-                          <span className="font-bold text-lg text-[#1e3a8a]">
+                          <span className="font-bold text-lg text-navy-800">
                             {pricing.totalDisplay}
                           </span>
                         </div>
@@ -1669,7 +1659,7 @@ export default function EventRegistrationPage() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full bg-[#9F8320] hover:bg-[#9F8320]/90 disabled:bg-stone-400 text-white font-semibold py-4 px-8 rounded-xl transition-all duration-500 flex items-center justify-center gap-3 text-sm tracking-wider uppercase shadow-lg shadow-[#9F8320]/20"
+                      className="w-full bg-gold-500 hover:bg-gold-300 disabled:bg-slate-400 text-navy-900 font-semibold py-4 px-8 rounded-xl transition-all duration-500 flex items-center justify-center gap-3 text-sm tracking-wider uppercase shadow-lg shadow-gold-500/20"
                     >
                       {submitting ? (
                         <>
@@ -1683,7 +1673,7 @@ export default function EventRegistrationPage() {
                         </>
                       )}
                     </button>
-                    <p className="text-center text-xs text-stone-400 mt-4">
+                    <p className="text-center text-xs text-slate-500 mt-4">
                       By submitting, you agree to our terms and conditions. We
                       will handle your data in accordance with our privacy
                       policy.
@@ -1697,25 +1687,25 @@ export default function EventRegistrationPage() {
       </section>
 
       {/* Already Registered? Lookup */}
-      <section className="pb-16 bg-white border-t border-stone-100">
+      <section className="pb-16 bg-white border-t border-slate-100">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-8 pt-10">
           <div className="text-center">
-            <p className="text-stone-500 text-sm">
+            <p className="text-slate-500 text-sm">
               Already registered?{" "}
               <button
                 onClick={() => setShowLookupForm(!showLookupForm)}
-                className="text-[#9F8320] font-semibold hover:underline"
+                className="text-gold-700 font-semibold hover:underline"
               >
                 Look up your registration
               </button>
             </p>
           </div>
           {showLookupForm && (
-            <div className="max-w-md mx-auto mt-6 bg-stone-50 border border-stone-200 rounded-xl p-6">
-              <h4 className="font-semibold text-stone-800 mb-1">
+            <div className="max-w-md mx-auto mt-6 bg-slate-50 border border-slate-200 rounded-xl p-6">
+              <h4 className="font-semibold text-slate-800 mb-1">
                 Find Your Booking
               </h4>
-              <p className="text-xs text-stone-400 mb-4">
+              <p className="text-xs text-slate-500 mb-4">
                 Enter the email and Registration ID you received.
               </p>
               {lookupError && (
@@ -1731,7 +1721,7 @@ export default function EventRegistrationPage() {
                   onChange={handleLookupChange}
                   required
                   placeholder="Your email address"
-                  className="w-full px-4 py-3 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#9F8320]/40 focus:border-[#9F8320] bg-white text-stone-900 placeholder-stone-400 text-sm"
+                  className="w-full px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gold-500/40 focus:border-gold-500 bg-white text-slate-900 placeholder-slate-400 text-sm"
                 />
                 <input
                   type="text"
@@ -1740,12 +1730,12 @@ export default function EventRegistrationPage() {
                   onChange={handleLookupChange}
                   required
                   placeholder="Your Registration ID (e.g., ADR-001)"
-                  className="w-full px-4 py-3 border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#9F8320]/40 focus:border-[#9F8320] bg-white text-stone-900 placeholder-stone-400 text-sm"
+                  className="w-full px-4 py-3 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-gold-500/40 focus:border-gold-500 bg-white text-slate-900 placeholder-slate-400 text-sm"
                 />
                 <button
                   type="submit"
                   disabled={lookupLoading}
-                  className="w-full bg-[#9F8320] hover:bg-[#9F8320]/90 disabled:bg-stone-400 text-white font-semibold py-3 px-6 rounded-xl transition-all text-sm tracking-wider uppercase"
+                  className="w-full bg-gold-500 hover:bg-gold-300 disabled:bg-slate-400 text-navy-900 font-semibold py-3 px-6 rounded-xl transition-all text-sm tracking-wider uppercase"
                 >
                   {lookupLoading ? "Searching..." : "Search"}
                 </button>

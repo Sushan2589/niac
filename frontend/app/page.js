@@ -20,6 +20,7 @@ import { useBlogs } from "./hooks/useBlogs";
 import { useBulletins } from "./hooks/useBulletins";
 import SummitCountdown from "./components/SummitCountdown";
 import DelegatePackageTeaser from "./components/DelegatePackageTeaser";
+import TravelPartnerCard from "./components/TravelPartnerCard";
 import PhotoGallery from "./components/PhotoGallery";
 import ModelClausesSection from "./components/ModelClausesSection";
 import AddToCalendarButton from "./components/AddToCalendarButton";
@@ -42,7 +43,7 @@ function HeroSection() {
         alt="Kathmandu cityscape with Himalayan mountains"
         overlayStyle={{
           background:
-            "linear-gradient(180deg, rgba(6,15,41,0.72) 0%, rgba(9,23,61,0.78) 52%, rgba(6,15,41,0.92) 100%)",
+            "linear-gradient(180deg, rgba(5,13,36,0.72) 0%, rgba(8,20,51,0.78) 52%, rgba(5,13,36,0.92) 100%)",
         }}
         radialStyle={{
           background:
@@ -52,18 +53,18 @@ function HeroSection() {
 
       <div className="relative z-20 text-center px-4 sm:px-8 max-w-6xl mx-auto w-full">
         {/* Co-host Event Pill */}
-        <div className="hero-enter hero-enter-1 mb-3 sm:mb-4 inline-flex items-center gap-2.5 sm:gap-3 bg-[#081433]/85 px-4 sm:px-5 py-1.5 rounded-full border border-[#C9A961]/45">
-          <span className="h-px w-3 sm:w-4 bg-[#C9A961]" />
-          <span className="text-[#F2D58B] text-[10px] sm:text-xs font-semibold uppercase tracking-[0.16em] sm:tracking-[0.2em]">
+        <div className="hero-enter hero-enter-1 mb-3 sm:mb-4 inline-flex items-center gap-2.5 sm:gap-3 bg-navy-900/85 px-4 sm:px-5 py-1.5 rounded-full border border-gold-500/45">
+          <span className="h-px w-3 sm:w-4 bg-gold-500" />
+          <span className="text-gold-300 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.16em] sm:tracking-[0.2em]">
             NIAC &times; AIADR &middot; Flagship International Summit
           </span>
-          <span className="h-px w-3 sm:w-4 bg-[#C9A961]" />
+          <span className="h-px w-3 sm:w-4 bg-gold-500" />
         </div>
 
         {/* Display Headline */}
         <h1 className="hero-enter hero-enter-2 text-white font-serif font-bold text-[32px] sm:text-5xl lg:text-[54px] xl:text-[62px] mb-2.5 sm:mb-3 leading-[1.08] tracking-tight">
           Asia ADR Summit &amp;{" "}
-          <span className="block sm:inline text-transparent bg-clip-text bg-gradient-to-r from-[#F2D58B] via-[#D8B665] to-[#C9A961] italic">
+          <span className="block sm:inline text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-300 to-gold-500 italic">
             Nepal ADR Week 2027
           </span>
         </h1>
@@ -91,14 +92,14 @@ function HeroSection() {
             href={REGISTER_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-gold-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-b from-[#D4AF37] to-[#B08A2E] hover:from-[#E0BD49] hover:to-[#C0993A] text-white px-7 sm:px-8 py-3 sm:py-3.5 rounded-md font-sans text-xs sm:text-sm uppercase tracking-[0.16em] sm:min-w-[220px] shadow-lg hover:-translate-y-0.5 transition-all font-bold"
+            className="btn-gold-sheen w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gold-500 hover:bg-gold-300 text-navy-900 px-7 sm:px-8 py-3 sm:py-3.5 rounded-md font-sans text-xs sm:text-sm uppercase tracking-[0.16em] sm:min-w-[220px] shadow-lg hover:-translate-y-0.5 transition-all font-bold"
           >
             Register Now
             <ArrowUpRight className="w-4 h-4" />
           </a>
           <Link
             href={SUMMIT_PATH}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-white/40 bg-[#081433]/60 hover:bg-[#0F2454]/80 hover:border-[#E6C87A] text-white px-7 sm:px-8 py-3 sm:py-3.5 rounded-md font-sans text-xs sm:text-sm uppercase tracking-[0.16em] sm:min-w-[220px] transition-all font-semibold"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-white/40 bg-navy-900/60 hover:bg-navy-800/80 hover:border-gold-300 text-white px-7 sm:px-8 py-3 sm:py-3.5 rounded-md font-sans text-xs sm:text-sm uppercase tracking-[0.16em] sm:min-w-[220px] transition-all font-semibold"
           >
             Explore Summit Details
             <ArrowRight className="w-4 h-4" />
@@ -108,8 +109,8 @@ function HeroSection() {
 
         {/* Event Highlights (4 Crisp Translucent Navy Cards — zero blur lag) */}
         <div className="hero-enter hero-enter-6 grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5 max-w-5xl mx-auto">
-          <div className="bg-[#081433]/82 border border-white/15 hover:border-[#C9A961]/55 hover:-translate-y-0.5 p-3 sm:p-4 rounded-xl text-white transition-all">
-            <Calendar className="text-[#E6C87A] mb-1.5 sm:mb-2 w-5 h-5 sm:w-6 sm:h-6 mx-auto" />
+          <div className="bg-navy-900/82 border border-white/15 hover:border-gold-500/55 hover:-translate-y-0.5 p-3 sm:p-4 rounded-xl text-white transition-all flex flex-col justify-center">
+            <Calendar className="text-gold-300 mb-1.5 sm:mb-2 w-5 h-5 sm:w-6 sm:h-6 mx-auto" />
             <h3 className="font-serif font-bold text-sm sm:text-base mb-0.5">
               5-7 March 2027
             </h3>
@@ -118,10 +119,11 @@ function HeroSection() {
             </p>
           </div>
 
-          <div className="bg-[#081433]/82 border border-white/15 hover:border-[#C9A961]/55 hover:-translate-y-0.5 p-3 sm:p-4 rounded-xl text-white transition-all">
-            <MapPin className="text-[#E6C87A] mb-1.5 sm:mb-2 w-5 h-5 sm:w-6 sm:h-6 mx-auto" />
-            <h3 className="font-serif font-bold text-sm sm:text-base mb-0.5">
+          <div className="bg-navy-900/82 border border-white/15 hover:border-gold-500/55 hover:-translate-y-0.5 p-3 sm:p-4 rounded-xl text-white transition-all flex flex-col justify-center">
+            <MapPin className="text-gold-300 mb-1.5 sm:mb-2 w-5 h-5 sm:w-6 sm:h-6 mx-auto" />
+            <h3 className="font-serif font-bold text-[13px]! sm:text-lg! leading-snug! whitespace-nowrap mb-1">
               The Everest Hotel
+              <span className="block mt-0.5">The Royal Tulip Hotel</span>
             </h3>
             <p className="text-[11px] sm:text-xs text-slate-300/80">
               Kathmandu, Nepal
@@ -130,9 +132,9 @@ function HeroSection() {
 
           <Link
             href="/international-panelist"
-            className="bg-[#081433]/82 border border-white/15 hover:border-[#C9A961]/60 hover:bg-[#0F2454]/85 hover:-translate-y-0.5 p-3 sm:p-4 rounded-xl text-white transition-all block"
+            className="bg-navy-900/82 border border-white/15 hover:border-gold-500/60 hover:bg-navy-800/85 hover:-translate-y-0.5 p-3 sm:p-4 rounded-xl text-white transition-all flex flex-col justify-center"
           >
-            <Users className="text-[#E6C87A] mb-1.5 sm:mb-2 w-5 h-5 sm:w-6 sm:h-6 mx-auto" />
+            <Users className="text-gold-300 mb-1.5 sm:mb-2 w-5 h-5 sm:w-6 sm:h-6 mx-auto" />
             <h3 className="font-serif font-bold text-sm sm:text-base mb-0.5">
               45+ Speakers
             </h3>
@@ -143,9 +145,9 @@ function HeroSection() {
 
           <Link
             href="/supporting-organizations"
-            className="bg-[#081433]/82 border border-white/15 hover:border-[#C9A961]/60 hover:bg-[#0F2454]/85 hover:-translate-y-0.5 p-3 sm:p-4 rounded-xl text-white transition-all block"
+            className="bg-navy-900/82 border border-white/15 hover:border-gold-500/60 hover:bg-navy-800/85 hover:-translate-y-0.5 p-3 sm:p-4 rounded-xl text-white transition-all flex flex-col justify-center"
           >
-            <Handshake className="text-[#E6C87A] mb-1.5 sm:mb-2 w-5 h-5 sm:w-6 sm:h-6 mx-auto" />
+            <Handshake className="text-gold-300 mb-1.5 sm:mb-2 w-5 h-5 sm:w-6 sm:h-6 mx-auto" />
             <h3 className="font-serif font-bold text-sm sm:text-base mb-0.5">
               40+ Partners
             </h3>
@@ -188,19 +190,19 @@ function WhyChooseUs() {
   ];
 
   return (
-    <section className="section-auto py-20 sm:py-24 bg-[#F6F7FA] border-y border-slate-200/70">
+    <section className="section-auto py-20 sm:py-24 bg-mist border-y border-slate-200/70">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
           <div>
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#9F8320] mb-3">
-              <span className="h-px w-6 bg-[#C9A961]" />
+            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-gold-700 mb-3">
+              <span className="h-px w-6 bg-gold-500" />
               The NIAC Standard
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-[42px] text-[#0B1D48] font-bold leading-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-[42px] text-navy-800 font-bold leading-tight">
               Why Choose NIAC
             </h2>
           </div>
-          <p className="text-slate-500 text-sm sm:text-base max-w-md leading-relaxed">
+          <p className="text-slate-600 text-sm sm:text-base max-w-md leading-relaxed">
             Strategic neutrality between India and China, aligned with the 1958
             New York Convention and UNCITRAL standards.
           </p>
@@ -209,7 +211,7 @@ function WhyChooseUs() {
         {/* Asymmetric 12-Col Dribbble Bento Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
           {/* Left Deep Himalayan Navy Editorial Pillar */}
-          <div className="reveal lg:col-span-5 rounded-2xl bg-[#081433] text-white p-7 sm:p-9 border-t-[3px] border-t-[#C9A961] flex flex-col justify-between relative overflow-hidden shadow-lg">
+          <div className="reveal lg:col-span-5 rounded-2xl bg-navy-900 text-white p-7 sm:p-9 border-t-[3px] border-t-gold-500 flex flex-col justify-between relative overflow-hidden shadow-lg">
             <div
               className="pointer-events-none absolute inset-0"
               style={{
@@ -218,17 +220,17 @@ function WhyChooseUs() {
               }}
             />
             <div className="relative z-10">
-              <span className="inline-block text-[10px] font-bold uppercase tracking-[0.22em] text-[#F2D58B] mb-4">
+              <span className="inline-block text-[10px] font-bold uppercase tracking-[0.22em] text-gold-300 mb-4">
                 Neutral Seat · Kathmandu
               </span>
               <h3 className="font-serif text-2xl sm:text-3xl font-bold leading-snug mb-5">
                 Principled Resolution Without Courtroom Delay
               </h3>
-              <blockquote className="border-l-2 border-[#C9A961] pl-4 text-sm text-slate-200/90 italic leading-relaxed mb-6">
+              <blockquote className="border-l-2 border-gold-500 pl-4 text-sm text-slate-200/90 italic leading-relaxed mb-6">
                 &ldquo;Discourage litigation. Persuade your neighbours to
                 compromise whenever you can. As a peace-maker, the lawyer has a
                 superior opportunity of being a good man.&rdquo;
-                <footer className="not-italic text-[11px] font-bold uppercase tracking-[0.16em] text-[#F2D58B] mt-2">
+                <footer className="not-italic text-[11px] font-bold uppercase tracking-[0.16em] text-gold-300 mt-2">
                   Abraham Lincoln
                 </footer>
               </blockquote>
@@ -237,7 +239,7 @@ function WhyChooseUs() {
             {/* Institutional Metrics Strip */}
             <div className="relative z-10 grid grid-cols-3 gap-3 pt-6 border-t border-white/15">
               <div>
-                <div className="font-serif text-2xl sm:text-3xl font-bold text-[#F2D58B]">
+                <div className="font-serif text-2xl sm:text-3xl font-bold text-gold-300">
                   <AnimatedCounter end={2013} suffix="" duration={1100} />
                 </div>
                 <p className="text-[10px] uppercase tracking-[0.14em] text-slate-300 mt-1">
@@ -245,7 +247,7 @@ function WhyChooseUs() {
                 </p>
               </div>
               <div>
-                <div className="font-serif text-2xl sm:text-3xl font-bold text-[#F2D58B]">
+                <div className="font-serif text-2xl sm:text-3xl font-bold text-gold-300">
                   <AnimatedCounter end={8} suffix="+" duration={900} />
                 </div>
                 <p className="text-[10px] uppercase tracking-[0.14em] text-slate-300 mt-1">
@@ -253,7 +255,7 @@ function WhyChooseUs() {
                 </p>
               </div>
               <div>
-                <div className="font-serif text-2xl sm:text-3xl font-bold text-[#F2D58B]">
+                <div className="font-serif text-2xl sm:text-3xl font-bold text-gold-300">
                   <AnimatedCounter end={170} suffix="+" duration={1200} />
                 </div>
                 <p className="text-[10px] uppercase tracking-[0.14em] text-slate-300 mt-1">
@@ -270,19 +272,19 @@ function WhyChooseUs() {
               return (
                 <div
                   key={feature.title}
-                  className="reveal group bg-white p-7 rounded-2xl border border-slate-200/90 border-t-[3px] border-t-[#C9A961] shadow-sm hover:shadow-[0_16px_36px_rgba(11,29,72,0.09)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+                  className="reveal group bg-white p-7 rounded-2xl border border-slate-200/90 border-t-[3px] border-t-gold-500 shadow-sm hover:shadow-[0_16px_36px_rgba(11,29,72,0.09)] hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
                   style={{ transitionDelay: `${i * 80}ms` }}
                 >
                   <div>
                     <div className="flex items-center justify-between mb-5">
-                      <div className="w-11 h-11 rounded-lg bg-[#0B1D48]/[0.05] border border-[#0B1D48]/10 flex items-center justify-center text-[#0B1D48] group-hover:bg-[#0B1D48] group-hover:text-[#F2D58B] transition-colors">
+                      <div className="w-11 h-11 rounded-lg bg-navy-800/[0.05] border border-navy-800/10 flex items-center justify-center text-navy-800 group-hover:bg-navy-800 group-hover:text-gold-300 transition-colors">
                         <Icon className="w-5 h-5" />
                       </div>
-                      <span className="font-serif text-xl font-bold text-[#C9A961]/70">
+                      <span className="font-serif text-xl font-bold text-gold-700">
                         {feature.num}
                       </span>
                     </div>
-                    <h3 className="font-serif text-2xl text-[#0B1D48] font-bold mb-2.5">
+                    <h3 className="font-serif text-2xl text-navy-800 font-bold mb-2.5">
                       {feature.title}
                     </h3>
                     <p className="text-sm leading-relaxed text-slate-600">
@@ -298,17 +300,17 @@ function WhyChooseUs() {
               const wide = features[2];
               const WideIcon = wide.icon;
               return (
-                <div className="reveal sm:col-span-2 group bg-white p-7 sm:p-8 rounded-2xl border border-slate-200/90 border-l-[4px] border-l-[#C9A961] shadow-sm hover:shadow-[0_16px_36px_rgba(11,29,72,0.09)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                <div className="reveal sm:col-span-2 group bg-white p-7 sm:p-8 rounded-2xl border border-slate-200/90 border-l-[4px] border-l-gold-500 shadow-sm hover:shadow-[0_16px_36px_rgba(11,29,72,0.09)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                   <div className="flex items-start gap-4 sm:gap-5">
-                    <div className="w-12 h-12 rounded-xl bg-[#0B1D48]/[0.05] border border-[#0B1D48]/10 flex items-center justify-center text-[#0B1D48] group-hover:bg-[#0B1D48] group-hover:text-[#F2D58B] transition-colors shrink-0">
+                    <div className="w-12 h-12 rounded-xl bg-navy-800/[0.05] border border-navy-800/10 flex items-center justify-center text-navy-800 group-hover:bg-navy-800 group-hover:text-gold-300 transition-colors shrink-0">
                       <WideIcon className="w-6 h-6" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="font-serif text-sm font-bold text-[#C9A961]">
+                        <span className="font-serif text-sm font-bold text-gold-700">
                           {wide.num}
                         </span>
-                        <h3 className="font-serif text-xl sm:text-2xl text-[#0B1D48] font-bold">
+                        <h3 className="font-serif text-xl sm:text-2xl text-navy-800 font-bold">
                           {wide.title}
                         </h3>
                       </div>
@@ -320,13 +322,13 @@ function WhyChooseUs() {
                   <div className="flex sm:flex-col gap-2.5 shrink-0">
                     <Link
                       href="/about"
-                      className="inline-flex items-center justify-center gap-1.5 bg-[#081433] hover:bg-[#0B1D48] text-white px-4 py-2.5 rounded-lg text-[11px] font-bold uppercase tracking-[0.14em] transition-colors"
+                      className="inline-flex items-center justify-center gap-1.5 bg-navy-900 hover:bg-navy-800 text-white px-4 py-2.5 rounded-lg text-[11px] font-bold uppercase tracking-[0.14em] transition-colors"
                     >
-                      About NIAC <ArrowRight className="w-3.5 h-3.5 text-[#F2D58B]" />
+                      About NIAC <ArrowRight className="w-3.5 h-3.5 text-gold-300" />
                     </Link>
                     <Link
                       href="/fee-calculator"
-                      className="inline-flex items-center justify-center gap-1.5 border border-slate-300 hover:border-[#0B1D48] text-[#0B1D48] px-4 py-2.5 rounded-lg text-[11px] font-bold uppercase tracking-[0.14em] transition-colors"
+                      className="inline-flex items-center justify-center gap-1.5 border border-slate-300 hover:border-navy-800 text-navy-800 px-4 py-2.5 rounded-lg text-[11px] font-bold uppercase tracking-[0.14em] transition-colors"
                     >
                       Fee Schedule
                     </Link>
@@ -345,7 +347,7 @@ function SummitFeatureBanner() {
   return (
     <section className="section-auto py-16 sm:py-20 bg-white">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8">
-        <div className="reveal-scale relative rounded-2xl overflow-hidden bg-[#081433] border border-[#C9A961]/30 shadow-xl">
+        <div className="reveal-scale relative rounded-2xl overflow-hidden bg-navy-900 border border-gold-500/30 shadow-xl">
           <div className="absolute inset-0 opacity-20">
             <Image
               src="/images/herobg.png"
@@ -360,14 +362,14 @@ function SummitFeatureBanner() {
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(100deg, rgba(8,20,51,0.96) 0%, rgba(15,36,84,0.88) 55%, rgba(8,20,51,0.75) 100%)",
+                "linear-gradient(100deg, rgba(8,20,51,0.96) 0%, rgba(11,29,72,0.88) 55%, rgba(8,20,51,0.75) 100%)",
             }}
           />
           <div className="relative z-10 p-6 sm:p-12 lg:p-14">
             <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 pb-8 sm:pb-10 border-b border-white/10">
               <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[#F2D58B] mb-3">
-                  <span className="h-px w-6 bg-[#C9A961]" />
+                <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-gold-300 mb-3">
+                  <span className="h-px w-6 bg-gold-500" />
                   5-7 March 2027 &middot; Kathmandu, Nepal
                 </div>
                 <h2 className="font-serif text-2xl sm:text-3xl lg:text-4xl text-white font-bold leading-tight mb-3">
@@ -385,13 +387,13 @@ function SummitFeatureBanner() {
                   href={REGISTER_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-gold-sheen inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-gradient-to-b from-[#D4AF37] to-[#B08A2E] hover:from-[#E0BD49] hover:to-[#C0993A] text-white text-xs font-bold uppercase tracking-[0.15em] shadow-lg transition-all whitespace-nowrap"
+                  className="btn-gold-sheen inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md bg-gold-500 hover:bg-gold-300 text-navy-900 text-xs font-bold uppercase tracking-[0.15em] shadow-lg transition-all whitespace-nowrap"
                 >
                   Register Now <ArrowUpRight className="w-4 h-4" />
                 </a>
                 <Link
                   href={SUMMIT_PATH}
-                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md border border-white/30 hover:border-[#E6C87A] hover:bg-white/10 text-white text-xs font-semibold uppercase tracking-[0.15em] transition-all whitespace-nowrap"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-md border border-white/30 hover:border-gold-300 hover:bg-white/10 text-white text-xs font-semibold uppercase tracking-[0.15em] transition-all whitespace-nowrap"
                 >
                   View Summit Page <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -426,24 +428,24 @@ function TravelPartnersSection() {
       <div className="max-w-[1280px] mx-auto px-4 sm:px-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 reveal">
           <div>
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#9F8320] mb-2">
-              <span className="h-px w-6 bg-[#C9A961]" />
+            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-gold-700 mb-2">
+              <span className="h-px w-6 bg-gold-500" />
               Summit 2027 · Travel &amp; Hospitality
             </div>
-            <h2 className="font-serif text-2xl sm:text-3xl text-[#0B1D48] font-bold leading-tight">
-              Official Travel &amp; Tour Partner
+            <h2 className="font-serif text-2xl sm:text-3xl text-navy-800 font-bold leading-tight">
+              Official Travel &amp; Tour Partners
             </h2>
           </div>
           <Link
             href={`${SUMMIT_PATH}#travel-partners`}
-            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.15em] text-[#0B1D48] hover:text-[#9F8320] transition-colors shrink-0"
+            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.15em] text-navy-800 hover:text-gold-700 transition-colors shrink-0"
           >
             Full Travel Guide <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
         {/* Full-Width Spotlight Card: Raintree Tours and Travel Pvt. Ltd. */}
-        <div className="reveal bg-gradient-to-br from-[#FAFBFD] via-white to-[#FAF6EA]/60 rounded-2xl border border-slate-200/90 border-t-[4px] border-t-[#C9A961] shadow-[0_14px_40px_rgba(11,29,72,0.08)] p-6 sm:p-9 lg:p-10">
+        <div className="reveal bg-gradient-to-br from-mist via-white to-gold-50/60 rounded-2xl border border-slate-200/90 border-t-[4px] border-t-gold-500 shadow-[0_14px_40px_rgba(11,29,72,0.08)] p-6 sm:p-9 lg:p-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-9 items-center">
             {/* Prominent Logo Well */}
             <div className="lg:col-span-5 flex flex-col items-center lg:items-start">
@@ -452,7 +454,7 @@ function TravelPartnersSection() {
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Visit Raintree Tours and Travel website"
-                className="group w-full max-w-[380px] bg-white border border-[#C9A961]/45 hover:border-[#C9A961] rounded-2xl px-3 py-2 shadow-sm hover:shadow-md transition-all flex items-center justify-center"
+                className="group w-full max-w-[380px] bg-white border border-gold-500/45 hover:border-gold-500 rounded-2xl px-3 py-2 shadow-sm hover:shadow-md transition-all flex items-center justify-center"
               >
                 <Image
                   src="/logos/raintree.png"
@@ -467,10 +469,10 @@ function TravelPartnersSection() {
 
             {/* Details */}
             <div className="lg:col-span-7 text-center lg:text-left">
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#0B1D48] text-[#F2D58B] text-[10px] font-bold uppercase tracking-[0.16em] mb-3">
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-navy-800 text-gold-300 text-[10px] font-bold uppercase tracking-[0.16em] mb-3">
                 Official Travel &amp; Tour Partner
               </span>
-              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1D48] mb-3 leading-tight">
+              <h3 className="font-serif text-2xl sm:text-3xl font-bold text-navy-800 mb-3 leading-tight">
                 Raintree Tours and Travel Pvt. Ltd.
               </h3>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-6">
@@ -480,31 +482,32 @@ function TravelPartnersSection() {
                 delegates.
               </p>
 
-              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+              <div className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center lg:justify-start gap-3">
                 <Link
                   href={`${SUMMIT_PATH}#travel-partners`}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#0B1D48] hover:bg-[#132C6B] text-white text-xs font-bold uppercase tracking-[0.14em] shadow-sm transition-all"
+                  className="w-full sm:w-auto whitespace-nowrap inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-navy-800 hover:bg-navy-700 text-white text-xs font-bold uppercase tracking-[0.14em] shadow-sm transition-all"
                 >
-                  View Travel Details <ArrowRight className="w-4 h-4 text-[#F2D58B]" />
+                  View Travel Details <ArrowRight className="w-4 h-4 text-gold-300" />
                 </Link>
                 <a
                   href="https://raintree.inproacademy.com.np/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-gradient-to-r from-[#C9A961] to-[#B08E3E] hover:from-[#D8B970] hover:to-[#C09B45] text-[#07122E] text-xs font-bold uppercase tracking-[0.14em] shadow-sm transition-all"
+                  className="w-full sm:w-auto whitespace-nowrap inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-gold-500 hover:bg-gold-300 text-navy-900 text-xs font-bold uppercase tracking-[0.14em] shadow-sm transition-all"
                 >
                   Visit Raintree Website <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
                 <a
                   href="mailto:secretariat@niac.org.np"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-[#C9A961]/70 bg-white hover:bg-[#FAF6EA] text-[#0B1D48] text-xs font-bold uppercase tracking-[0.14em] transition-all"
+                  className="w-full sm:w-auto whitespace-nowrap inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-gold-500/70 bg-white hover:bg-gold-50 text-navy-800 text-xs font-bold uppercase tracking-[0.14em] transition-all"
                 >
-                  secretariat@niac.org.np <ArrowUpRight className="w-3.5 h-3.5 text-[#9F8320]" />
+                  secretariat@niac.org.np <ArrowUpRight className="w-3.5 h-3.5 text-gold-700" />
                 </a>
               </div>
             </div>
           </div>
         </div>
+        <TravelPartnerCard />
       </div>
     </section>
   );
@@ -519,22 +522,22 @@ function PublicationsSection() {
   const latestBulletin = bulletins[0] || null;
 
   return (
-    <section className="section-auto py-16 sm:py-24 bg-[#F6F7FA] border-y border-slate-200/70">
+    <section className="section-auto py-16 sm:py-24 bg-mist border-y border-slate-200/70">
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8">
         {/* Editorial Magazine Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 reveal">
           <div>
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#9F8320] mb-2">
-              <span className="h-px w-6 bg-[#C9A961]" />
+            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-gold-700 mb-2">
+              <span className="h-px w-6 bg-gold-500" />
               Journal &amp; Official Bulletin
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-[42px] text-[#0B1D48] font-bold leading-tight">
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-[42px] text-navy-800 font-bold leading-tight">
               NIAC Activities &amp; Insights
             </h2>
           </div>
           <Link
             href="/blogs"
-            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-[#0B1D48] hover:text-[#9F8320] transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.15em] text-navy-800 hover:text-gold-700 transition-colors"
           >
             View All Publications <ArrowRight className="w-4 h-4" />
           </Link>
@@ -554,7 +557,7 @@ function PublicationsSection() {
             {/* Left: Featured Magazine Lead Story */}
             <Link
               href={`/blogs/${leadBlog.slug}`}
-              className="group reveal lg:col-span-7 flex flex-col rounded-2xl overflow-hidden bg-white border border-slate-200/90 shadow-sm hover:shadow-[0_20px_44px_rgba(11,29,72,0.12)] hover:border-[#C9A961]/60 transition-all duration-400"
+              className="group reveal lg:col-span-7 flex flex-col rounded-2xl overflow-hidden bg-white border border-slate-200/90 shadow-sm hover:shadow-[0_20px_44px_rgba(11,29,72,0.12)] hover:border-gold-500/60 transition-all duration-400"
             >
               <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
                 <img
@@ -573,7 +576,7 @@ function PublicationsSection() {
                   }}
                 />
                 <div className="absolute top-4 left-4 flex items-center gap-2">
-                  <span className="px-3 py-1 rounded-full bg-[#081433]/90 text-[10px] font-bold uppercase tracking-[0.16em] text-[#F2D58B] border border-[#C9A961]/40">
+                  <span className="px-3 py-1 rounded-full bg-navy-900/90 text-[10px] font-bold uppercase tracking-[0.16em] text-gold-300 border border-gold-500/40">
                     {leadBlog.category || "Featured Insight"}
                   </span>
                 </div>
@@ -583,7 +586,7 @@ function PublicationsSection() {
                   <span className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400 block mb-2.5">
                     {formatBlogDate(leadBlog, "long")}
                   </span>
-                  <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1D48] mb-3 group-hover:text-[#9F8320] transition-colors leading-snug">
+                  <h3 className="font-serif text-2xl sm:text-3xl font-bold text-navy-800 mb-3 group-hover:text-gold-700 transition-colors leading-snug">
                     {leadBlog.title}
                   </h3>
                   {leadBlog.excerpt && (
@@ -592,7 +595,7 @@ function PublicationsSection() {
                     </p>
                   )}
                 </div>
-                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-[#9F8320] group-hover:text-[#0B1D48] transition-colors">
+                <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-gold-700 group-hover:text-navy-800 transition-colors">
                   Read Full Article <ArrowRight className="w-4 h-4" />
                 </span>
               </div>
@@ -604,7 +607,7 @@ function PublicationsSection() {
                 <Link
                   key={blog.slug || blog.id}
                   href={`/blogs/${blog.slug}`}
-                  className="group reveal flex gap-4 p-4 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md hover:border-[#C9A961]/60 transition-all duration-300"
+                  className="group reveal flex gap-4 p-4 rounded-2xl bg-white border border-slate-200/90 shadow-sm hover:shadow-md hover:border-gold-500/60 transition-all duration-300"
                   style={{ transitionDelay: `${(i + 1) * 70}ms` }}
                 >
                   <div className="relative w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-xl overflow-hidden bg-slate-100">
@@ -626,14 +629,14 @@ function PublicationsSection() {
                   </div>
                   <div className="flex flex-col justify-between min-w-0 py-0.5">
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#9F8320] block mb-1">
+                      <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-gold-700 block mb-1">
                         {formatBlogDate(blog, "short")}
                       </span>
-                      <h3 className="font-serif text-base sm:text-lg font-bold text-[#0B1D48] line-clamp-2 group-hover:text-[#9F8320] transition-colors leading-snug">
+                      <h3 className="font-serif text-base sm:text-lg font-bold text-navy-800 line-clamp-2 group-hover:text-gold-700 transition-colors leading-snug">
                         {blog.title}
                       </h3>
                     </div>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 group-hover:text-[#0B1D48] mt-2">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-600 group-hover:text-navy-800 mt-2">
                       Read <ArrowRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
@@ -642,8 +645,8 @@ function PublicationsSection() {
 
               {/* Integrated Official NIAC Bulletin Card */}
               {!bulletinsLoading && latestBulletin && (
-                <div className="reveal mt-auto rounded-2xl bg-[#081433] text-white p-5 sm:p-6 border-t-[3px] border-t-[#C9A961] flex items-center gap-4 shadow-md">
-                  <div className="w-20 h-24 shrink-0 rounded-lg overflow-hidden border border-white/15 bg-[#0F204A]">
+                <div className="reveal mt-auto rounded-2xl bg-navy-900 text-white p-5 sm:p-6 border-t-[3px] border-t-gold-500 flex items-center gap-4 shadow-md">
+                  <div className="w-20 h-24 shrink-0 rounded-lg overflow-hidden border border-white/15 bg-navy-800">
                     <img
                       className="w-full h-full object-cover"
                       src={
@@ -657,7 +660,7 @@ function PublicationsSection() {
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <span className="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-[#F2D58B] mb-1">
+                    <span className="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-gold-300 mb-1">
                       Official Bulletin
                     </span>
                     <h3 className="font-serif text-base sm:text-lg font-bold text-white line-clamp-2 leading-snug mb-1.5">
@@ -670,7 +673,7 @@ function PublicationsSection() {
                     )}
                     <Link
                       href="/blogs"
-                      className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#F2D58B] hover:text-white transition-colors"
+                      className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-gold-300 hover:text-white transition-colors"
                     >
                       Read Publication <ArrowUpRight className="w-3.5 h-3.5" />
                     </Link>
@@ -680,7 +683,7 @@ function PublicationsSection() {
             </div>
           </div>
         ) : (
-          <p className="text-center text-slate-500 text-sm py-16">
+          <p className="text-center text-slate-600 text-sm py-16">
             No news articles yet.
           </p>
         )}
@@ -693,7 +696,7 @@ function ApcamSection() {
   return (
     <section className="py-20 sm:py-24 bg-white">
       <div className="max-w-[1200px] mx-auto px-5 sm:px-8">
-        <div className="reveal rounded-2xl border border-slate-200/90 bg-gradient-to-br from-white via-[#FAFBFD] to-[#F5F1E6]/40 p-8 sm:p-12 flex flex-col md:flex-row gap-10 md:gap-14 items-center shadow-sm">
+        <div className="reveal rounded-2xl border border-slate-200/90 bg-gradient-to-br from-white via-mist to-gold-50/40 p-8 sm:p-12 flex flex-col md:flex-row gap-10 md:gap-14 items-center shadow-sm">
           <div className="shrink-0 bg-white p-6 rounded-xl border border-slate-200/80 shadow-sm">
             <img
               className="w-[140px] sm:w-[160px] h-auto object-contain"
@@ -705,11 +708,11 @@ function ApcamSection() {
             />
           </div>
           <div>
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#9F8320] mb-2">
-              <span className="h-px w-6 bg-[#C9A961]" />
+            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-gold-700 mb-2">
+              <span className="h-px w-6 bg-gold-500" />
               Regional Institutional Network
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#0B1D48] font-bold mb-4">
+            <h2 className="font-serif text-3xl sm:text-4xl text-navy-800 font-bold mb-4">
               APCAM
             </h2>
             <p className="text-sm sm:text-base leading-relaxed text-slate-600 mb-7">
@@ -722,7 +725,7 @@ function ApcamSection() {
             </p>
             <Link
               href="/apcam"
-              className="inline-flex items-center gap-2 border-2 border-[#0B1D48] text-[#0B1D48] px-7 py-3 text-xs font-bold tracking-[0.14em] uppercase hover:bg-[#0B1D48] hover:text-white transition-all duration-300 rounded-md"
+              className="inline-flex items-center gap-2 border-2 border-navy-800 text-navy-800 px-7 py-3 text-xs font-bold tracking-[0.14em] uppercase hover:bg-navy-800 hover:text-white transition-all duration-300 rounded-md"
             >
               Explore APCAM <ArrowRight className="w-4 h-4" />
             </Link>
@@ -771,7 +774,7 @@ function RequestCallback() {
   };
 
   return (
-    <section className="section-auto relative py-20 sm:py-24 overflow-hidden bg-[#081433]">
+    <section className="section-auto relative py-20 sm:py-24 overflow-hidden bg-navy-900">
       <div className="absolute inset-0 z-0">
         <Image
           className="object-cover opacity-20"
@@ -785,7 +788,7 @@ function RequestCallback() {
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(120deg, rgba(8,20,51,0.95) 0%, rgba(15,36,84,0.88) 100%)",
+              "linear-gradient(120deg, rgba(8,20,51,0.95) 0%, rgba(11,29,72,0.88) 100%)",
           }}
         />
       </div>
@@ -793,8 +796,8 @@ function RequestCallback() {
       <div className="relative z-20 max-w-[1200px] mx-auto px-5 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5 reveal">
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#F2D58B] mb-3">
-              <span className="h-px w-6 bg-[#C9A961]" />
+            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-gold-300 mb-3">
+              <span className="h-px w-6 bg-gold-500" />
               Secretariat Assistance
             </div>
             <h2 className="text-white text-3xl sm:text-4xl font-bold font-serif mb-4 leading-tight">
@@ -809,8 +812,8 @@ function RequestCallback() {
 
           <div className="lg:col-span-7 reveal">
             {submitted ? (
-              <div className="bg-[#0F2454]/90 border border-[#C9A961]/45 text-white p-8 rounded-xl flex items-start gap-4">
-                <CheckCircle2 className="w-7 h-7 text-[#E6C87A] shrink-0 mt-0.5" />
+              <div className="bg-navy-800/90 border border-gold-500/45 text-white p-8 rounded-xl flex items-start gap-4">
+                <CheckCircle2 className="w-7 h-7 text-gold-300 shrink-0 mt-0.5" />
                 <div>
                   <h3 className="font-serif text-xl font-bold mb-1">
                     Request Received
@@ -824,7 +827,7 @@ function RequestCallback() {
             ) : (
               <form
                 onSubmit={handleSubmit}
-                className="bg-[#0F2454]/80 border border-white/15 p-6 sm:p-8 rounded-xl"
+                className="bg-navy-800/80 border border-white/15 p-6 sm:p-8 rounded-xl"
               >
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <select
@@ -832,7 +835,7 @@ function RequestCallback() {
                     onChange={(e) =>
                       setFormData({ ...formData, service: e.target.value })
                     }
-                    className="bg-white/10 border border-white/20 text-white px-4 py-3.5 text-sm focus:outline-none focus:border-[#C9A961] transition-colors rounded-md"
+                    className="bg-white/10 border border-white/20 text-white px-4 py-3.5 text-sm focus:outline-none focus:border-gold-500 transition-colors rounded-md"
                   >
                     <option value="Arbitration" className="text-slate-900">
                       Arbitration
@@ -855,7 +858,7 @@ function RequestCallback() {
                       setFormData({ ...formData, name: e.target.value })
                     }
                     required
-                    className="bg-white/10 border border-white/20 text-white px-4 py-3.5 text-sm placeholder:text-slate-300/60 focus:outline-none focus:border-[#C9A961] transition-colors rounded-md"
+                    className="bg-white/10 border border-white/20 text-white px-4 py-3.5 text-sm placeholder:text-slate-300/60 focus:outline-none focus:border-gold-500 transition-colors rounded-md"
                   />
                   <input
                     type="tel"
@@ -865,12 +868,12 @@ function RequestCallback() {
                       setFormData({ ...formData, phone: e.target.value })
                     }
                     required
-                    className="bg-white/10 border border-white/20 text-white px-4 py-3.5 text-sm placeholder:text-slate-300/60 focus:outline-none focus:border-[#C9A961] transition-colors rounded-md"
+                    className="bg-white/10 border border-white/20 text-white px-4 py-3.5 text-sm placeholder:text-slate-300/60 focus:outline-none focus:border-gold-500 transition-colors rounded-md"
                   />
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="bg-gradient-to-b from-[#D4AF37] to-[#B08A2E] hover:from-[#E0BD49] hover:to-[#C0993A] disabled:opacity-60 text-white px-7 py-3.5 text-xs font-bold tracking-[0.15em] uppercase transition-all flex items-center justify-center gap-2 rounded-md shadow-md"
+                    className="bg-gold-500 hover:bg-gold-300 disabled:opacity-60 text-navy-900 px-7 py-3.5 text-xs font-bold tracking-[0.15em] uppercase transition-all flex items-center justify-center gap-2 rounded-md shadow-md"
                   >
                     {submitting ? "Submitting..." : "Request Call Back"}
                     <ChevronRight className="w-4 h-4" />

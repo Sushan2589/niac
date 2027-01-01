@@ -7,9 +7,9 @@ const SUMMIT_PATH = "/events/asia-adr-summit-2026-2nd-nepal-adr-week";
 
 export default function NiacFooter() {
   return (
-    <footer className="bg-[#081433] text-slate-300 border-t border-[#C9A961]/25">
+    <footer className="bg-navy-900 text-slate-300 border-t border-gold-500/25">
       {/* Subtle gold top hairline */}
-      <div className="h-[2px] bg-gradient-to-r from-transparent via-[#C9A961]/60 to-transparent" />
+      <div className="h-[2px] bg-gradient-to-r from-transparent via-gold-500/60 to-transparent" />
 
       <div className="max-w-[1280px] mx-auto px-5 sm:px-8 pt-16 pb-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
@@ -37,7 +37,7 @@ export default function NiacFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="NIAC on Facebook"
-                className="w-9 h-9 rounded-md border border-white/15 bg-white/5 flex items-center justify-center text-slate-300 hover:border-[#C9A961] hover:text-[#F2D58B] transition-colors"
+                className="w-9 h-9 rounded-md border border-white/15 bg-white/5 flex items-center justify-center text-slate-300 hover:border-gold-500 hover:text-gold-300 transition-colors"
               >
                 <svg width="15" height="15" viewBox="0 0 320 512" fill="currentColor">
                   <path d="M80 299.3V256H12v-54.7h68v-39.8c0-67.3 41.1-104 101.1-104 28.8 0 53.5 2.1 60.7 3v70.4h-41.7c-32.7 0-39 15.5-39 38.3V201h78l-10.2 54.7H161v192.3H80z" />
@@ -48,7 +48,7 @@ export default function NiacFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="NIAC on X"
-                className="w-9 h-9 rounded-md border border-white/15 bg-white/5 flex items-center justify-center text-slate-300 hover:border-[#C9A961] hover:text-[#F2D58B] transition-colors"
+                className="w-9 h-9 rounded-md border border-white/15 bg-white/5 flex items-center justify-center text-slate-300 hover:border-gold-500 hover:text-gold-300 transition-colors"
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -59,7 +59,7 @@ export default function NiacFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="NIAC on LinkedIn"
-                className="w-9 h-9 rounded-md border border-white/15 bg-white/5 flex items-center justify-center text-slate-300 hover:border-[#C9A961] hover:text-[#F2D58B] transition-colors"
+                className="w-9 h-9 rounded-md border border-white/15 bg-white/5 flex items-center justify-center text-slate-300 hover:border-gold-500 hover:text-gold-300 transition-colors"
               >
                 <svg width="15" height="15" viewBox="0 0 448 512" fill="currentColor">
                   <path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 1 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z" />
@@ -70,45 +70,45 @@ export default function NiacFooter() {
 
           {/* Institution & Resources */}
           <div className="lg:col-span-2">
-            <h4 className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#E6C87A] mb-5">
+            <h4 className="text-[11px] font-bold tracking-[0.2em] uppercase text-gold-300 mb-5">
               Institution
             </h4>
             <ul className="space-y-3 text-sm text-slate-300/80">
               <li>
-                <Link href="/about" className="hover:text-[#F2D58B] transition-colors">
+                <Link href="/about" className="hover:text-gold-300 transition-colors">
                   About NIAC
                 </Link>
               </li>
               <li>
-                <Link href="/team" className="hover:text-[#F2D58B] transition-colors">
+                <Link href="/team" className="hover:text-gold-300 transition-colors">
                   Our Team
                 </Link>
               </li>
               <li>
-                <Link href="/about/kcmc" className="hover:text-[#F2D58B] transition-colors">
+                <Link href="/about/kcmc" className="hover:text-gold-300 transition-colors">
                   KCMC Mediation
                 </Link>
               </li>
               <li>
-                <Link href="/apcam" className="hover:text-[#F2D58B] transition-colors">
+                <Link href="/apcam" className="hover:text-gold-300 transition-colors">
                   APCAM Network
                 </Link>
               </li>
               <li>
                 <Link
                   href="/fee-calculator"
-                  className="hover:text-[#F2D58B] transition-colors"
+                  className="hover:text-gold-300 transition-colors"
                 >
                   Fee Calculator
                 </Link>
               </li>
               <li>
-                <Link href="/blogs" className="hover:text-[#F2D58B] transition-colors">
+                <Link href="/blogs" className="hover:text-gold-300 transition-colors">
                   NIAC Activities
                 </Link>
               </li>
               <li>
-                <Link href="/gallery" className="hover:text-[#F2D58B] transition-colors">
+                <Link href="/gallery" className="hover:text-gold-300 transition-colors">
                   Photo Gallery
                 </Link>
               </li>
@@ -117,14 +117,14 @@ export default function NiacFooter() {
 
           {/* Panelists & Rules */}
           <div className="lg:col-span-3">
-            <h4 className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#E6C87A] mb-5">
+            <h4 className="text-[11px] font-bold tracking-[0.2em] uppercase text-gold-300 mb-5">
               Panel &amp; Rules
             </h4>
             <ul className="space-y-3 text-sm text-slate-300/80">
               <li>
                 <Link
                   href="/national-panelist"
-                  className="hover:text-[#F2D58B] transition-colors"
+                  className="hover:text-gold-300 transition-colors"
                 >
                   National Arbitration Panelists
                 </Link>
@@ -132,7 +132,7 @@ export default function NiacFooter() {
               <li>
                 <Link
                   href="/international-panelist"
-                  className="hover:text-[#F2D58B] transition-colors"
+                  className="hover:text-gold-300 transition-colors"
                 >
                   International Panelists
                 </Link>
@@ -140,7 +140,7 @@ export default function NiacFooter() {
               <li>
                 <Link
                   href="/mediation-panelist"
-                  className="hover:text-[#F2D58B] transition-colors"
+                  className="hover:text-gold-300 transition-colors"
                 >
                   Mediation Panelists
                 </Link>
@@ -148,7 +148,7 @@ export default function NiacFooter() {
               <li>
                 <Link
                   href="/#model-clauses"
-                  className="hover:text-[#F2D58B] transition-colors"
+                  className="hover:text-gold-300 transition-colors"
                 >
                   Model Dispute Clauses
                 </Link>
@@ -158,7 +158,7 @@ export default function NiacFooter() {
                   href="/pdfs/NIAC-Arbitration-Rules-2077-English-PDF.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 hover:text-[#F2D58B] transition-colors"
+                  className="inline-flex items-center gap-1 hover:text-gold-300 transition-colors"
                 >
                   NIAC Arbitration Rules (EN)
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
@@ -167,7 +167,7 @@ export default function NiacFooter() {
               <li>
                 <Link
                   href="/supporting-organizations"
-                  className="hover:text-[#F2D58B] transition-colors"
+                  className="hover:text-gold-300 transition-colors"
                 >
                   Supporting Organizations
                 </Link>
@@ -177,24 +177,24 @@ export default function NiacFooter() {
 
           {/* Flagship Summit Spotlight Card */}
           <div className="lg:col-span-3">
-            <h4 className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#E6C87A] mb-5">
+            <h4 className="text-[11px] font-bold tracking-[0.2em] uppercase text-gold-300 mb-5">
               Upcoming Flagship Event
             </h4>
-            <div className="rounded-xl bg-white/[0.04] border border-[#C9A961]/30 p-5">
+            <div className="rounded-xl bg-white/[0.04] border border-gold-500/30 p-5">
               <p className="font-serif text-base font-bold text-white leading-snug mb-2">
                 Asia ADR Summit &amp; Nepal ADR Week 2027
               </p>
               <div className="space-y-1.5 text-xs text-slate-300/85 mb-4">
                 <p className="flex items-center gap-2">
-                  <Calendar className="w-3.5 h-3.5 text-[#E6C87A] shrink-0" />
+                  <Calendar className="w-3.5 h-3.5 text-gold-300 shrink-0" />
                   5-7 March 2027
                 </p>
                 <p className="flex items-center gap-2">
-                  <MapPin className="w-3.5 h-3.5 text-[#E6C87A] shrink-0" />
+                  <MapPin className="w-3.5 h-3.5 text-gold-300 shrink-0" />
                   The Everest Hotel, Kathmandu
                 </p>
                 <p className="flex items-center gap-2">
-                  <Mail className="w-3.5 h-3.5 text-[#E6C87A] shrink-0" />
+                  <Mail className="w-3.5 h-3.5 text-gold-300 shrink-0" />
                   secretariat@niac.org.np
                 </p>
               </div>
@@ -203,13 +203,13 @@ export default function NiacFooter() {
                   href={REGISTER_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 px-3.5 py-2 rounded bg-gradient-to-b from-[#C9A961] to-[#A68536] hover:from-[#D8B970] hover:to-[#B89440] text-white text-[11px] font-bold uppercase tracking-wider transition-all"
+                  className="inline-flex items-center gap-1 px-3.5 py-2 rounded bg-gold-500 hover:bg-gold-300 text-navy-900 text-[11px] font-bold uppercase tracking-wider transition-all"
                 >
                   Register <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
                 <Link
                   href={SUMMIT_PATH}
-                  className="inline-flex items-center gap-1 px-3.5 py-2 rounded border border-white/20 hover:border-[#C9A961] text-white text-[11px] font-semibold uppercase tracking-wider transition-colors"
+                  className="inline-flex items-center gap-1 px-3.5 py-2 rounded border border-white/20 hover:border-gold-500 text-white text-[11px] font-semibold uppercase tracking-wider transition-colors"
                 >
                   Details
                 </Link>
@@ -227,10 +227,10 @@ export default function NiacFooter() {
             Center. All Rights Reserved.
           </p>
           <div className="flex items-center gap-5">
-            <Link href="/appointments" className="hover:text-[#F2D58B] transition-colors">
+            <Link href="/appointments" className="hover:text-gold-300 transition-colors">
               Book Consultation
             </Link>
-            <Link href="/contact" className="hover:text-[#F2D58B] transition-colors">
+            <Link href="/contact" className="hover:text-gold-300 transition-colors">
               Secretariat Contact
             </Link>
           </div>
@@ -238,11 +238,11 @@ export default function NiacFooter() {
       </div>
 
       {/* Zoteva × Hello Wokil Prestige Ecosystem Colophon Strip */}
-      <div className="bg-[#050D24] border-t border-[#C9A961]/20">
+      <div className="bg-navy-950 border-t border-gold-500/20">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 py-4 flex flex-col lg:flex-row items-center justify-center gap-3 sm:gap-4">
           <span
             aria-hidden="true"
-            className="hidden xl:block h-px flex-1 max-w-[100px] bg-gradient-to-r from-transparent to-[#C9A961]/40"
+            className="hidden xl:block h-px flex-1 max-w-[100px] bg-gradient-to-r from-transparent to-gold-500/40"
           />
 
           <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3">
@@ -252,10 +252,10 @@ export default function NiacFooter() {
               target="_blank"
               rel="noopener noreferrer"
               title="Zoteva: Digital Design & Software Engineering"
-              className="btn-gold-sheen group relative inline-flex items-center justify-center gap-2.5 rounded-full bg-[#09173A] hover:bg-[#0D1F4D] border border-[#C9A961]/35 hover:border-[#F2D58B]/80 px-4 py-2 shadow-[0_6px_22px_rgba(0,0,0,0.35)] hover:-translate-y-0.5 transition-all duration-300"
+              className="btn-gold-sheen group relative inline-flex items-center justify-center gap-2.5 rounded-full bg-navy-900 hover:bg-navy-800 border border-gold-500/35 hover:border-gold-300/80 px-4 py-2 shadow-[0_6px_22px_rgba(0,0,0,0.35)] hover:-translate-y-0.5 transition-all duration-300"
             >
               {/* Geometric Z Monogram Crest */}
-              <span className="w-6 h-6 rounded-full bg-[#050D24] border border-[#C9A961]/60 flex items-center justify-center shrink-0 group-hover:border-[#F2D58B] transition-colors">
+              <span className="w-6 h-6 rounded-full bg-navy-950 border border-gold-500/60 flex items-center justify-center shrink-0 group-hover:border-gold-300 transition-colors">
                 <svg
                   width="12"
                   height="12"
@@ -278,7 +278,7 @@ export default function NiacFooter() {
               </span>
 
               <span className="inline-flex items-center gap-1.5">
-                <span className="text-xs font-bold tracking-[0.12em] uppercase text-transparent bg-clip-text bg-gradient-to-r from-[#F7E2A6] via-[#E2C06B] to-[#C9A961]">
+                <span className="text-xs font-bold tracking-[0.12em] uppercase text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-300 to-gold-500">
                   Zoteva
                 </span>
                 <span className="h-3 w-px bg-white/15" />
@@ -287,7 +287,7 @@ export default function NiacFooter() {
                 </span>
               </span>
 
-              <span className="w-5 h-5 rounded-full bg-[#C9A961]/15 group-hover:bg-[#C9A961] text-[#F2D58B] group-hover:text-[#050D24] flex items-center justify-center transition-all duration-300 shrink-0">
+              <span className="w-5 h-5 rounded-full bg-gold-500/15 group-hover:bg-gold-500 text-gold-300 group-hover:text-navy-950 flex items-center justify-center transition-all duration-300 shrink-0">
                 <ArrowUpRight className="w-3 h-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </a>
@@ -298,9 +298,9 @@ export default function NiacFooter() {
               target="_blank"
               rel="noopener noreferrer"
               title="Hello Wokil: Nepal Legal AI Research & Court Drafting by Zoteva"
-              className="btn-gold-sheen group relative inline-flex items-center justify-center gap-2.5 rounded-full bg-[#09173A] hover:bg-[#0D1F4D] border border-[#C9A961]/45 hover:border-[#F2D58B] px-4 py-2 shadow-[0_6px_22px_rgba(0,0,0,0.35)] hover:-translate-y-0.5 transition-all duration-300"
+              className="btn-gold-sheen group relative inline-flex items-center justify-center gap-2.5 rounded-full bg-navy-900 hover:bg-navy-800 border border-gold-500/45 hover:border-gold-300 px-4 py-2 shadow-[0_6px_22px_rgba(0,0,0,0.35)] hover:-translate-y-0.5 transition-all duration-300"
             >
-              <span className="w-6 h-6 rounded-full bg-[#050D24] border border-[#C9A961]/60 flex items-center justify-center shrink-0 text-[#F2D58B] group-hover:border-[#F2D58B] transition-colors">
+              <span className="w-6 h-6 rounded-full bg-navy-950 border border-gold-500/60 flex items-center justify-center shrink-0 text-gold-300 group-hover:border-gold-300 transition-colors">
                 <Scale className="w-3.5 h-3.5" />
               </span>
 
@@ -309,7 +309,7 @@ export default function NiacFooter() {
               </span>
 
               <span className="inline-flex items-center gap-1.5">
-                <span className="text-xs font-bold tracking-[0.1em] uppercase text-transparent bg-clip-text bg-gradient-to-r from-[#F7E2A6] via-[#E2C06B] to-[#C9A961]">
+                <span className="text-xs font-bold tracking-[0.1em] uppercase text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-gold-300 to-gold-500">
                   Hello Wokil
                 </span>
                 <span className="hidden sm:inline-block h-3 w-px bg-white/15" />
@@ -318,7 +318,7 @@ export default function NiacFooter() {
                 </span>
               </span>
 
-              <span className="w-5 h-5 rounded-full bg-[#C9A961]/20 group-hover:bg-[#C9A961] text-[#F2D58B] group-hover:text-[#050D24] flex items-center justify-center transition-all duration-300 shrink-0">
+              <span className="w-5 h-5 rounded-full bg-gold-500/20 group-hover:bg-gold-500 text-gold-300 group-hover:text-navy-950 flex items-center justify-center transition-all duration-300 shrink-0">
                 <ArrowUpRight className="w-3 h-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </span>
             </a>
@@ -326,7 +326,7 @@ export default function NiacFooter() {
 
           <span
             aria-hidden="true"
-            className="hidden xl:block h-px flex-1 max-w-[100px] bg-gradient-to-l from-transparent to-[#C9A961]/40"
+            className="hidden xl:block h-px flex-1 max-w-[100px] bg-gradient-to-l from-transparent to-gold-500/40"
           />
         </div>
       </div>

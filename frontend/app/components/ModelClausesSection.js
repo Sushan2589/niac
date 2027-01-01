@@ -119,11 +119,11 @@ export default function ModelClausesSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Editorial Intro */}
           <div className="lg:col-span-5 reveal">
-            <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-[#9F8320] mb-3">
-              <span className="h-px w-6 bg-[#C9A961]" />
+            <div className="inline-flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.22em] text-gold-700 mb-3">
+              <span className="h-px w-6 bg-gold-500" />
               For Counsel &amp; Contract Drafters
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#0B1D48] font-bold leading-tight mb-4">
+            <h2 className="font-serif text-3xl sm:text-4xl text-navy-800 font-bold leading-tight mb-4">
               Model Dispute Resolution Clauses
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
@@ -137,14 +137,14 @@ export default function ModelClausesSection() {
               {currentTab.isInternalRule ? (
                 <Link
                   href={currentTab.rulesUrl}
-                  className="group flex items-center justify-between p-4 rounded-xl bg-[#F6F7FA] border border-slate-200/85 hover:border-[#C9A961] transition-colors"
+                  className="group flex items-center justify-between p-4 rounded-xl bg-mist border border-slate-200/85 hover:border-gold-500 transition-colors"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-[#0B1D48] text-[#F2D58B] flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-lg bg-navy-800 text-gold-300 flex items-center justify-center shrink-0">
                       <Scale className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="text-sm font-semibold text-[#0B1D48] group-hover:text-[#9F8320] transition-colors">
+                      <div className="text-sm font-semibold text-navy-800 group-hover:text-gold-700 transition-colors">
                         {currentTab.rulesLabel}
                       </div>
                       <div className="text-xs text-slate-500">
@@ -152,21 +152,21 @@ export default function ModelClausesSection() {
                       </div>
                     </div>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#0B1D48] group-hover:translate-x-0.5 transition-all" />
+                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-navy-800 group-hover:translate-x-0.5 transition-all" />
                 </Link>
               ) : (
                 <a
                   href={currentTab.rulesUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between p-4 rounded-xl bg-[#F6F7FA] border border-slate-200/85 hover:border-[#C9A961] transition-colors"
+                  className="group flex items-center justify-between p-4 rounded-xl bg-mist border border-slate-200/85 hover:border-gold-500 transition-colors"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-lg bg-[#0B1D48] text-[#F2D58B] flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-lg bg-navy-800 text-gold-300 flex items-center justify-center shrink-0">
                       <FileText className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="text-sm font-semibold text-[#0B1D48] group-hover:text-[#9F8320] transition-colors">
+                      <div className="text-sm font-semibold text-navy-800 group-hover:text-gold-700 transition-colors">
                         {currentTab.rulesLabel}
                       </div>
                       <div className="text-xs text-slate-500">
@@ -174,20 +174,20 @@ export default function ModelClausesSection() {
                       </div>
                     </div>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#0B1D48] transition-colors" />
+                  <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-navy-800 transition-colors" />
                 </a>
               )}
 
               <Link
                 href="/fee-calculator"
-                className="group flex items-center justify-between p-4 rounded-xl bg-[#F6F7FA] border border-slate-200/85 hover:border-[#C9A961] transition-colors"
+                className="group flex items-center justify-between p-4 rounded-xl bg-mist border border-slate-200/85 hover:border-gold-500 transition-colors"
               >
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-lg bg-[#C9A961]/20 border border-[#C9A961]/40 text-[#9F8320] flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-lg bg-gold-500/20 border border-gold-500/40 text-gold-700 flex items-center justify-center shrink-0">
                     <Calculator className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-sm font-semibold text-[#0B1D48] group-hover:text-[#9F8320] transition-colors">
+                    <div className="text-sm font-semibold text-navy-800 group-hover:text-gold-700 transition-colors">
                       NIAC Fee Calculator
                     </div>
                     <div className="text-xs text-slate-500">
@@ -195,7 +195,7 @@ export default function ModelClausesSection() {
                     </div>
                   </div>
                 </div>
-                <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#0B1D48] group-hover:translate-x-0.5 transition-all" />
+                <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-navy-800 group-hover:translate-x-0.5 transition-all" />
               </Link>
             </div>
 
@@ -210,7 +210,7 @@ export default function ModelClausesSection() {
           <div className="lg:col-span-7 reveal">
             <div className="rounded-2xl border border-slate-200/90 bg-white shadow-sm overflow-hidden">
               {/* Top Navy Header + Tabs */}
-              <div className="bg-[#081433] px-4 sm:px-6 pt-5 pb-4 border-b border-[#C9A961]/30">
+              <div className="bg-navy-900 px-4 sm:px-6 pt-5 pb-4 border-b border-gold-500/30">
                 <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide pb-1">
                   {CLAUSE_TABS.map((tab) => {
                     const isActive = tab.id === activeTab;
@@ -224,7 +224,7 @@ export default function ModelClausesSection() {
                         }}
                         className={`px-3.5 py-2 rounded-md text-xs font-semibold tracking-wide whitespace-nowrap transition-colors border ${
                           isActive
-                            ? "bg-[#C9A961] text-[#081433] border-[#C9A961] font-bold"
+                            ? "bg-gold-500 text-navy-900 border-gold-500 font-bold"
                             : "bg-white/5 text-slate-200 border-white/10 hover:bg-white/10 hover:text-white"
                         }`}
                       >
@@ -236,7 +236,7 @@ export default function ModelClausesSection() {
               </div>
 
               {/* Controls Bar */}
-              <div className="px-4 sm:px-6 py-4 bg-[#F6F7FA] border-b border-slate-200/80 flex flex-wrap items-center gap-3 sm:gap-5">
+              <div className="px-4 sm:px-6 py-4 bg-mist border-b border-slate-200/80 flex flex-wrap items-center gap-3 sm:gap-5">
                 {currentTab.supportsTribunal && (
                   <div className="flex items-center gap-2">
                     <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
@@ -253,8 +253,8 @@ export default function ModelClausesSection() {
                           onClick={() => setTribunal(opt.value)}
                           className={`px-2.5 py-1 rounded text-xs font-semibold transition-colors ${
                             tribunal === opt.value
-                              ? "bg-[#0B1D48] text-white"
-                              : "text-slate-600 hover:text-[#0B1D48]"
+                              ? "bg-navy-800 text-white"
+                              : "text-slate-600 hover:text-navy-800"
                           }`}
                         >
                           {opt.label}
@@ -276,8 +276,8 @@ export default function ModelClausesSection() {
                         onClick={() => setLanguage(lang)}
                         className={`px-2.5 py-1 rounded text-xs font-semibold transition-colors ${
                           language === lang
-                            ? "bg-[#0B1D48] text-white"
-                            : "text-slate-600 hover:text-[#0B1D48]"
+                            ? "bg-navy-800 text-white"
+                            : "text-slate-600 hover:text-navy-800"
                         }`}
                       >
                         {lang}
@@ -302,8 +302,8 @@ export default function ModelClausesSection() {
                           onClick={() => setSeat(opt.value)}
                           className={`px-2.5 py-1 rounded text-xs font-semibold transition-colors ${
                             seat === opt.value
-                              ? "bg-[#0B1D48] text-white"
-                              : "text-slate-600 hover:text-[#0B1D48]"
+                              ? "bg-navy-800 text-white"
+                              : "text-slate-600 hover:text-navy-800"
                           }`}
                         >
                           {opt.label}
@@ -317,7 +317,7 @@ export default function ModelClausesSection() {
               {/* Clause Preview Body */}
               <div className="p-5 sm:p-7">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#9F8320]">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-gold-700">
                     {currentTab.badge}
                   </span>
                   <button
@@ -326,7 +326,7 @@ export default function ModelClausesSection() {
                     className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-bold uppercase tracking-[0.12em] transition-all ${
                       copied
                         ? "bg-emerald-600 text-white"
-                        : "bg-[#0B1D48] hover:bg-[#132C6B] text-white"
+                        : "bg-navy-800 hover:bg-navy-700 text-white"
                     }`}
                   >
                     {copied ? (
@@ -347,11 +347,11 @@ export default function ModelClausesSection() {
                   {currentTab.summary}
                 </p>
 
-                <div className="bg-[#FAFBFD] border border-slate-200/90 border-l-[3px] border-l-[#C9A961] rounded-r-lg p-5 sm:p-6">
+                <div className="bg-mist border border-slate-200/90 border-l-[3px] border-l-gold-500 rounded-r-lg p-5 sm:p-6">
                   {clauseText.split("\n\n").map((paragraph, idx) => (
                     <p
                       key={idx}
-                      className={`font-serif text-[15px] sm:text-base text-[#0B1D48] leading-relaxed ${
+                      className={`font-serif text-[15px] sm:text-base text-navy-800 leading-relaxed ${
                         idx > 0 ? "mt-3.5" : ""
                       }`}
                     >

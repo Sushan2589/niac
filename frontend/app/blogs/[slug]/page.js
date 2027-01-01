@@ -123,7 +123,7 @@ export default async function BlogDetailPage({ params }) {
             <header className="mb-8 border border-outline-variant p-6 sm:p-8 bg-white">
               <div className="flex flex-wrap items-center gap-4 mb-5 text-[11px] font-semibold tracking-[0.05em] uppercase text-on-surface-variant">
                 {blog.category && (
-                  <span className="inline-flex items-center bg-tertiary-container text-white px-3 py-1 text-[10px] font-semibold tracking-[0.1em] uppercase">
+                  <span className="inline-flex items-center bg-tertiary-container text-navy-900 px-3 py-1 text-[10px] font-semibold tracking-[0.1em] uppercase">
                     {blog.category}
                   </span>
                 )}
@@ -225,12 +225,12 @@ export default async function BlogDetailPage({ params }) {
               {/* CTA Card */}
               <div className="bg-primary-container p-6 text-white">
                 <h4 className="font-serif text-xl mb-2">Need ADR Services?</h4>
-                <p className="text-sm text-[#79849b] mb-5 leading-relaxed">
+                <p className="text-sm text-slate-300 mb-5 leading-relaxed">
                   Contact our secretariat to learn how NIAC can assist with your dispute resolution needs.
                 </p>
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 bg-tertiary-container text-white px-6 py-3 text-[10px] font-semibold tracking-[0.15em] uppercase hover:brightness-110 transition-all duration-300"
+                  className="inline-flex items-center gap-2 bg-tertiary-container text-navy-900 px-6 py-3 text-[10px] font-semibold tracking-[0.15em] uppercase hover:brightness-110 transition-all duration-300"
                 >
                   Contact Us
                   <ArrowRight className="w-3.5 h-3.5" />

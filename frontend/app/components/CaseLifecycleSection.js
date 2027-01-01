@@ -99,15 +99,15 @@ export default function CaseLifecycleSection() {
         {/* Section Header */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 sm:mb-14 reveal">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-[#9F8320] mb-3">
-              <span className="h-px w-6 bg-[#C9A961]" />
+            <div className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em] text-gold-700 mb-3">
+              <span className="h-px w-6 bg-gold-500" />
               Procedural Architecture
             </div>
-            <h2 className="font-serif text-3xl sm:text-4xl md:text-[42px] text-[#0B1D48] font-bold leading-[1.15]">
+            <h2 className="font-serif text-3xl sm:text-4xl md:text-[42px] text-navy-800 font-bold leading-[1.15]">
               How a NIAC Proceeding Works
             </h2>
           </div>
-          <p className="text-slate-500 text-sm sm:text-base max-w-md leading-relaxed">
+          <p className="text-slate-600 text-sm sm:text-base max-w-md leading-relaxed">
             A structured, predictable four-stage process built for counsel,
             corporates, and cross-border parties seeking certainty from filing
             to enforcement.
@@ -126,14 +126,14 @@ export default function CaseLifecycleSection() {
                 onClick={() => setActiveIndex(idx)}
                 className={`group text-left p-4 sm:p-5 rounded-xl border transition-all duration-300 cursor-pointer ${
                   isActive
-                    ? "bg-[#081433] border-[#C9A961] text-white shadow-[0_14px_32px_rgba(8,20,51,0.16)]"
-                    : "bg-[#FAFBFD] border-slate-200/90 text-[#0B1D48] hover:border-[#C9A961]/70 hover:bg-white"
+                    ? "bg-navy-900 border-gold-500 text-white shadow-[0_14px_32px_rgba(8,20,51,0.16)]"
+                    : "bg-mist border-slate-200/90 text-navy-800 hover:border-gold-500/70 hover:bg-white"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span
                     className={`font-serif text-xl sm:text-2xl font-bold leading-none ${
-                      isActive ? "text-[#F2D58B]" : "text-[#C9A961]"
+                      isActive ? "text-gold-300" : "text-gold-700"
                     }`}
                   >
                     {step.number}
@@ -141,8 +141,8 @@ export default function CaseLifecycleSection() {
                   <span
                     className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors ${
                       isActive
-                        ? "bg-[#C9A961]/20 text-[#F2D58B]"
-                        : "bg-[#0B1D48]/[0.05] text-[#0B1D48] group-hover:bg-[#0B1D48] group-hover:text-[#F2D58B]"
+                        ? "bg-gold-500/20 text-gold-300"
+                        : "bg-navy-800/[0.05] text-navy-800 group-hover:bg-navy-800 group-hover:text-gold-300"
                     }`}
                   >
                     <StepIcon className="w-4 h-4" />
@@ -150,14 +150,14 @@ export default function CaseLifecycleSection() {
                 </div>
                 <p
                   className={`font-serif text-sm sm:text-base font-bold leading-snug mb-1 ${
-                    isActive ? "text-white" : "text-[#0B1D48]"
+                    isActive ? "text-white" : "text-navy-800"
                   }`}
                 >
                   {step.shortTitle}
                 </p>
                 <p
                   className={`text-[11px] font-medium uppercase tracking-[0.12em] ${
-                    isActive ? "text-slate-300" : "text-slate-500"
+                    isActive ? "text-slate-300" : "text-slate-600"
                   }`}
                 >
                   {step.timeline}
@@ -168,22 +168,22 @@ export default function CaseLifecycleSection() {
         </div>
 
         {/* Active Stage Editorial Spread */}
-        <div className="reveal rounded-2xl border border-slate-200/90 bg-[#F6F7FA] overflow-hidden shadow-sm">
+        <div className="reveal rounded-2xl border border-slate-200/90 bg-mist overflow-hidden shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             {/* Left Narrative Block */}
             <div className="lg:col-span-7 p-6 sm:p-10 bg-white flex flex-col justify-between">
               <div>
                 <div className="flex flex-wrap items-center gap-3 mb-4">
-                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] bg-[#081433] text-[#F2D58B] px-3 py-1 rounded-full">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.18em] bg-navy-900 text-gold-300 px-3 py-1 rounded-full">
                     Stage {current.number} of 04
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-                    <Clock className="w-3.5 h-3.5 text-[#C9A961]" />
+                  <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600">
+                    <Clock className="w-3.5 h-3.5 text-gold-500" />
                     {current.timeline}
                   </span>
                 </div>
 
-                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#0B1D48] leading-snug mb-4">
+                <h3 className="font-serif text-2xl sm:text-3xl font-bold text-navy-800 leading-snug mb-4">
                   {current.title}
                 </h3>
 
@@ -198,24 +198,24 @@ export default function CaseLifecycleSection() {
                     href={current.ctaHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-[#081433] hover:bg-[#0B1D48] text-white px-5 py-3 rounded-lg text-xs font-bold uppercase tracking-[0.14em] transition-colors"
+                    className="inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-800 text-white px-5 py-3 rounded-lg text-xs font-bold uppercase tracking-[0.14em] transition-colors"
                   >
                     {current.ctaLabel}
-                    <ArrowRight className="w-3.5 h-3.5 text-[#F2D58B]" />
+                    <ArrowRight className="w-3.5 h-3.5 text-gold-300" />
                   </a>
                 ) : (
                   <Link
                     href={current.ctaHref}
-                    className="inline-flex items-center gap-2 bg-[#081433] hover:bg-[#0B1D48] text-white px-5 py-3 rounded-lg text-xs font-bold uppercase tracking-[0.14em] transition-colors"
+                    className="inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-800 text-white px-5 py-3 rounded-lg text-xs font-bold uppercase tracking-[0.14em] transition-colors"
                   >
                     {current.ctaLabel}
-                    <ArrowRight className="w-3.5 h-3.5 text-[#F2D58B]" />
+                    <ArrowRight className="w-3.5 h-3.5 text-gold-300" />
                   </Link>
                 )}
 
                 <Link
                   href={current.secondaryHref}
-                  className="inline-flex items-center gap-1.5 px-4 py-3 rounded-lg border border-slate-300 hover:border-[#0B1D48] text-xs font-bold uppercase tracking-[0.14em] text-[#0B1D48] transition-colors"
+                  className="inline-flex items-center gap-1.5 px-4 py-3 rounded-lg border border-slate-300 hover:border-navy-800 text-xs font-bold uppercase tracking-[0.14em] text-navy-800 transition-colors"
                 >
                   {current.secondaryLabel}
                 </Link>
@@ -223,7 +223,7 @@ export default function CaseLifecycleSection() {
             </div>
 
             {/* Right Key Safeguards Panel */}
-            <div className="lg:col-span-5 p-6 sm:p-10 bg-[#081433] text-white flex flex-col justify-between relative overflow-hidden">
+            <div className="lg:col-span-5 p-6 sm:p-10 bg-navy-900 text-white flex flex-col justify-between relative overflow-hidden">
               <div
                 className="pointer-events-none absolute inset-0"
                 style={{
@@ -233,11 +233,11 @@ export default function CaseLifecycleSection() {
               />
               <div className="relative z-10">
                 <div className="flex items-center gap-3 mb-6">
-                  <div className="w-10 h-10 rounded-lg bg-[#C9A961]/15 border border-[#C9A961]/40 flex items-center justify-center text-[#F2D58B]">
+                  <div className="w-10 h-10 rounded-lg bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-300">
                     <ActiveIcon className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#C9A961]">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-300">
                       Institutional Safeguards
                     </p>
                     <p className="font-serif text-base font-semibold text-white">
@@ -252,7 +252,7 @@ export default function CaseLifecycleSection() {
                       key={item}
                       className="flex items-start gap-3 text-sm text-slate-200 leading-relaxed"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-[#C9A961] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-gold-500 shrink-0 mt-0.5" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -266,11 +266,11 @@ export default function CaseLifecycleSection() {
                 </span>
                 <div className="flex-1 h-1.5 bg-white/10 rounded-full overflow-hidden">
                   <div
-                    className="h-full bg-gradient-to-r from-[#C9A961] to-[#F2D58B] transition-all duration-500"
+                    className="h-full bg-gradient-to-r from-gold-500 to-gold-300 transition-all duration-500"
                     style={{ width: `${((activeIndex + 1) / LIFECYCLE_STEPS.length) * 100}%` }}
                   />
                 </div>
-                <span className="text-xs font-bold text-[#F2D58B]">
+                <span className="text-xs font-bold text-gold-300">
                   {activeIndex + 1}/4
                 </span>
               </div>

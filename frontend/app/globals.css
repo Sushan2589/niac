@@ -10,7 +10,7 @@ html {
   --font-playfair: "Playfair Display", serif;
 
   --background: #ffffff;
-  --foreground: #111111;
+  --foreground: #0f172b;
   --brand: #f5f1ed;
   --logo-color: #8b7355;
   --primary: #2d3748;
@@ -22,60 +22,73 @@ html {
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-navy: #0a1628;
-  --color-navy-light: #13203a;
-  --color-[#9F8320]: #c9a961;
-  --color-cream: #f5f0eb;
+
+  /* NIAC palette: the only brand colours. Neutrals are Tailwind slate.
+     navy-900 dark sections, navy-800 headings, gold-500 buttons and accents,
+     gold-300 gold text on navy, gold-700 gold text on white, mist light sections */
+  --color-navy-950: #050d24;
+  --color-navy-900: #081433;
+  --color-navy-800: #0b1d48;
+  --color-navy-700: #132c6b;
+  --color-gold-50: #faf6ea;
+  --color-gold-300: #f2d58b;
+  --color-gold-500: #c9a961;
+  --color-gold-700: #80691a;
+  --color-mist: #f6f7fa;
+  --color-navy: #0b1d48;
+  --color-navy-light: #132c6b;
+  --color-cream: #faf6ea;
+
   --font-sans: var(--font-inter);
   --font-serif: var(--font-playfair);
   --font-mono: var(--font-inter);
-  --color-tertiary-fixed: #ffe08f;
+  --color-tertiary-fixed: #f2d58b;
   --color-inverse-on-surface: #f0f1f1;
   --color-primary-fixed-dim: #bbc7df;
-  --color-primary-container: #101c2e;
+  --color-primary-container: #081433;
   --color-on-secondary: #ffffff;
-  --color-on-background: #1a1c1c;
+  --color-on-background: #0f172b;
   --color-on-error: #ffffff;
-  --color-outline: #75777d;
+  --color-outline: #62748e;
   --color-surface-container-lowest: #ffffff;
   --color-inverse-surface: #2f3131;
   --color-on-primary: #ffffff;
-  --color-on-secondary-container: #5b636e;
+  --color-on-secondary-container: #45556c;
   --color-on-error-container: #93000a;
-  --color-surface-container: #eeeeee;
-  --color-tertiary-fixed-dim: #e6c364;
+  --color-surface-container: #f1f5f9;
+  --color-tertiary-fixed-dim: #f2d58b;
   --color-error-container: #ffdad6;
-  --color-on-surface: #1a1c1c;
-  --color-on-tertiary-fixed: #241a00;
-  --color-secondary: #575f69;
-  --color-on-tertiary-fixed-variant: #584400;
+  --color-on-surface: #0f172b;
+  --color-on-tertiary-fixed: #081433;
+  --color-secondary: #45556c;
+  --color-on-tertiary-fixed-variant: #80691a;
   --color-surface-tint: #535f74;
   --color-primary-fixed: #d7e3fc;
-  --color-surface-bright: #f9f9f9;
-  --color-surface-container-high: #e8e8e8;
+  --color-surface-bright: #f6f7fa;
+  --color-surface-container-high: #e2e8f0;
   --color-on-secondary-fixed: #141c25;
-  --color-surface: #f9f9f9;
-  --color-on-surface-variant: #45474c;
-  --color-tertiary-container: #c9a84c;
+  --color-surface: #f6f7fa;
+  --color-on-surface-variant: #45556c;
+  --color-tertiary-container: #c9a961;
   --color-secondary-container: #d8e0ec;
-  --color-surface-container-low: #f3f3f4;
+  --color-surface-container-low: #f6f7fa;
   --color-error: #ba1a1a;
   --color-surface-dim: #dadada;
-  --color-on-tertiary-container: #503d00;
+  --color-on-tertiary-container: #081433;
   --color-secondary-fixed-dim: #bfc7d3;
-  --color-primary: #000000;
-  --color-tertiary: #755b00;
+  --color-primary: #0b1d48;
+  --color-tertiary: #80691a;
   --color-on-tertiary: #ffffff;
   --color-on-primary-fixed: #101c2e;
   --color-on-primary-container: #79849b;
   --color-inverse-primary: #bbc7df;
   --color-secondary-fixed: #dbe3ef;
-  --color-surface-container-highest: #e2e2e2;
-  --color-outline-variant: #c5c6cd;
-  --color-surface-variant: #e2e2e2;
+  --color-surface-container-highest: #e2e8f0;
+  --color-outline-variant: #e2e8f0;
+  --color-surface-variant: #e2e8f0;
   --color-on-primary-fixed-variant: #3c475b;
   --color-on-secondary-fixed-variant: #3f4751;
-  --color-background: #f9f9f9;
+  --color-background: #f6f7fa;
 }
 
 body {

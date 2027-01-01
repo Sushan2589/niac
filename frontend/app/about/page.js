@@ -81,13 +81,13 @@ export default function AboutPage() {
       />
 
       {/* Institutional Overview */}
-      <section className="max-w-[1200px] text-black mx-auto px-4 sm:px-8 pt-14 sm:pt-16 pb-12">
+      <section className="max-w-[1200px] text-slate-700 mx-auto px-4 sm:px-8 pt-14 sm:pt-16 pb-12">
         <div className="grid grid-cols-1 md:grid-cols-10 gap-8">
           <div className="md:col-span-7 fade-up opacity-0 translate-y-10 transition-all duration-700">
-            <h2 className="relative text-[#0B1D48] inline-block after:content-[''] mb-8 after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-1.5 after:bg-[#C9A961] after:rounded-full">
+            <h2 className="relative text-navy-800 inline-block after:content-[''] mb-8 after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-1.5 after:bg-gold-500 after:rounded-full">
               Nepal International ADR Center - NIAC
             </h2>
-            {/* <div className="md:space-y-2 text-black sm:text-lg leading-[1.5] tracking-wide ">
+            {/* <div className="md:space-y-2 text-slate-700 sm:text-lg leading-[1.5] tracking-wide ">
               <p>
                 Nepal International ADR Center (NIAC) is an alternative dispute
                 resolution service center established in 2013 by a group of
@@ -214,7 +214,7 @@ export default function AboutPage() {
 
               <button
                 onClick={() => setShowMore((prev) => !prev)}
-                className="inline-flex items-center gap-2 mt-2 text-blue-900 font-semibold text-sm tracking-wide hover:text-blue-700 transition-colors group"
+                className="inline-flex items-center gap-2 mt-2 text-navy-800 font-semibold text-sm tracking-wide hover:text-navy-800 transition-colors group"
               >
                 {showMore ? "Show less" : "Read more"}
                 <ArrowRight
@@ -224,10 +224,10 @@ export default function AboutPage() {
                 />
               </button>
             </div> */}
-            <div className="md:space-y-6 text-black sm:text-lg leading-[1.7] tracking-wide">
+            <div className="md:space-y-6 text-slate-700 sm:text-lg leading-[1.7] tracking-wide">
               {" "}
               <div>
-                <p className="italic text-gray-700 mt-2">
+                <p className="italic text-slate-700 mt-2">
                   {" "}
                   Redefining Dispute Resolution: Amicable, Efficient, and
                   Globally Credible.{" "}
@@ -396,10 +396,10 @@ export default function AboutPage() {
       {/* Transnational Reach & APCAM */}
 
       {/* Strategic Legal Framework */}
-      <section className="max-w-[1200px] mx-auto px-4 sm:px-8 text-black pb-20">
+      <section className="max-w-[1200px] mx-auto px-4 sm:px-8 text-slate-700 pb-20">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
           <div className="fade-up opacity-0 translate-y-10 transition-all duration-700">
-            <h2 className="relative text-[#0B1D48] inline-block after:content-[''] mb-8 after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-1.5 after:bg-[#C9A961] after:rounded-full">
+            <h2 className="relative text-navy-800 inline-block after:content-[''] mb-8 after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-1.5 after:bg-gold-500 after:rounded-full">
               Strategic Legal Framework
             </h2>
             <p className="text-base sm:text-lg leading-relaxed tracking-wide mb-6">
@@ -423,7 +423,7 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="flex flex-col justify-center fade-up opacity-0 translate-y-10 transition-all duration-700">
-            <div className="bg-[#081433] border-t-[3px] border-t-[#C9A961] p-8 text-white">
+            <div className="bg-navy-900 border-t-[3px] border-t-gold-500 p-8 text-white">
               <h3 className="font-serif text-xl sm:text-2xl mb-4">
                 A Neutral Venue
               </h3>
@@ -462,13 +462,13 @@ export default function AboutPage() {
         <div className="max-w-[1200px] mx-auto px-4 sm:px-8">
           {/* Objectives */}
           <div className="text-white md:col-span-3 mb-8 fade-up opacity-0 translate-y-10 transition-all duration-700">
-            <h2 className="relative text-[#0B1D48] inline-block after:content-[''] after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-1.5 after:bg-[#C9A961] after:rounded-full">
+            <h2 className="relative text-navy-800 inline-block after:content-[''] after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-1.5 after:bg-gold-500 after:rounded-full">
               Our Objectives
             </h2>
             <ul className="mt-8 space-y-4">
               {objectives.map((obj, i) => (
-                <li key={i} className="flex items-start gap-3 text-black text-base leading-relaxed tracking-wide">
-                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-[#b08d2a] flex-shrink-0" />
+                <li key={i} className="flex items-start gap-3 text-slate-700 text-base leading-relaxed tracking-wide">
+                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-gold-500 flex-shrink-0" />
                   {obj}
                 </li>
               ))}
@@ -510,7 +510,7 @@ export default function AboutPage() {
 
       {/* Core Values */}
       <section className=" bg-surface px-8 pb-16">
-        <h2 className="font-serif text-3xl sm:text-4xl text-black text-center mb-16">
+        <h2 className="font-serif text-3xl sm:text-4xl text-navy-800 text-center mb-16">
           Core Institutional Values
         </h2>
         <div className="grid max-w-7xl mx-auto grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-8 text-center fade-up opacity-0 translate-y-10 transition-all duration-700">
@@ -521,7 +521,7 @@ export default function AboutPage() {
                 <div className="w-16 h-16 bg-surface-container-low border border-outline-variant flex items-center justify-center mx-auto mb-4 group-hover:bg-tertiary-container transition-colors duration-400">
                   <Icon className="text-primary w-6 h-6 group-hover:text-white transition-colors" />
                 </div>
-                <span className="text-xs font-semibold text-black tracking-wider uppercase">
+                <span className="text-xs font-semibold text-slate-700 tracking-wider uppercase">
                   {v.label}
                 </span>
               </div>

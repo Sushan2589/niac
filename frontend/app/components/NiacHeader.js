@@ -114,17 +114,17 @@ function Dropdown({ link, active }) {
         type="button"
         onClick={() => setOpen((o) => !o)}
         className={`relative flex items-center gap-1 px-2.5 py-2 text-[13px] font-semibold tracking-wide transition-colors duration-200 whitespace-nowrap ${
-          active ? "text-[#0B1D48]" : "text-slate-600 hover:text-[#0B1D48]"
+          active ? "text-navy-800" : "text-slate-600 hover:text-navy-800"
         }`}
       >
         <span>{link.label}</span>
         <ChevronDown
           className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
-            open ? "rotate-180 text-[#9F8320]" : ""
+            open ? "rotate-180 text-gold-700" : ""
           }`}
         />
         {active && (
-          <span className="absolute bottom-0 left-3 right-3 h-[2px] rounded-full bg-[#C9A961]" />
+          <span className="absolute bottom-0 left-3 right-3 h-[2px] rounded-full bg-gold-500" />
         )}
       </button>
 
@@ -149,11 +149,11 @@ function Dropdown({ link, active }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setOpen(false)}
-                  className="group flex items-start justify-between gap-3 rounded-md bg-[#081433] hover:bg-[#0D1F4D] px-3.5 py-2.5 border border-[#C9A961]/30 transition-colors"
+                  className="group flex items-start justify-between gap-3 rounded-md bg-navy-900 hover:bg-navy-800 px-3.5 py-2.5 border border-gold-500/30 transition-colors"
                 >
                   <div className="min-w-0">
-                    <span className="flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-[0.16em] text-[#F2D58B] mb-0.5">
-                      <Scale className="w-3 h-3 text-[#C9A961] shrink-0" />
+                    <span className="flex items-center gap-1.5 text-[9.5px] font-bold uppercase tracking-[0.16em] text-gold-300 mb-0.5">
+                      <Scale className="w-3 h-3 text-gold-500 shrink-0" />
                       {item.badge}
                     </span>
                     <span className="block text-[12.5px] font-semibold text-white leading-snug">
@@ -165,7 +165,7 @@ function Dropdown({ link, active }) {
                       </span>
                     )}
                   </div>
-                  <ArrowUpRight className="w-3.5 h-3.5 text-[#F2D58B] shrink-0 mt-0.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <ArrowUpRight className="w-3.5 h-3.5 text-gold-300 shrink-0 mt-0.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
               </div>
             ) : item.target === "_blank" ? (
@@ -174,7 +174,7 @@ function Dropdown({ link, active }) {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between px-5 py-2.5 text-[13px] font-medium text-slate-700 hover:text-[#0B1D48] hover:bg-slate-50 transition-colors"
+                className="flex items-center justify-between px-5 py-2.5 text-[13px] font-medium text-slate-700 hover:text-navy-800 hover:bg-slate-50 transition-colors"
               >
                 <span>{item.label}</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
@@ -186,15 +186,15 @@ function Dropdown({ link, active }) {
                 onClick={() => setOpen(false)}
                 className={`block px-5 py-2.5 text-[13px] transition-colors ${
                   item.featured
-                    ? "bg-[#0B1D48]/[0.03] border-b border-slate-100 font-semibold text-[#0B1D48] hover:bg-[#C9A961]/10"
+                    ? "bg-navy-800/[0.03] border-b border-slate-100 font-semibold text-navy-800 hover:bg-gold-500/10"
                     : pathname === item.href || pathname.startsWith(item.href + "/")
-                    ? "text-[#0B1D48] bg-slate-50 font-semibold border-l-2 border-[#C9A961]"
-                    : "text-slate-700 font-medium hover:text-[#0B1D48] hover:bg-slate-50"
+                    ? "text-navy-800 bg-slate-50 font-semibold border-l-2 border-gold-500"
+                    : "text-slate-700 font-medium hover:text-navy-800 hover:bg-slate-50"
                 }`}
               >
                 {item.featured ? (
                   <span className="flex flex-col gap-0.5">
-                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#9F8320]">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-gold-700">
                       Flagship Event &middot; 5-7 Mar 2027
                     </span>
                     <span>{item.label}</span>
@@ -231,7 +231,7 @@ function SubDropdown({ item }) {
 
   return (
     <div ref={ref} className="relative">
-      <div className="flex items-center justify-between px-5 py-2.5 text-[13px] font-medium text-slate-700 hover:text-[#0B1D48] hover:bg-slate-50 transition-colors cursor-pointer">
+      <div className="flex items-center justify-between px-5 py-2.5 text-[13px] font-medium text-slate-700 hover:text-navy-800 hover:bg-slate-50 transition-colors cursor-pointer">
         <span>{item.label}</span>
         <ChevronDown className="w-3.5 h-3.5 -rotate-90 text-slate-400" />
       </div>
@@ -249,8 +249,8 @@ function SubDropdown({ item }) {
               href={sub.href}
               className={`block px-5 py-2.5 text-[13px] transition-colors ${
                 pathname === sub.href || pathname.startsWith(sub.href + "/")
-                  ? "text-[#0B1D48] bg-slate-50 font-semibold border-l-2 border-[#C9A961]"
-                  : "text-slate-700 font-medium hover:text-[#0B1D48] hover:bg-slate-50"
+                  ? "text-navy-800 bg-slate-50 font-semibold border-l-2 border-gold-500"
+                  : "text-slate-700 font-medium hover:text-navy-800 hover:bg-slate-50"
               }`}
             >
               {sub.label}
@@ -360,15 +360,15 @@ export default function NiacHeader() {
     <header className="fixed top-0 left-0 right-0 z-50">
       {/* Dismissible Flagship Summit Announcement Bar */}
       {showAnnouncement && (
-        <div className="bg-gradient-to-r from-[#07122E] via-[#0F2454] to-[#07122E] text-white border-b border-[#C9A961]/35">
+        <div className="bg-gradient-to-r from-navy-900 via-navy-800 to-navy-900 text-white border-b border-gold-500/35">
           <div className="max-w-[1360px] mx-auto px-3 sm:px-6 py-2 flex items-center justify-between gap-2 sm:gap-4">
             <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
-              <span className="hidden sm:inline-flex items-center shrink-0 px-2 py-0.5 rounded bg-[#C9A961]/15 border border-[#C9A961]/45 text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] text-[#F2D58B]">
+              <span className="hidden sm:inline-flex items-center shrink-0 px-2 py-0.5 rounded bg-gold-500/15 border border-gold-500/45 text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] text-gold-300">
                 Summit 2027
               </span>
               <Link
                 href={SUMMIT_PATH}
-                className="text-[11px] sm:text-[13px] font-medium text-white/95 hover:text-[#F2D58B] transition-colors truncate"
+                className="text-[11px] sm:text-[13px] font-medium text-white/95 hover:text-gold-300 transition-colors truncate"
               >
                 <span className="font-semibold">
                   Asia ADR Summit &amp; Nepal ADR Week 2027
@@ -388,7 +388,7 @@ export default function NiacHeader() {
                 href={REGISTER_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded bg-gradient-to-r from-[#C9A961] to-[#B08E3E] hover:from-[#D8B970] hover:to-[#C09B45] text-[#07122E] text-[11px] font-bold uppercase tracking-wider transition-all"
+                className="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded bg-gold-500 hover:bg-gold-300 text-navy-900 text-[11px] font-bold uppercase tracking-wider transition-all"
               >
                 Register <ArrowUpRight className="w-3 h-3" />
               </a>
@@ -443,13 +443,13 @@ export default function NiacHeader() {
                   href={link.href}
                   className={`relative px-2.5 py-2 text-[13px] font-semibold tracking-wide transition-colors duration-200 whitespace-nowrap ${
                     isLinkActive(link)
-                      ? "text-[#0B1D48]"
-                      : "text-slate-600 hover:text-[#0B1D48]"
+                      ? "text-navy-800"
+                      : "text-slate-600 hover:text-navy-800"
                   }`}
                 >
                   <span>{link.label}</span>
                   {isLinkActive(link) && (
-                    <span className="absolute bottom-0 left-2.5 right-2.5 h-[2px] rounded-full bg-[#C9A961]" />
+                    <span className="absolute bottom-0 left-2.5 right-2.5 h-[2px] rounded-full bg-gold-500" />
                   )}
                 </Link>
               )
@@ -463,15 +463,15 @@ export default function NiacHeader() {
               target="_blank"
               rel="noopener noreferrer"
               title="Nepal Lawyer AI by Hello Wokil: Legal Research (NKP Najir, Acts & Niti AI)"
-              className="group inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-[#C9A961]/70 bg-[#FAF7EE] hover:bg-[#081433] hover:border-[#081433] text-[#0B1D48] hover:text-[#F2D58B] text-[11.5px] font-bold tracking-[0.04em] transition-all whitespace-nowrap"
+              className="group inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-gold-500/70 bg-gold-50 hover:bg-navy-900 hover:border-navy-900 text-navy-800 hover:text-gold-300 text-[11.5px] font-bold tracking-[0.04em] transition-all whitespace-nowrap"
             >
-              <Scale className="w-3.5 h-3.5 text-[#9F8320] group-hover:text-[#F2D58B] shrink-0 transition-colors" />
+              <Scale className="w-3.5 h-3.5 text-gold-700 group-hover:text-gold-300 shrink-0 transition-colors" />
               <span>Nepal Lawyer AI</span>
               <ArrowUpRight className="w-3 h-3 opacity-75 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
             <Link
               href={SUMMIT_PATH}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#0B1D48] hover:bg-[#132C6B] text-white text-[11.5px] font-semibold uppercase tracking-[0.11em] transition-all shadow-sm whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-navy-800 hover:bg-navy-700 text-white text-[11.5px] font-semibold uppercase tracking-[0.11em] transition-all shadow-sm whitespace-nowrap"
             >
               Summit 2027
             </Link>
@@ -479,7 +479,7 @@ export default function NiacHeader() {
               href={REGISTER_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-md bg-gradient-to-b from-[#C9A961] to-[#A68536] hover:from-[#D4B46A] hover:to-[#B59240] text-white text-[11.5px] font-semibold uppercase tracking-[0.11em] transition-all shadow-sm whitespace-nowrap"
+              className="inline-flex items-center gap-1 px-3.5 py-2 rounded-md bg-gold-500 hover:bg-gold-300 text-navy-900 text-[11.5px] font-semibold uppercase tracking-[0.11em] transition-all shadow-sm whitespace-nowrap"
             >
               Register <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
@@ -491,14 +491,14 @@ export default function NiacHeader() {
               href={REGISTER_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-gradient-to-b from-[#C9A961] to-[#A68536] text-white text-[11px] font-bold uppercase tracking-wider"
+              className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-gold-500 hover:bg-gold-300 text-navy-900 text-[11px] font-bold uppercase tracking-wider"
             >
               Register <ArrowUpRight className="w-3 h-3" />
             </a>
             <button
               type="button"
               onClick={() => setOpen(!open)}
-              className="p-2 rounded-md text-[#0B1D48] hover:bg-slate-100 transition-colors"
+              className="p-2 rounded-md text-navy-800 hover:bg-slate-100 transition-colors"
               aria-label="Toggle menu"
             >
               {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -535,8 +535,8 @@ export default function NiacHeader() {
                   onClick={() => setOpen(false)}
                   className={`py-3.5 border-b border-slate-100 text-[13px] font-bold uppercase tracking-[0.08em] transition-colors ${
                     isLinkActive(link)
-                      ? "text-[#9F8320]"
-                      : "text-[#0B1D48] hover:text-[#9F8320]"
+                      ? "text-gold-700"
+                      : "text-navy-800 hover:text-gold-700"
                   }`}
                 >
                   {link.label}
@@ -550,14 +550,14 @@ export default function NiacHeader() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setOpen(false)}
-              className="mt-3 flex items-center justify-between gap-3 rounded-lg bg-[#081433] border border-[#C9A961]/35 px-4 py-3 text-white"
+              className="mt-3 flex items-center justify-between gap-3 rounded-lg bg-navy-900 border border-gold-500/35 px-4 py-3 text-white"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <span className="w-8 h-8 rounded-md bg-[#C9A961]/20 border border-[#C9A961]/45 flex items-center justify-center text-[#F2D58B] shrink-0">
+                <span className="w-8 h-8 rounded-md bg-gold-500/20 border border-gold-500/45 flex items-center justify-center text-gold-300 shrink-0">
                   <Scale className="w-4 h-4" />
                 </span>
                 <div className="min-w-0">
-                  <span className="block text-[9.5px] font-bold uppercase tracking-[0.16em] text-[#F2D58B]">
+                  <span className="block text-[9.5px] font-bold uppercase tracking-[0.16em] text-gold-300">
                     Legal Research Companion
                   </span>
                   <span className="block text-xs font-semibold text-white truncate">
@@ -565,14 +565,14 @@ export default function NiacHeader() {
                   </span>
                 </div>
               </div>
-              <ArrowUpRight className="w-4 h-4 text-[#F2D58B] shrink-0" />
+              <ArrowUpRight className="w-4 h-4 text-gold-300 shrink-0" />
             </a>
 
             <div className="pt-3 mt-1 flex flex-col sm:flex-row gap-3">
               <Link
                 href={SUMMIT_PATH}
                 onClick={() => setOpen(false)}
-                className="flex-1 text-center py-3 rounded-md bg-[#0B1D48] text-white text-xs font-bold uppercase tracking-widest"
+                className="flex-1 text-center py-3 rounded-md bg-navy-800 text-white text-xs font-bold uppercase tracking-widest"
               >
                 Explore Summit 2027
               </Link>
@@ -580,7 +580,7 @@ export default function NiacHeader() {
                 href={REGISTER_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 inline-flex items-center justify-center gap-1.5 py-3 rounded-md bg-gradient-to-b from-[#C9A961] to-[#A68536] text-white text-xs font-bold uppercase tracking-widest"
+                className="flex-1 inline-flex items-center justify-center gap-1.5 py-3 rounded-md bg-gold-500 hover:bg-gold-300 text-navy-900 text-xs font-bold uppercase tracking-widest"
               >
                 Register Now <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
@@ -616,17 +616,17 @@ function ServicesDropdown({ items, active }) {
         type="button"
         onClick={() => setOpen((o) => !o)}
         className={`relative flex items-center gap-1 px-2.5 py-2 text-[13px] font-semibold tracking-wide transition-colors duration-200 whitespace-nowrap ${
-          active ? "text-[#0B1D48]" : "text-slate-600 hover:text-[#0B1D48]"
+          active ? "text-navy-800" : "text-slate-600 hover:text-navy-800"
         }`}
       >
         <span>Services</span>
         <ChevronDown
           className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ${
-            open ? "rotate-180 text-[#9F8320]" : ""
+            open ? "rotate-180 text-gold-700" : ""
           }`}
         />
         {active && (
-          <span className="absolute bottom-0 left-3 right-3 h-[2px] rounded-full bg-[#C9A961]" />
+          <span className="absolute bottom-0 left-3 right-3 h-[2px] rounded-full bg-gold-500" />
         )}
       </button>
       <div
@@ -649,8 +649,8 @@ function ServicesDropdown({ items, active }) {
                 onClick={() => setOpen(false)}
                 className={`block px-5 py-2.5 text-[13px] transition-colors ${
                   pathname === item.href
-                    ? "text-[#0B1D48] bg-slate-50 font-semibold border-l-2 border-[#C9A961]"
-                    : "text-slate-700 font-medium hover:text-[#0B1D48] hover:bg-slate-50"
+                    ? "text-navy-800 bg-slate-50 font-semibold border-l-2 border-gold-500"
+                    : "text-slate-700 font-medium hover:text-navy-800 hover:bg-slate-50"
                 }`}
               >
                 {item.label}
@@ -663,11 +663,11 @@ function ServicesDropdown({ items, active }) {
               onClick={() => setOpen(false)}
               className={`flex items-center gap-2.5 px-5 py-2.5 text-[13px] transition-colors ${
                 pathname === "/fee-calculator"
-                  ? "text-[#0B1D48] bg-slate-50 font-semibold border-l-2 border-[#C9A961]"
-                  : "text-[#0B1D48] font-semibold hover:text-[#9F8320] hover:bg-slate-50"
+                  ? "text-navy-800 bg-slate-50 font-semibold border-l-2 border-gold-500"
+                  : "text-navy-800 font-semibold hover:text-gold-700 hover:bg-slate-50"
               }`}
             >
-              <Calculator className="w-3.5 h-3.5 text-[#C9A961] shrink-0" />
+              <Calculator className="w-3.5 h-3.5 text-gold-500 shrink-0" />
               <span>Fee Calculator</span>
             </Link>
           </div>
@@ -687,7 +687,7 @@ function MobileServicesDropdown({ items, active, onNavigate }) {
         type="button"
         onClick={() => setOpen(!open)}
         className={`flex items-center justify-between w-full py-3.5 text-[13px] font-bold tracking-[0.08em] uppercase transition-colors ${
-          active ? "text-[#9F8320]" : "text-[#0B1D48]"
+          active ? "text-gold-700" : "text-navy-800"
         }`}
       >
         <span>Services</span>
@@ -700,7 +700,7 @@ function MobileServicesDropdown({ items, active, onNavigate }) {
           open ? "max-h-[400px] opacity-100 mb-3" : "max-h-0 opacity-0"
         }`}
       >
-        <div className="pl-4 flex flex-col gap-1 border-l-2 border-[#C9A961]/40 ml-1">
+        <div className="pl-4 flex flex-col gap-1 border-l-2 border-gold-500/40 ml-1">
           {items.length === 0 ? (
             <span className="py-2 text-xs text-slate-500">Loading...</span>
           ) : (
@@ -711,8 +711,8 @@ function MobileServicesDropdown({ items, active, onNavigate }) {
                 onClick={onNavigate}
                 className={`py-2 text-xs font-semibold tracking-wider uppercase transition-colors ${
                   pathname === item.href
-                    ? "text-[#9F8320]"
-                    : "text-slate-600 hover:text-[#0B1D48]"
+                    ? "text-gold-700"
+                    : "text-slate-600 hover:text-navy-800"
                 }`}
               >
                 {item.label}
@@ -724,11 +724,11 @@ function MobileServicesDropdown({ items, active, onNavigate }) {
             onClick={onNavigate}
             className={`mt-1 pt-2 border-t border-slate-100 inline-flex items-center gap-2 py-2 text-xs font-semibold tracking-wider uppercase transition-colors ${
               pathname === "/fee-calculator"
-                ? "text-[#9F8320]"
-                : "text-[#0B1D48] hover:text-[#9F8320]"
+                ? "text-gold-700"
+                : "text-navy-800 hover:text-gold-700"
             }`}
           >
-            <Calculator className="w-3.5 h-3.5 text-[#C9A961] shrink-0" />
+            <Calculator className="w-3.5 h-3.5 text-gold-500 shrink-0" />
             <span>Fee Calculator</span>
           </Link>
         </div>
@@ -747,7 +747,7 @@ function MobileDropdown({ link, active, onNavigate }) {
         type="button"
         onClick={() => setOpen(!open)}
         className={`flex items-center justify-between w-full py-3.5 text-[13px] font-bold tracking-[0.08em] uppercase transition-colors ${
-          active ? "text-[#9F8320]" : "text-[#0B1D48]"
+          active ? "text-gold-700" : "text-navy-800"
         }`}
       >
         <span>{link.label}</span>
@@ -760,7 +760,7 @@ function MobileDropdown({ link, active, onNavigate }) {
           open ? "max-h-[500px] opacity-100 mb-3" : "max-h-0 opacity-0"
         }`}
       >
-        <div className="pl-4 flex flex-col gap-1 border-l-2 border-[#C9A961]/40 ml-1">
+        <div className="pl-4 flex flex-col gap-1 border-l-2 border-gold-500/40 ml-1">
           {link.dropdown.map((item) =>
             item.submenu ? (
               <MobileSubDropdown
@@ -775,12 +775,12 @@ function MobileDropdown({ link, active, onNavigate }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={onNavigate}
-                className="mt-1 flex items-center justify-between gap-2 rounded bg-[#081433] px-3 py-2 text-white"
+                className="mt-1 flex items-center justify-between gap-2 rounded bg-navy-900 px-3 py-2 text-white"
               >
-                <span className="text-[11px] font-semibold text-[#F2D58B]">
+                <span className="text-[11px] font-semibold text-gold-300">
                   {item.label}
                 </span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-[#F2D58B] shrink-0" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-gold-300 shrink-0" />
               </a>
             ) : item.target === "_blank" ? (
               <a
@@ -788,7 +788,7 @@ function MobileDropdown({ link, active, onNavigate }) {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="py-2 text-xs font-semibold tracking-wider uppercase text-slate-600 hover:text-[#0B1D48]"
+                className="py-2 text-xs font-semibold tracking-wider uppercase text-slate-600 hover:text-navy-800"
               >
                 {item.label}
               </a>
@@ -799,8 +799,8 @@ function MobileDropdown({ link, active, onNavigate }) {
                 onClick={onNavigate}
                 className={`py-2 text-xs font-semibold tracking-wider uppercase transition-colors ${
                   pathname === item.href || pathname.startsWith(item.href + "/")
-                    ? "text-[#9F8320]"
-                    : "text-slate-600 hover:text-[#0B1D48]"
+                    ? "text-gold-700"
+                    : "text-slate-600 hover:text-navy-800"
                 }`}
               >
                 {item.label}
@@ -842,8 +842,8 @@ function MobileSubDropdown({ item, onNavigate }) {
               onClick={onNavigate}
               className={`py-1.5 text-[11px] font-semibold tracking-wider uppercase transition-colors ${
                 pathname === sub.href || pathname.startsWith(sub.href + "/")
-                  ? "text-[#9F8320]"
-                  : "text-slate-500 hover:text-[#0B1D48]"
+                  ? "text-gold-700"
+                  : "text-slate-500 hover:text-navy-800"
               }`}
             >
               {sub.label}

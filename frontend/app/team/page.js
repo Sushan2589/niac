@@ -88,10 +88,10 @@ export default async function TeamPage() {
           sortedCategories.map((category) => (
             <div key={category} className="mb-16 last:mb-0">
               <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 border-b border-slate-200 pb-4">
-                <h2 className="relative font-serif text-3xl sm:text-4xl font-semibold text-[#0B1D48] inline-block after:content-[''] after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-1.5 after:bg-[#C9A961] after:rounded-full">
+                <h2 className="relative font-serif text-3xl sm:text-4xl font-semibold text-navy-800 inline-block after:content-[''] after:absolute after:left-0 after:-bottom-2 after:w-10 after:h-1.5 after:bg-gold-500 after:rounded-full">
                   {category}
                 </h2>
-                <div className="w-24 h-0.5 bg-[#C9A961] hidden md:block" />
+                <div className="w-24 h-0.5 bg-gold-500 hidden md:block" />
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 justify-items-center gap-6">
                 {categoryMap[category].map((team, idx) => (
@@ -111,7 +111,7 @@ export default async function TeamPage() {
 
       {/* CTA Section */}
       <section className="max-w-[1200px] mx-auto px-4 sm:px-8 pb-20 text-center">
-        <div className="bg-[#081433] border-t-[3px] border-t-[#C9A961] px-6 sm:px-12 py-12 text-white">
+        <div className="bg-navy-900 border-t-[3px] border-t-gold-500 px-6 sm:px-12 py-12 text-white">
           <h2 className="font-serif text-2xl sm:text-3xl leading-[1.3] font-medium text-white mb-4 italic">
             Commitment to Global Justice.
           </h2>
@@ -121,7 +121,7 @@ export default async function TeamPage() {
             procedural integrity.
           </p>
           <Link
-            className="inline-block text-xs font-bold tracking-[0.14em] uppercase bg-[#C9A961] text-[#081433] px-8 py-3.5 hover:bg-[#F2D58B] transition-colors duration-300"
+            className="inline-block text-xs font-bold tracking-[0.14em] uppercase bg-gold-500 text-navy-900 px-8 py-3.5 hover:bg-gold-300 transition-colors duration-300"
             href="/contact"
           >
             Contact the Secretariat
